@@ -1,0 +1,16 @@
+station_id,station_name,city_name,state_name,matched_name,latitude,longitude,name_similarity,city_match,confidence,candidate_spread_km
+site_136,"Collectorate, Jodhpur - RSPCB",Jodhpur,Rajasthan,Collectorate Jodhpur - RSPCB,26.2920639,73.0379111111111,1.0,True,conflict,3.23
+site_1401,"Suryakiran Bhawan NCL, Singrauli - MPPCB",Singrauli,Madhya Pradesh,"Vindhyachal STPS, Singrauli - MPPCB",24.10897,82.64558,0.609,True,low,0.0
+site_153,"Sector-125, Noida - UPPCB",Noida,Uttar Pradesh,"Sector-1, Noida - UPPCB",28.589247,77.321962,0.952,True,conflict,4.95
+site_157,"IGSC Planetarium Complex, Patna - BSPCB",Patna,Bihar,IGSC Planetarium Complex - Patna - BSPCB,25.3636,85.0755,1.0,True,conflict,26.38
+site_159,"Collectorate, Gaya - BSPCB",Gaya,Bihar,Collectorate - Gaya - BSPCB,24.7489694,84.9438395,1.0,True,conflict,7.63
+site_272,"Kendriya Vidyalaya, Lucknow - CPCB",Lucknow,Uttar Pradesh,"Central School, Lucknow - CPCB",26.8821003,80.9302753,0.542,True,conflict,4.08
+site_294,"Sanathnagar, Hyderabad - TSPCB",Hyderabad,Telangana,"Sanathnagar, Hyderabad - TSPCB",17.42329722,78.47469722,1.0,True,conflict,5.7
+site_296,"Rabindra Bharati University, Kolkata - WBPCB",Kolkata,West Bengal,"Rabindra Bharati University, Kolkata - WBPCB",22.5824635,88.35724470000001,1.0,True,conflict,5.58
+site_299,"Womens College_City Center, Durgapur - WBPCB",Durgapur,West Bengal,"PCBL Residential Complex, Durgapur - WBPCB",23.508764,87.35444,0.55,True,conflict,1741.5
+site_300,"Priyambada Housing Estate, Haldia - WBPCB",Haldia,West Bengal,"Lumpyngngad, Shillong - Meghalaya PCB",25.5586,91.8985,0.528,False,low,547.52
+site_302,"Railway Lines, Solapur - MPCB (Formerly know as Solapur, Solapur - MPCB)",Solapur,Maharashtra,"Dnyaneshwar Nagar, Solapur - MPCB",17.6336264,75.9132495,0.511,True,low,0.0
+site_5103,"Nerul, Navi Mumbai - MPCB",Navi Mumbai,Maharashtra,"Mahape, Navi Mumbai - MPCB",19.1135051,73.008978,0.8,True,conflict,6.25
+site_5394,"Mazgaon, Mumbai - IITM",Mumbai,Maharashtra,"Deonar, Mumbai - IITM",19.04946,72.923,0.757,True,low,0.0
+site_5398,"Navy Nagar-Colaba, Mumbai - IITM",Mumbai,Maharashtra,"Siddharth Nagar-Worli, Mumbai - IITM",19.000083,72.813993,0.71,True,low,0.0
+site_5501,"Shahjahan Garden, Agra - UPPCB",Agra,Uttar Pradesh,"Sanjay Palace, Agra - UPPCB",27.19865833,78.00598056,0.706,True,low,170.08

@@ -1,6 +1,8 @@
 import { Wind, Activity, HeartPulse, CalendarDays, Map as MapIcon } from "lucide-react";
 import useLocation from "../hooks/useLocation";
+import { TrendCard, ForecastCard } from "../components/MlCards";
 import useEnvironment from "../hooks/useEnvironment";
+import useForecast from "../hooks/useForecast";
 import HeroBanner from "../components/HeroBanner";
 import Section from "../components/Section";
 import PollutantCards from "../components/PollutantCards";
@@ -8,7 +10,6 @@ import StatsRow from "../components/StatsRow";
 import AdvisoryCard from "../components/AdvisoryCard";
 import TrafficCard from "../components/TrafficCard";
 import PollutionMap from "../components/PollutionMap";
-import { TrendCard, ForecastCard } from "../components/PlaceholderCards";
 
 // Testing aid: add ?previewAqi=30 to the address to see the banner for that AQI
 function readPreview() {
@@ -21,10 +22,10 @@ function readPreview() {
 function Dashboard({ user }) {
   const location = useLocation();
   const environment = useEnvironment(location.coords);
+  const forecast = useForecast(location.coords, {});
   const hasLocation = Boolean(location.coords);
   const data = environment.data;
   const waqi = data?.airQuality?.waqi;
-  const currentAqi = typeof waqi?.aqi === "number" ? waqi.aqi : null;
 
   return (
     <main className="dash">
@@ -45,7 +46,7 @@ function Dashboard({ user }) {
       </Section>
 
       <Section title="Stats" icon={Activity}>
-        <StatsRow data={data} />
+        <StatsRow data={data} forecast={forecast} />
       </Section>
 
       <Section title="Health & Traffic" icon={HeartPulse}>
@@ -66,8 +67,8 @@ function Dashboard({ user }) {
 
       <Section title="24-Hour Forecast" icon={CalendarDays}>
         <div className="cat-row">
-          <ForecastCard currentAqi={currentAqi} />
-          <TrendCard />
+          <ForecastCard forecast={forecast} hasLocation={hasLocation} />
+          <TrendCard forecast={forecast} hasLocation={hasLocation} />
         </div>
       </Section>
 

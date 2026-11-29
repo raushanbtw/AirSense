@@ -18,6 +18,7 @@ app.use("/api/weather", require("./routes/weatherRoutes"));
 app.use("/api/traffic", require("./routes/trafficRoutes"));
 app.use("/api/environment", require("./routes/environmentRoutes"));
 app.use("/api/geocode", require("./routes/geocodeRoutes"));
+app.use("/api/ml", require("./routes/mlRoutes"));
 
 connectMongo();
 

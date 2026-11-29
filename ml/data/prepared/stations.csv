@@ -1,0 +1,308 @@
+station_id,station_name,city_name,state_name,n_aqi,coverage,index,group,is_patna
+site_103,"CRRI Mathura Road, Delhi - IITM",Delhi,Delhi,23654,0.8992548661800487,0,seen,False
+site_104,"Burari Crossing, Delhi - IITM",Delhi,Delhi,22225,0.8449285279805353,1,seen,False
+site_105,"North Campus, DU, Delhi - IITM",Delhi,Delhi,25339,0.9633135644768857,2,seen,False
+site_106,"IGI Airport (T3), Delhi - IITM",Delhi,Delhi,26011,0.9888610097323601,3,seen,False
+site_107,"Pusa, Delhi - IITM",Delhi,Delhi,24641,0.9367776763990268,4,seen,False
+site_108,"Aya Nagar, Delhi - IITM",Delhi,Delhi,25067,0.9529729318734793,5,seen,False
+site_109,"IMD Lodhi Road, Delhi - IITM",Delhi,Delhi,25979,0.9876444647201946,6,seen,False
+site_111,"Sector-62, Noida - IITM",Noida,Uttar Pradesh,24754,0.941073600973236,7,seen,False
+site_113,"Shadipur, Delhi - CPCB",Delhi,Delhi,25915,0.9852113746958637,8,seen,False
+site_114,"IHBAS, Dilshad Garden, Delhi - CPCB",Delhi,Delhi,24688,0.9385644768856448,9,seen,False
+site_115,"NSIT Dwarka, Delhi - CPCB",Delhi,Delhi,25943,0.9862758515815085,10,seen,False
+site_117,"ITO, Delhi - CPCB",Delhi,Delhi,25094,0.9539993917274939,11,seen,False
+site_118,"DTU, Delhi - CPCB",Delhi,Delhi,25187,0.9575349756690997,12,seen,False
+site_119,"Sirifort, Delhi - CPCB",Delhi,Delhi,25297,0.9617168491484185,13,seen,False
+site_122,"Mandir Marg, Delhi - DPCC",Delhi,Delhi,24609,0.9355611313868614,14,seen,False
+site_124,"R K Puram, Delhi - DPCC",Delhi,Delhi,25629,0.974338503649635,15,seen,False
+site_125,"Punjabi Bagh, Delhi - DPCC",Delhi,Delhi,25734,0.9783302919708029,16,seen,False
+site_134,"Police Commissionerate, Jaipur - RSPCB",Jaipur,Rajasthan,22700,0.8629866180048662,17,seen,False
+site_136,"Collectorate, Jodhpur - RSPCB",Jodhpur,Rajasthan,24518,0.9321015815085159,18,holdout,False
+site_1390,"Moti Doongri, Alwar - RSPCB",Alwar,Rajasthan,26179,0.9952478710462287,19,seen,False
+site_1391,"RIICO Ind. Area III, Bhiwadi - RSPCB",Bhiwadi,Rajasthan,25488,0.968978102189781,20,holdout,False
+site_1392,"Civil Lines,  Ajmer - RSPCB",Ajmer,Rajasthan,25580,0.9724756690997567,21,seen,False
+site_1393,"Adarsh Nagar, Jaipur - RSPCB",Jaipur,Rajasthan,25856,0.9829683698296837,22,holdout,False
+site_1394,"Shrinath Puram, Kota - RSPCB",Kota,Rajasthan,25569,0.9720574817518248,23,seen,False
+site_1395,"Indira Colony Vistar, Pali - RSPCB",Pali,Rajasthan,25321,0.9626292579075426,24,holdout,False
+site_1396,"Shastri Nagar, Jaipur - RSPCB",Jaipur,Rajasthan,25995,0.9882527372262774,25,seen,False
+site_1397,"Ashok Nagar, Udaipur - RSPCB",Udaipur,Rajasthan,26132,0.9934610705596107,26,holdout,False
+site_1399,"Anand Kala Kshetram, Rajamahendravaram - APPCB",Rajamahendravaram,Andhra Pradesh,25480,0.9686739659367397,27,seen,False
+site_1400,"Mahakaleshwar Temple, Ujjain - MPPCB",Ujjain,Madhya Pradesh,23954,0.9106599756690997,28,seen,False
+site_1401,"Suryakiran Bhawan NCL, Singrauli - MPPCB",Singrauli,Madhya Pradesh,25427,0.9666590632603407,29,seen,False
+site_1402,"Sector-2 Industrial Area, Pithampur - MPPCB",Pithampur,Madhya Pradesh,25628,0.9743004866180048,30,seen,False
+site_1403,"Sector-D Industrial Area, Mandideep - MPPCB",Mandideep,Madhya Pradesh,24632,0.9364355231143552,31,seen,False
+site_1404,"Bhopal Chauraha, Dewas - MPPCB",Dewas,Madhya Pradesh,24373,0.9265891119221411,32,seen,False
+site_1406,"Secretariat, Amaravati - APPCB",Amaravati,Andhra Pradesh,24801,0.9428604014598541,33,seen,False
+site_1408,"Talcher Coalfields,Talcher - OSPCB",Talcher,Odisha,23573,0.8961754866180048,34,holdout,False
+site_1416,"Padmapukur, Howrah - WBPCB",Howrah,West Bengal,25557,0.9716012773722628,35,seen,False
+site_1418,"Asansol Court Area, Asansol - WBPCB",Asansol,West Bengal,25208,0.9583333333333334,36,seen,False
+site_1419,"Ward-32 Bapupara, Siliguri - WBPCB",Siliguri,West Bengal,25941,0.9861998175182481,37,seen,False
+site_1420,"Ashok Vihar, Delhi - DPCC",Delhi,Delhi,25364,0.9642639902676399,38,seen,False
+site_1421,"Dr. Karni Singh Shooting Range, Delhi - DPCC",Delhi,Delhi,25875,0.983690693430657,39,seen,False
+site_1422,"Dwarka-Sector 8, Delhi - DPCC",Delhi,Delhi,25927,0.9856675790754258,40,seen,False
+site_1423,"Jahangirpuri, Delhi - DPCC",Delhi,Delhi,25615,0.9738062652068127,41,seen,False
+site_1424,"Jawaharlal Nehru Stadium, Delhi - DPCC",Delhi,Delhi,25473,0.9684078467153284,42,seen,False
+site_1425,"Major Dhyan Chand National Stadium, Delhi - DPCC",Delhi,Delhi,25593,0.972969890510949,43,seen,False
+site_1426,"Narela, Delhi - DPCC",Delhi,Delhi,25848,0.9826642335766423,44,seen,False
+site_1427,"Najafgarh, Delhi - DPCC",Delhi,Delhi,25058,0.9526307785888077,45,seen,False
+site_1428,"Okhla Phase-2, Delhi - DPCC",Delhi,Delhi,25990,0.9880626520681265,46,seen,False
+site_1429,"Nehru Nagar, Delhi - DPCC",Delhi,Delhi,26041,0.9900015206812652,47,seen,False
+site_1430,"Rohini, Delhi - DPCC",Delhi,Delhi,25993,0.988176703163017,48,holdout,False
+site_1431,"Patparganj, Delhi - DPCC",Delhi,Delhi,25811,0.9812576034063261,49,seen,False
+site_1432,"Sonia Vihar, Delhi - DPCC",Delhi,Delhi,25413,0.9661268248175182,50,holdout,False
+site_1433,"Bandhavgar Colony, Satna - Birla Cement",Satna,Madhya Pradesh,24724,0.9399330900243309,51,seen,False
+site_1434,"Wazirpur, Delhi - DPCC",Delhi,Delhi,25735,0.9783683090024331,52,seen,False
+site_1435,"Vivek Vihar, Delhi - DPCC",Delhi,Delhi,25505,0.9696243917274939,53,holdout,False
+site_1437,"Model Town, Patiala - PPCB",Patiala,Punjab,26173,0.9950197688564477,54,seen,False
+site_1438,"Civil Line, Jalandhar - PPCB",Jalandhar,Punjab,25974,0.9874543795620438,55,seen,False
+site_144,"Vasundhara, Ghaziabad - UPPCB",Ghaziabad,Uttar Pradesh,25477,0.9685599148418491,56,seen,False
+site_1447,"Deshpande Nagar, Hubballi - KSPCB",Hubballi,Karnataka,19001,0.7223616180048662,57,seen,False
+site_1450,"Kalal Majra, Khanna - PPCB",Khanna,Punjab,25741,0.9785964111922141,58,seen,False
+site_146,"Vikas Sadan, Gurugram - HSPCB",Gurugram,Haryana,21685,0.8243993309002433,59,seen,False
+site_147,"MD University, Rohtak - HSPCB",Rohtak,Haryana,25556,0.9715632603406326,60,seen,False
+site_153,"Sector-125, Noida - UPPCB",Noida,Uttar Pradesh,24262,0.9223692214111923,61,seen,False
+site_1538,"Ratanpura, Rupnagar - Ambuja Cements",Rupnagar,Punjab,24613,0.9357131995133819,62,seen,False
+site_1541,"Knowledge Park-III, Greater Noida - UPPCB",Greater Noida,Uttar Pradesh,24450,0.9295164233576643,63,seen,False
+site_1542,"Yamunapuram, Bulandshahr - UPPCB",Bulandshahr,Uttar Pradesh,26079,0.9914461678832117,64,seen,False
+site_1549,"Hardev Nagar, Bathinda - PPCB",Bathinda,Punjab,24155,0.918301399026764,65,holdout,False
+site_1550,"New Mandi, Muzaffarnagar - UPPCB",Muzaffarnagar,Uttar Pradesh,23523,0.8942746350364964,66,seen,False
+site_1553,"Bapuji Nagar, Bengaluru - KSPCB",Bengaluru,Karnataka,24400,0.9276155717761557,67,seen,False
+site_1554,"Hebbal, Bengaluru - KSPCB",Bengaluru,Karnataka,22438,0.8530261557177615,68,seen,False
+site_1555,"Hombegowda Nagar, Bengaluru - KSPCB",Bengaluru,Karnataka,25051,0.9523646593673966,69,seen,False
+site_1556,"Jayanagar 5th Block, Bengaluru - KSPCB",Bengaluru,Karnataka,23267,0.8845422749391727,70,seen,False
+site_1557,"Chikkaballapur Rural, Chikkaballapur - KSPCB",Chikkaballapur,Karnataka,24889,0.946205900243309,71,seen,False
+site_1558,"Silk Board, Bengaluru - KSPCB",Bengaluru,Karnataka,23271,0.8846943430656934,72,seen,False
+site_1560,"Bawana, Delhi - DPCC",Delhi,Delhi,25891,0.9842989659367397,73,seen,False
+site_1561,"Mundka, Delhi - DPCC",Delhi,Delhi,25620,0.9739963503649635,74,seen,False
+site_1562,"Sri Aurobindo Marg, Delhi - DPCC",Delhi,Delhi,25857,0.9830063868613139,75,seen,False
+site_1563,"Pusa, Delhi - DPCC",Delhi,Delhi,25208,0.9583333333333334,76,seen,False
+site_157,"IGSC Planetarium Complex, Patna - BSPCB",Patna,Bihar,24414,0.9281478102189781,77,seen,True
+site_158,"Muzaffarpur Collectorate, Muzaffarpur - BSPCB",Muzaffarpur,Bihar,24597,0.9351049270072993,78,seen,False
+site_159,"Collectorate, Gaya - BSPCB",Gaya,Bihar,24264,0.9224452554744526,79,seen,False
+site_161,"Sector-6, Panchkula - HSPCB",Panchkula,Haryana,24033,0.9136633211678832,80,seen,False
+site_162,"BTM Layout, Bengaluru - CPCB",Bengaluru,Karnataka,23407,0.8898646593673966,81,seen,False
+site_163,"Peenya, Bengaluru - CPCB",Bengaluru,Karnataka,19817,0.7533835158150851,82,holdout,False
+site_165,"City Railway Station, Bengaluru - KSPCB",Bengaluru,Karnataka,18887,0.7180276763990268,83,seen,False
+site_166,"Sanegurava Halli, Bengaluru - KSPCB",Bengaluru,Karnataka,19592,0.7448296836982968,84,seen,False
+site_198,"More Chowk Waluj, Aurangabad - MPCB",Aurangabad,Maharashtra,23471,0.8922977493917275,85,seen,False
+site_199,"Bollaram Industrial Area, Hyderabad - TSPCB",Hyderabad,Telangana,22888,0.8701338199513382,86,seen,False
+site_251,"ICRISAT Patancheru, Hyderabad - TSPCB",Hyderabad,Telangana,24842,0.944419099756691,87,seen,False
+site_252,"Plammoodu, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala,25079,0.9534291362530414,88,seen,False
+site_253,"Punjab Agricultural University, Ludhiana - PPCB",Ludhiana,Punjab,26110,0.9926246958637469,89,seen,False
+site_255,"RIMT University, Mandi Gobindgarh - PPCB",Mandi Gobindgarh,Punjab,24438,0.9290602189781022,90,seen,False
+site_256,"Golden Temple, Amritsar - PPCB",Amritsar,Punjab,25474,0.9684458637469586,91,seen,False
+site_260,"GVM Corporation, Visakhapatnam - APPCB",Visakhapatnam,Andhra Pradesh,24976,0.9495133819951338,92,seen,False
+site_262,"Central University, Hyderabad - TSPCB",Hyderabad,Telangana,24167,0.9187576034063261,93,seen,False
+site_271,"Chauhan Colony, Chandrapur - MPCB",Chandrapur,Maharashtra,25466,0.9681417274939172,94,seen,False
+site_272,"Kendriya Vidyalaya, Lucknow - CPCB",Lucknow,Uttar Pradesh,25963,0.9870361922141119,95,seen,False
+site_273,"Ardhali Bazar, Varanasi - UPPCB",Varanasi,Uttar Pradesh,25826,0.9818278588807786,96,seen,False
+site_274,"Ghusuri, Howrah - WBPCB",Howrah,West Bengal,25149,0.9560903284671532,97,seen,False
+site_275,"IDA Pashamylaram, Hyderabad - TSPCB",Hyderabad,Telangana,18678,0.7100821167883211,98,seen,False
+site_276,"Nehru Nagar, Kanpur - UPPCB",Kanpur,Uttar Pradesh,25344,0.9635036496350365,99,seen,False
+site_277,"Lalbagh, Lucknow - CPCB",Lucknow,Uttar Pradesh,25896,0.9844890510948905,100,seen,False
+site_288,"Velachery Res. Area, Chennai - CPCB",Chennai,Tamil Nadu,24677,0.9381462895377128,101,seen,False
+site_293,"Alandur Bus Depot, Chennai - CPCB",Chennai,Tamil Nadu,24879,0.9458257299270073,102,seen,False
+site_294,"Sanathnagar, Hyderabad - TSPCB",Hyderabad,Telangana,25463,0.9680276763990268,103,holdout,False
+site_296,"Rabindra Bharati University, Kolkata - WBPCB",Kolkata,West Bengal,24942,0.948220802919708,104,seen,False
+site_297,"Talkatora District Industries Center, Lucknow - CPCB",Lucknow,Uttar Pradesh,25660,0.9755170316301703,105,seen,False
+site_298,"Zoo Park, Hyderabad - TSPCB",Hyderabad,Telangana,24541,0.9329759732360098,106,seen,False
+site_299,"Womens College_City Center, Durgapur - WBPCB",Durgapur,West Bengal,25286,0.9612986618004866,107,holdout,False
+site_300,"Priyambada Housing Estate, Haldia - WBPCB",Haldia,West Bengal,24711,0.9394388686131386,108,seen,False
+site_301,"Anand Vihar, Delhi - DPCC",Delhi,Delhi,24025,0.9133591849148418,109,seen,False
+site_302,"Railway Lines, Solapur - MPCB (Formerly know as Solapur, Solapur - MPCB)",Solapur,Maharashtra,23683,0.9003573600973236,110,seen,False
+site_303,"Opp GPO Civil Lines, Nagpur - MPCB",Nagpur,Maharashtra,25717,0.9776840024330901,111,seen,False
+site_304,"Gangapur Road, Nashik - MPCB",Nashik,Maharashtra,24321,0.9246122262773723,112,seen,False
+site_306,"Manali, Chennai - CPCB",Chennai,Tamil Nadu,23856,0.906934306569343,113,holdout,False
+site_307,"Sanjay Palace, Agra - UPPCB",Agra,Uttar Pradesh,25757,0.9792046836982968,114,holdout,False
+site_308,"Maninagar, Ahmedabad - GPCB",Ahmedabad,Gujarat,24968,0.9492092457420924,115,seen,False
+site_309,"Victoria, Kolkata - WBPCB",Kolkata,West Bengal,25746,0.978786496350365,116,seen,False
+site_5023,"Anand Vihar, Hapur - UPPCB",Hapur,Uttar Pradesh,24942,0.948220802919708,117,seen,False
+site_5024,"Alipur, Delhi - DPCC",Delhi,Delhi,25518,0.9701186131386861,118,seen,False
+site_5025,"NISE Gwal Pahari, Gurugram - IITM",Gurugram,Haryana,19494,0.7411040145985401,119,seen,False
+site_5039,"Sector-2 IMT, Manesar - HSPCB",Manesar,Haryana,24233,0.9212667274939172,120,seen,False
+site_5040,"Shrivastav Colony, Damoh - MPPCB",Damoh,Madhya Pradesh,19191,0.7295848540145985,121,seen,False
+site_5041,"Murthal, Sonipat - HSPCB",Sonipat,Haryana,19343,0.7353634428223844,122,seen,False
+site_5042,"Shasthri Nagar, Ratlam - IPCA Lab",Ratlam,Madhya Pradesh,24583,0.9345726885644768,123,seen,False
+site_5043,"Sector-7, Kurukshetra - HSPCB",Kurukshetra,Haryana,24995,0.950235705596107,124,holdout,False
+site_5044,"Municipal Corporation Office, Dharuhera -  HSPCB",Dharuhera,Haryana,22469,0.8542046836982968,125,seen,False
+site_5045,"Arya Nagar, Bahadurgarh - HSPCB",Bahadurgarh,Haryana,24722,0.9398570559610706,126,seen,False
+site_5046,"Gobind Pura, Yamuna Nagar - HSPCB",Yamuna Nagar,Haryana,22571,0.8580824209245742,127,holdout,False
+site_5047,"H.B. Colony, Bhiwani - HSPCB",Bhiwani,Haryana,24546,0.9331660583941606,128,seen,False
+site_5048,"Sector-18, Panipat - HSPCB",Panipat,Haryana,22100,0.840176399026764,129,holdout,False
+site_5049,"Sector-12, Karnal - HSPCB",Karnal,Haryana,25497,0.9693202554744526,130,seen,False
+site_5050,"Shyam Nagar, Palwal - HSPCB",Palwal,Haryana,24760,0.941301703163017,131,seen,False
+site_5051,"F-Block, Sirsa - HSPCB",Sirsa,Haryana,23719,0.9017259732360098,132,seen,False
+site_5052,"Patti Mehar, Ambala - HSPCB",Ambala,Haryana,24189,0.9195939781021898,133,seen,False
+site_5053,"Shastri Nagar, Narnaul - HSPCB",Narnaul,Haryana,23653,0.8992168491484185,134,seen,False
+site_5054,"Huda Sector, Fatehabad - HSPCB",Fatehabad,Haryana,21151,0.8040982360097324,135,seen,False
+site_5055,"General Hospital, Mandikhera(Nuh) - HSPCB",Mandikhera,Haryana,24287,0.9233196472019465,136,seen,False
+site_5056,"Police Lines, Jind - HSPCB",Jind,Haryana,23733,0.9022582116788321,137,seen,False
+site_5057,"Urban Estate-II, Hisar - HSPCB",Hisar,Haryana,21486,0.8168339416058394,138,seen,False
+site_5060,"Nathu Colony, Ballabgarh - HSPCB",Ballabgarh,Haryana,25084,0.9536192214111923,139,holdout,False
+site_5065,"GIDC, Ankleshwar - GPCB",Ankleshwar,Gujarat,23695,0.9008135644768857,140,holdout,False
+site_5066,"Sector-10, Gandhinagar - GPCB",Gandhinagar,Gujarat,25543,0.9710690389294404,141,holdout,False
+site_5067,"Phase-4 GIDC, Vatva - GPCB",Vatva,Gujarat,25011,0.9508439781021898,142,seen,False
+site_5068,"Sahilara, Maihar - KJS Cements",Maihar,Madhya Pradesh,18865,0.717191301703163,143,seen,False
+site_5071,"Phase-1 GIDC, Vapi - GPCB",Vapi,Gujarat,22921,0.8713883819951338,144,seen,False
+site_5072,"Rishi Nagar, Kaithal - HSPCB",Kaithal,Haryana,24328,0.9248783454987834,145,seen,False
+site_5073,"Railway Colony, Guwahati - PCBA",Guwahati,Assam,24781,0.9421000608272506,146,seen,False
+site_5081,"Sanjay Nagar, Ghaziabad - UPPCB",Ghaziabad,Uttar Pradesh,25957,0.9868080900243309,147,seen,False
+site_5082,"Indirapuram, Ghaziabad - UPPCB",Ghaziabad,Uttar Pradesh,25858,0.983044403892944,148,seen,False
+site_5083,"Loni, Ghaziabad - UPPCB",Ghaziabad,Uttar Pradesh,23934,0.9098996350364964,149,seen,False
+site_5101,"Belur Math, Howrah - WBPCB",Howrah,West Bengal,24969,0.9492472627737226,150,seen,False
+site_5102,"Malad West, Mumbai - IITM",Mumbai,Maharashtra,23067,0.8769388686131386,151,seen,False
+site_5103,"Nerul, Navi Mumbai - MPCB",Navi Mumbai,Maharashtra,24704,0.9391727493917275,152,seen,False
+site_5104,"Kurla, Mumbai - MPCB",Mumbai,Maharashtra,23419,0.8903208637469586,153,seen,False
+site_5105,"Udyogamandal, Eloor - Kerala PCB",Eloor,Kerala,19381,0.7368080900243309,154,seen,False
+site_5106,"Vile Parle West, Mumbai - MPCB",Mumbai,Maharashtra,22919,0.8713123479318735,155,holdout,False
+site_5107,"Chhatrapati Shivaji Intl. Airport (T2), Mumbai - MPCB",Mumbai,Maharashtra,25361,0.9641499391727494,156,seen,False
+site_5109,"Jai Bhim Nagar, Meerut - UPPCB",Meerut,Uttar Pradesh,24494,0.9311891727493917,157,seen,False
+site_5110,"Fort William, Kolkata - WBPCB",Kolkata,West Bengal,25662,0.9755930656934306,158,seen,False
+site_5111,"Jadavpur, Kolkata - WBPCB",Kolkata,West Bengal,25839,0.9823220802919708,159,seen,False
+site_5112,"Powai, Mumbai - MPCB",Mumbai,Maharashtra,24370,0.9264750608272506,160,seen,False
+site_5113,"Borivali East, Mumbai - MPCB",Mumbai,Maharashtra,24235,0.9213427615571776,161,holdout,False
+site_5114,"Mahape, Navi Mumbai - MPCB",Navi Mumbai,Maharashtra,22203,0.8440921532846716,162,seen,False
+site_5115,"Worli, Mumbai - MPCB",Mumbai,Maharashtra,23445,0.891309306569343,163,seen,False
+site_5118,"Khadakpada, Kalyan - MPCB",Kalyan,Maharashtra,23029,0.8754942214111923,164,seen,False
+site_5119,"Sion, Mumbai - MPCB",Mumbai,Maharashtra,24988,0.9499695863746959,165,seen,False
+site_5120,"Colaba, Mumbai - MPCB",Mumbai,Maharashtra,23305,0.8859869221411192,166,seen,False
+site_5121,"Knowledge Park - V, Greater Noida - UPPCB",Greater Noida,Uttar Pradesh,26090,0.9918643552311436,167,seen,False
+site_5122,"Sector-116, Noida - UPPCB",Noida,Uttar Pradesh,26054,0.9904957420924574,168,seen,False
+site_5123,"Sector-1, Noida - UPPCB",Noida,Uttar Pradesh,25428,0.9666970802919708,169,holdout,False
+site_5124,"Urban, Chamarajanagar - KSPCB",Chamarajanagar,Karnataka,25531,0.9706128345498783,170,seen,False
+site_5125,"Hebbal 1st Stage, Mysuru - KSPCB",Mysuru,Karnataka,26058,0.9906478102189781,171,seen,False
+site_5126,"Rabindra Sarobar, Kolkata - WBPCB",Kolkata,West Bengal,25819,0.9815617396593674,172,seen,False
+site_5127,"Sector-25, Chandigarh - CPCC",Chandigarh,Chandigarh,25860,0.9831204379562044,173,seen,False
+site_5128,"Gomti Nagar, Lucknow - UPPCB",Lucknow,Uttar Pradesh,25797,0.9807253649635036,174,seen,False
+site_5129,"Bidhannagar, Kolkata - WBPCB",Kolkata,West Bengal,25339,0.9633135644768857,175,seen,False
+site_5131,"Lumpyngngad, Shillong - Meghalaya PCB",Shillong,Meghalaya,19880,0.7557785888077859,176,seen,False
+site_5238,"Ballygunge, Kolkata - WBPCB",Kolkata,West Bengal,25840,0.982360097323601,177,seen,False
+site_5247,"T T Nagar, Bhopal - MPPCB",Bhopal,Madhya Pradesh,25786,0.9803071776155717,178,seen,False
+site_5248,"Chhoti Gwaltoli, Indore - MPPCB",Indore,Madhya Pradesh,25970,0.9873023114355232,179,seen,False
+site_5249,"Marhatal, Jabalpur - MPPCB",Jabalpur,Madhya Pradesh,25483,0.9687880170316302,180,seen,False
+site_5250,"Gole Bazar, Katni - MPPCB",Katni,Madhya Pradesh,24798,0.9427463503649635,181,holdout,False
+site_5254,"Collector Office, Yadgir - KSPCB",Yadgir,Karnataka,23908,0.9089111922141119,182,seen,False
+site_5255,"Vijay Nagar, Ramanagara - KSPCB",Ramanagara,Karnataka,25078,0.9533911192214112,183,seen,False
+site_5257,"Pallavpuram Phase 2, Meerut - UPPCB",Meerut,Uttar Pradesh,25251,0.9599680656934306,184,holdout,False
+site_5258,"Ganga Nagar, Meerut - UPPCB",Meerut,Uttar Pradesh,24771,0.941719890510949,185,seen,False
+site_5261,"Muradpur, Patna - BSPCB",Patna,Bihar,25396,0.9654805352798054,186,seen,True
+site_5262,"Rajbansi Nagar, Patna - BSPCB",Patna,Bihar,25923,0.9855155109489051,187,seen,True
+site_5263,"Samanpura, Patna - BSPCB",Patna,Bihar,24921,0.9474224452554745,188,seen,True
+site_5264,"Vidayagiri, Bagalkot - KSPCB",Bagalkot,Karnataka,25891,0.9842989659367397,189,seen,False
+site_5265,"Kalyana Nagara, Chikkamagaluru - KSPCB",Chikkamagaluru,Karnataka,23128,0.879257907542579,190,holdout,False
+site_5266,"Vinoba Nagara, Shivamogga - KSPCB",Shivamogga,Karnataka,25692,0.9767335766423357,191,seen,False
+site_5267,"Ibrahimpur, Vijayapura - KSPCB",Vijayapura,Karnataka,25522,0.9702706812652068,192,seen,False
+site_5269,"Deen Dayal Nagar, Sagar - MPPCB",Sagar,Madhya Pradesh,20377,0.7746730535279805,193,seen,False
+site_5273,"City Center, Gwalior - MPPCB",Gwalior,Madhya Pradesh,25259,0.960272201946472,194,seen,False
+site_5276,"Thavakkara, Kannur - Kerala PCB",Kannur,Kerala,20089,0.7637241484184915,195,seen,False
+site_5331,"Kariavattom, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala,22481,0.8546608880778589,196,seen,False
+site_5334,"Polayathode, Kollam - Kerala PCB",Kollam,Kerala,22074,0.8391879562043796,197,holdout,False
+site_5335,"Govt. High School Shikarpur, Patna - BSPCB",Patna,Bihar,24810,0.9432025547445255,198,seen,True
+site_5336,"DRM Office Danapur, Patna - BSPCB",Patna,Bihar,25593,0.972969890510949,199,seen,True
+site_5337,"Industrial Area, Hajipur - BSPCB",Hajipur,Bihar,25472,0.9683698296836983,200,seen,False
+site_5338,"SFTI Kusdihra, Gaya - BSPCB",Gaya,Bihar,25768,0.9796228710462287,201,seen,False
+site_5339,"Mini Secretariat, Charkhi Dadri - HSPCB",Charkhi Dadri,Haryana,25339,0.9633135644768857,202,seen,False
+site_5340,"New Industrial Town, Faridabad - HSPCB",Faridabad,Haryana,23531,0.8945787712895377,203,holdout,False
+site_5341,"Sector 30, Faridabad - HSPCB",Faridabad,Haryana,20313,0.7722399635036497,204,holdout,False
+site_5342,"Sector 11, Faridabad - HSPCB",Faridabad,Haryana,23869,0.9074285279805353,205,seen,False
+site_5344,"Teri Gram, Gurugram - HSPCB",Gurugram,Haryana,25220,0.9587895377128953,206,seen,False
+site_5345,"Sector-51, Gurugram - HSPCB",Gurugram,Haryana,25228,0.9590936739659367,207,seen,False
+site_5346,"Sikulpuikawn, Aizawl - Mizoram PCB",Aizawl,Mizoram,23584,0.8965936739659367,208,seen,False
+site_5361,"Arumbakkam, Chennai - TNPCB",Chennai,Tamil Nadu,24963,0.9490191605839416,209,seen,False
+site_5362,"Anthoni Pillai Nagar, Gummidipoondi - TNPCB",Gummidipoondi,Tamil Nadu,20504,0.7795012165450121,210,holdout,False
+site_5363,"Perungudi, Chennai - TNPCB",Chennai,Tamil Nadu,25572,0.9721715328467153,211,seen,False
+site_5364,"Royapuram, Chennai - TNPCB",Chennai,Tamil Nadu,23905,0.9087971411192214,212,seen,False
+site_5365,"Kodungaiyur, Chennai - TNPCB",Chennai,Tamil Nadu,24525,0.932367700729927,213,seen,False
+site_5367,"Meelavittan, Thoothukudi - TNPCB",Thoothukudi,Tamil Nadu,25360,0.9641119221411192,214,holdout,False
+site_5370,"Buddha Colony, Muzaffarpur - BSPCB",Muzaffarpur,Bihar,25696,0.9768856447688564,215,seen,False
+site_5375,"PWD Junction, Kohima - NPCB",Kohima,Nagaland,23983,0.9117624695863747,216,seen,False
+site_5390,"Corporation Ground, Thrissur - Kerala PCB",Thrissur,Kerala,20564,0.7817822384428224,217,seen,False
+site_5391,"Stuart Hill, Madikeri - KSPCB",Madikeri,Karnataka,25413,0.9661268248175182,218,seen,False
+site_5394,"Mazgaon, Mumbai - IITM",Mumbai,Maharashtra,21063,0.8007527372262774,219,holdout,False
+site_5396,"Deonar, Mumbai - IITM",Mumbai,Maharashtra,19362,0.7360857664233577,220,seen,False
+site_5397,"Khindipada-Bhandup West, Mumbai - IITM",Mumbai,Maharashtra,21093,0.8018932481751825,221,seen,False
+site_5398,"Navy Nagar-Colaba, Mumbai - IITM",Mumbai,Maharashtra,19455,0.7396213503649635,222,seen,False
+site_5399,"Chakala-Andheri East, Mumbai - IITM",Mumbai,Maharashtra,18558,0.7055200729927007,223,seen,False
+site_5400,"Borivali East, Mumbai - IITM",Mumbai,Maharashtra,19321,0.7345270681265207,224,holdout,False
+site_5401,"Sector-19A Nerul, Navi Mumbai - IITM",Navi Mumbai,Maharashtra,18715,0.7114887469586375,225,seen,False
+site_5402,"Malad West, Mumbai - IITM",Mumbai,Maharashtra,22301,0.8478178223844283,226,seen,False
+site_5403,"Siddharth Nagar-Worli, Mumbai - IITM",Mumbai,Maharashtra,19295,0.7335386253041363,227,seen,False
+site_5409,"Revenue Colony-Shivajinagar, Pune - IITM",Pune,Maharashtra,19566,0.7438412408759124,228,seen,False
+site_5412,"Kandivali East, Mumbai - MPCB",Mumbai,Maharashtra,22919,0.8713123479318735,229,seen,False
+site_5413,"Mulund West, Mumbai - MPCB",Mumbai,Maharashtra,22462,0.8539385644768857,230,holdout,False
+site_5415,"Diwator Nagar, Koppal - KSPCB",Koppal,Karnataka,20881,0.7938336374695864,231,holdout,False
+site_5417,"Pan Bazaar, Guwahati - PCBA",Guwahati,Assam,23512,0.8938564476885644,232,seen,False
+site_5419,"Panchal Nagar, Gadag - KSPCB",Gadag,Karnataka,22025,0.8373251216545012,233,seen,False
+site_5420,"Ashwini Nagar, Haveri - KSPCB",Haveri,Karnataka,18571,0.706014294403893,234,seen,False
+site_5421,"Kadri, Mangalore - KSPCB",Mangalore,Karnataka,24585,0.9346487226277372,235,seen,False
+site_5422,"Devaraj Urs Badavane, Davanagere - KSPCB",Davanagere,Karnataka,21695,0.824779501216545,236,holdout,False
+site_5423,"Jawahar Nagar, Puducherry - PPCC",Puducherry,Puducherry,25573,0.9722095498783455,237,seen,False
+site_5432,"Ramteerth Nagar, Belgaum - KSPCB",Belgaum,Karnataka,18882,0.7178375912408759,238,holdout,False
+site_5448,"B.Katihalli, Hassan - KSPCB",Hassan,Karnataka,18707,0.7111846107055961,239,seen,False
+site_5449,"Sardar Vallabhbhai Patel Stadium, Ahmedabad - IITM",Ahmedabad,Gujarat,20835,0.7920848540145985,240,seen,False
+site_5453,"Chandkheda, Ahmedabad - IITM",Ahmedabad,Gujarat,20286,0.771213503649635,241,seen,False
+site_5455,"SAC ISRO Satellite, Ahmedabad - IITM",Ahmedabad,Gujarat,18891,0.7181797445255474,242,seen,False
+site_5459,"Motilal Nehru NIT, Prayagraj - UPPCB",Prayagraj,Uttar Pradesh,24413,0.928109793187348,243,seen,False
+site_5460,"B R Ambedkar University, Lucknow - UPPCB",Lucknow,Uttar Pradesh,25952,0.98661800486618,244,seen,False
+site_5461,"Jhunsi, Prayagraj - UPPCB",Prayagraj,Uttar Pradesh,25222,0.9588655717761557,245,seen,False
+site_5462,"Kukrail Picnic Spot-1, Lucknow - UPPCB",Lucknow,Uttar Pradesh,25315,0.9624011557177615,246,seen,False
+site_5463,"Shastripuram, Agra - UPPCB",Agra,Uttar Pradesh,25162,0.9565845498783455,247,seen,False
+site_5464,"Manoharpur, Agra - UPPCB",Agra,Uttar Pradesh,25319,0.9625532238442822,248,holdout,False
+site_5465,"Sector-3B Avas Vikas Colony, Agra - UPPCB",Agra,Uttar Pradesh,25799,0.980801399026764,249,seen,False
+site_5468,"IESD Banaras Hindu University, Varanasi - UPPCB",Varanasi,Uttar Pradesh,25650,0.9751368613138686,250,seen,False
+site_5469,"Bhelupur, Varanasi - UPPCB",Varanasi,Uttar Pradesh,25737,0.9784443430656934,251,seen,False
+site_5472,"Madan Mohan Malaviya University of Technology, Gorakhpur - UPPCB",Gorakhpur,Uttar Pradesh,25245,0.9597399635036497,252,seen,False
+site_5474,"NSI Kalyanpur, Kanpur - UPPCB",Kanpur,Uttar Pradesh,25680,0.9762773722627737,253,seen,False
+site_5475,"Maldahiya, Varanasi - UPPCB",Varanasi,Uttar Pradesh,24316,0.9244221411192214,254,seen,False
+site_5476,"Kamalnath Nagar, Bettiah - BSPCB",Bettiah,Bihar,19197,0.7298129562043796,255,seen,False
+site_5478,"Gandak Colony, Motihari - BSPCB",Motihari,Bihar,23147,0.8799802311435523,256,holdout,False
+site_5479,"MIT-Daudpur Kothi, Muzaffarpur - BSPCB",Muzaffarpur,Bihar,23449,0.8914613746958637,257,seen,False
+site_5480,"Nagla Bhau, Firozabad - UPPCB",Firozabad,Uttar Pradesh,23739,0.9024863138686131,258,seen,False
+site_5481,"D M Colony, Bihar Sharif - BSPCB",Bihar Sharif,Bihar,22237,0.8453847323600974,259,seen,False
+site_5482,"Rohta, Agra - UPPCB",Agra,Uttar Pradesh,21736,0.8263381995133819,260,seen,False
+site_5483,"Omex Eternity, Vrindavan - UPPCB",Vrindavan,Uttar Pradesh,25283,0.9611846107055961,261,seen,False
+site_5484,"Nagar Nigam, Prayagraj - UPPCB",Prayagraj,Uttar Pradesh,25287,0.9613366788321168,262,seen,False
+site_5485,"Dada Peer, Sasaram - BSPCB",Sasaram,Bihar,22438,0.8530261557177615,263,holdout,False
+site_5489,"Dangi Tola, Rajgir - BSPCB",Rajgir,Bihar,21457,0.8157314476885644,264,holdout,False
+site_5490,"Town Hall, Munger - BSPCB",Munger,Bihar,22877,0.8697156326034063,265,seen,False
+site_5491,"Sector 22, Chandigarh - CPCC",Chandigarh,Chandigarh,24893,0.9463579683698297,266,holdout,False
+site_5500,"FTI Kidwai Nagar, Kanpur - UPPCB",Kanpur,Uttar Pradesh,25291,0.9614887469586375,267,holdout,False
+site_5501,"Shahjahan Garden, Agra - UPPCB",Agra,Uttar Pradesh,24556,0.9335462287104623,268,seen,False
+site_5503,"Mangala, Bilaspur - NTPC",Bilaspur,Chhattisgarh,23493,0.8931341240875912,269,seen,False
+site_5537,"Employment Office, Moradabad - UPPCB",Moradabad,Uttar Pradesh,24992,0.9501216545012166,270,seen,False
+site_5538,"New DM Office, Arrah - BSPCB",Arrah,Bihar,22512,0.8558394160583942,271,seen,False
+site_5539,"Kharahiya Basti, Araria - BSPCB",Araria,Bihar,21642,0.8227645985401459,272,seen,False
+site_5541,"Mayaganj, Bhagalpur - BSPCB",Bhagalpur,Bihar,24043,0.914043491484185,273,seen,False
+site_5543,"DM Office_Kachari Chowk, Bhagalpur - BSPCB",Bhagalpur,Bihar,24790,0.9424422141119222,274,seen,False
+site_5544,"Gurdeo Nagar, Aurangabad - BSPCB",Aurangabad,Bihar,19366,0.7362378345498783,275,seen,False
+site_5545,"Darshan Nagar, Chhapra - BSPCB",Chhapra,Bihar,23605,0.8973920316301703,276,seen,False
+site_5546,"Mirchaibari, Katihar - BSPCB",Katihar,Bihar,23247,0.8837819343065694,277,seen,False
+site_5547,"SDM Office_Khagra, Kishanganj - BSPCB",Kishanganj,Bihar,23008,0.8746958637469586,278,seen,False
+site_5548,"Kareemganj, Gaya - BSPCB",Gaya,Bihar,24460,0.9298965936739659,279,seen,False
+site_5549,"Mariam Nagar, Purnia - BSPCB",Purnia,Bihar,22604,0.8593369829683698,280,seen,False
+site_5551,"Police Line, Saharsa - BSPCB",Saharsa,Bihar,21769,0.8275927615571776,281,seen,False
+site_5552,"DM Office_Kasipur, Samastipur - BSPCB",Samastipur,Bihar,20385,0.7749771897810219,282,seen,False
+site_5553,"Chitragupta Nagar, Siwan - BSPCB",Siwan,Bihar,19862,0.7550942822384428,283,seen,False
+site_5554,"Buddhi Vihar, Moradabad - UPPCB",Moradabad,Uttar Pradesh,25312,0.962287104622871,284,seen,False
+site_5555,"Jigar Colony, Moradabad - UPPCB",Moradabad,Uttar Pradesh,25402,0.9657086374695864,285,seen,False
+site_5556,"Eco Herbal Park, Moradabad - UPPCB",Moradabad,Uttar Pradesh,24367,0.9263610097323601,286,seen,False
+site_5582,"Sector-53, Chandigarh - CPCC",Chandigarh,Chandigarh,24971,0.949323296836983,287,holdout,False
+site_5583,"Shivaji Nagar, Jhansi - UPPCB",Jhansi,Uttar Pradesh,22569,0.8580063868613139,288,seen,False
+site_5584,"Vibhab Nagar, Firozabad - UPPCB",Firozabad,Uttar Pradesh,20828,0.7918187347931873,289,seen,False
+site_5585,"Sardar Patel Inter College, Baghpat - UPPCB",Baghpat,Uttar Pradesh,22108,0.8404805352798054,290,seen,False
+site_5586,"HIMUDA Complex Phase-1, Baddi - HPPCB",Baddi,Himachal Pradesh,23410,0.8899787104622872,291,seen,False
+site_5587,"Bardowali, Agartala - Tripura SPCB",Agartala,Tripura,21817,0.8294175790754258,292,seen,False
+site_5590,"Zero Point GICI, Gangtok - SSPCB",Gangtok,Sikkim,19493,0.7410659975669099,293,seen,False
+site_5594,"Doon University, Dehradun - UKPCB",Dehradun,Uttarakhand,19723,0.7498099148418491,294,seen,False
+site_5595,"New Malakpet, Hyderabad - TSPCB",Hyderabad,Telangana,19687,0.748441301703163,295,seen,False
+site_5596,"ECIL Kapra, Hyderabad - TSPCB",Hyderabad,Telangana,18849,0.7165830291970803,296,seen,False
+site_5600,"Nacharam_TSIIC IALA, Hyderabad - TSPCB",Hyderabad,Telangana,19389,0.7371122262773723,297,seen,False
+site_5601,"Rajendra Nagar, Bareilly - UPPCB",Bareilly,Uttar Pradesh,21299,0.8097247566909975,298,holdout,False
+site_5603,"Kalindi Kunj, Khurja - UPPCB",Khurja,Uttar Pradesh,20495,0.7791590632603407,299,seen,False
+site_5613,"Transport Nagar, Moradabad - UPPCB",Moradabad,Uttar Pradesh,21123,0.8030337591240876,300,seen,False
+site_5620,"Kashiram Nagar, Moradabad - UPPCB",Moradabad,Uttar Pradesh,21235,0.8072916666666666,301,seen,False
+site_5625,"Chalai Bazaar, Ramanathapuram - TNPCB",Ramanathapuram,Tamil Nadu,18877,0.7176475060827251,302,seen,False
+site_5650,"Paryavaran Parisar, Bhopal - MPPCB",Bhopal,Madhya Pradesh,19135,0.727455900243309,303,seen,False
+site_5651,"IITG, Guwahati - PCBA",Guwahati,Assam,18639,0.7085994525547445,304,seen,False
+site_5658,"Girls College, Sivasagar - PCBA",Sivasagar,Assam,19220,0.7306873479318735,305,seen,False
+site_5661,"Maharaj Bada, Gwalior - MPPCB",Gwalior,Madhya Pradesh,18417,0.7001596715328468,306,seen,False

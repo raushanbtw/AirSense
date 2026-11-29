@@ -1,7 +1,8 @@
-import { LayoutDashboard, Bell, HeartPulse } from "lucide-react";
+import { LayoutDashboard, Bell, HeartPulse, Navigation } from "lucide-react";
 
 const ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, enabled: true },
+  { id: "routes", label: "Routes", icon: Navigation, enabled: true },
   { id: "alerts", label: "Notifications", icon: Bell, enabled: false },
   { id: "profile", label: "Profile", icon: HeartPulse, enabled: true },
 ];

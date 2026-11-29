@@ -5,6 +5,7 @@ import Sidebar from "./components/Sidebar";
 import BottomNav from "./components/BottomNav";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
+import RoutesPage from "./pages/RoutesPage";
 import useUserProfile from "./hooks/useUserProfile";
 import useTheme from "./hooks/useTheme";
 
@@ -65,6 +66,7 @@ function App() {
           <div hidden={page !== "profile"}>
             <Profile profile={profile} />
           </div>
+          {page === "routes" && <RoutesPage />}
         </div>
       </div>
 

@@ -1,0 +1,16 @@
+Stations in file: 559 | kept (AQI coverage >= 70%): 307
+Rows loaded: 7,987,328
+Invalid aqi: 0 values set to missing (outside 0..500)
+Invalid pm25_avg: 0 values set to missing (outside 0..999.9)
+Invalid pm10_avg: 27 values set to missing (outside 0..999.9)
+Invalid no2_avg: 0 values set to missing (outside 0..499.9)
+Invalid temperature: 1,269 values set to missing (outside -10..55)
+Invalid humidity: 0 values set to missing (outside 0..100)
+Invalid wind_speed: 2,710 values set to missing (outside 0..40)
+Duplicate (station, hour) rows removed: 0
+Hours filled by interpolation (gaps <= 6 h): 263,976
+Seen stations: 261 | held-out (never trained on): 46 | Patna stations (kept in training): 6
+train_idx: 1,415,828 windows
+val_idx: 142,088 windows
+test_idx: 618,237 windows
+test_unseen_idx: 104,733 windows

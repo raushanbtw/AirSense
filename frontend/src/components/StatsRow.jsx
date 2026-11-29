@@ -39,15 +39,34 @@ function Stat({ icon: Icon, tint, title, children }) {
   );
 }
 
-function StatsRow({ data }) {
+function StatsRow({ data, forecast }) {
   const weather = data?.weather;
   const monitor = nearestMonitor(data);
+  const fc = forecast?.data;
+  const err = fc?.expected_error;
+
+  let accuracy = "Choose a location";
+  let accuracyNote = "Shown once a forecast exists";
+  if (forecast?.loading) {
+    accuracy = "Calculating...";
+    accuracyNote = null;
+  } else if (fc) {
+    accuracy = typeof err?.mae === "number" ? `±${Math.round(err.mae)} AQI` : "n/a";
+    accuracyNote = `typical error · confidence ${fc.data_quality.confidence}`;
+  } else if (forecast?.error) {
+    accuracy = "n/a";
+    accuracyNote = "Forecast unavailable";
+  }
 
   return (
     <section className="stats">
       <Stat icon={Gauge} tint="tint-grey" title="Forecast Accuracy">
-        Not available yet
-        <small className="tiny block">Needs the model (Milestone 2)</small>
+        {accuracy}
+        {accuracyNote && (
+          <small className="tiny block" title={err?.basis || ""}>
+            {accuracyNote}
+          </small>
+        )}
       </Stat>
 
       <Stat icon={MapPin} tint="tint-blue" title="Nearest Monitor">

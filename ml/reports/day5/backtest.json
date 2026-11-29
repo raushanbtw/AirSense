@@ -1,0 +1,51 @@
+{
+  "cases": 300,
+  "skipped_insufficient_data": 3,
+  "model_version": "run1",
+  "model": {
+    "MAE": 41.57,
+    "RMSE": 62.38,
+    "MAE@1h": 40.5,
+    "MAE@6h": 40.47,
+    "MAE@12h": 41.81,
+    "MAE@24h": 44.02
+  },
+  "persistence_of_interpolated_input": {
+    "MAE": 42.41,
+    "RMSE": 63.09,
+    "MAE@1h": 40.43,
+    "MAE@6h": 40.89,
+    "MAE@12h": 43.3,
+    "MAE@24h": 44.52
+  },
+  "persistence_of_true_station_value (not available in deployment)": {
+    "MAE": 18.3,
+    "RMSE": 34.1,
+    "MAE@1h": 2.38,
+    "MAE@6h": 12.14,
+    "MAE@12h": 19.01,
+    "MAE@24h": 28.11
+  },
+  "error_by_distance_to_nearest_other_station": {
+    "<5 km": {
+      "cases": 123,
+      "model_MAE": 39.3,
+      "persistence_interpolated_MAE": 40.1
+    },
+    "5-15 km": {
+      "cases": 37,
+      "model_MAE": 70.9,
+      "persistence_interpolated_MAE": 73.2
+    },
+    "15-50 km": {
+      "cases": 70,
+      "model_MAE": 36.3,
+      "persistence_interpolated_MAE": 36.9
+    },
+    ">50 km": {
+      "cases": 70,
+      "model_MAE": 35.4,
+      "persistence_interpolated_MAE": 35.7
+    }
+  }
+}

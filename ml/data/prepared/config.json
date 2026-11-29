@@ -1,0 +1,15 @@
+{
+  "window": 72,
+  "horizon": 24,
+  "n_stations": 307,
+  "n_hours": 26304,
+  "n_features": 7,
+  "start_time_ist": "2022-01-01 00:00:00",
+  "train_end_idx": 21167,
+  "val_end_idx": 23375,
+  "train_end": "2024-05-31 23:00",
+  "val_end": "2024-08-31 23:00",
+  "max_gap": 6,
+  "min_coverage": 0.7,
+  "index_formula": "station = idx // n_hours ; t = idx % n_hours ; input = series[station, t : t+window] (+ time_feats) ; target = series[station, t+window : t+window+horizon, 0]"
+}

@@ -1,4 +1,27 @@
+# Dependencies
 node_modules/
+
+# Environment variables
 .env
+.env.*
+
+# Build files
 dist/
 *.log
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large ML datasets
+ml/data/raw/
+ml/data/processed/
+ml/data/prepared/
+ml/data/cleaned/
+ml/data/model_ready/
+
+# Generated ML files
+ml/models/

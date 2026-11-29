@@ -6,11 +6,13 @@ import {
   Settings,
   ChevronsLeft,
   ChevronsRight,
+  Navigation,
 } from "lucide-react";
 import Logo from "./Logo";
 
 const ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, enabled: true },
+  { id: "routes", label: "Map & Routes", icon: Navigation, enabled: true },
   { id: "alerts", label: "Alerts & Notifications", icon: Bell, enabled: false },
   { id: "profile", label: "My Health Profile", icon: HeartPulse, enabled: true },
   { id: "history", label: "Exposure History", icon: History, enabled: false },
