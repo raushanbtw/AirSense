@@ -1,8 +1,7 @@
 import { api } from "../api";
 
-// CHANGE THESE to your real endpoints
-const PAST_URL = "/history/aqi";   // should return the last 24 h
-const FORECAST_URL = "/ml/forecast"; // should return the next 24 h
+const PAST_URL = "/history/aqi";
+const FORECAST_URL = "/ml/forecast";
 
 const HOUR = 3600000;
 
@@ -27,9 +26,20 @@ export async function fetchTimeline(lat, lon) {
     api.get(FORECAST_URL, { params: { lat, lon, hours: 24 } }),
   ]);
 
+  const pastPts = past.status === "fulfilled" ? clean(past.value.data) : [];
+  let fcPts = fc.status === "fulfilled" ? clean(fc.value.data) : [];
+
+  // forecast still replays 2022-2024 data: shift it to start right after "now"
+  if (pastPts.length && fcPts.length) {
+    fcPts.sort((a, b) => a.t - b.t);
+    const lastT = Math.max(...pastPts.map((p) => p.t));
+    const offset = lastT + HOUR - fcPts[0].t;
+    if (Math.abs(offset) > 2 * HOUR) fcPts = fcPts.map((p) => ({ ...p, t: p.t + offset }));
+  }
+
   return {
-    past: past.status === "fulfilled" ? clean(past.value.data) : [],
-    forecast: fc.status === "fulfilled" ? clean(fc.value.data) : [],
+    past: pastPts,
+    forecast: fcPts,
     errors: [
       past.status === "rejected" && "Past 24 h data unavailable",
       fc.status === "rejected" && "Forecast unavailable",
@@ -38,19 +48,32 @@ export async function fetchTimeline(lat, lon) {
 }
 
 // Merge both series into one array and bridge them so the line is continuous.
+const FADE_HOURS = 6; // how long the correction takes to fade out
+
 export function buildTimeline(past, forecast) {
+  const lastPast = past.reduce((a, b) => (!a || b.t > a.t ? b : a), null);
+  const nowT = lastPast?.t ?? null;
+
+  const future = forecast
+    .filter((p) => nowT == null || p.t > nowT)
+    .sort((a, b) => a.t - b.t);
+
+  // gap between the real current AQI and the model's first predicted hour
+  const offset = lastPast && future.length ? lastPast.aqi - future[0].aqi : 0;
+
   const map = new Map();
   past.forEach((p) => map.set(p.t, { t: p.t, past: p.aqi }));
-  forecast.forEach((p) => {
+
+  future.forEach((p, i) => {
+    const weight = Math.max(0, 1 - i / FADE_HOURS); // 1 -> 0 over FADE_HOURS
     const row = map.get(p.t) || { t: p.t };
-    row.forecast = p.aqi;
+    row.forecast = Math.max(0, Math.round(p.aqi + offset * weight));
     map.set(p.t, row);
   });
-  const rows = [...map.values()].sort((a, b) => a.t - b.t);
 
-  // "Now" is the last real observation, not the browser clock. This matters
-  // while your forecast still replays the 2022-2024 dataset.
-  const lastPast = [...rows].reverse().find((r) => r.past != null);
-  if (lastPast && lastPast.forecast == null) lastPast.forecast = lastPast.past;
-  return { rows, nowT: lastPast?.t ?? null };
+  // the forecast line starts at the real current AQI
+  if (lastPast) map.get(nowT).forecast = lastPast.aqi;
+
+  const rows = [...map.values()].sort((a, b) => a.t - b.t);
+  return { rows, nowT };
 }

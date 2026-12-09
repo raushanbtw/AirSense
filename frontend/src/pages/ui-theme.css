@@ -1,0 +1,42 @@
+.ui-card {
+  border-radius: 16px; padding: 16px 18px; color: #e6edf7;
+  border: 1px solid rgba(120, 150, 200, 0.28);
+  background: linear-gradient(160deg, #1b2a48, #111c33);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+.ui-blue   { background: linear-gradient(160deg, #16305a, #0f1f3d); border-color: #27487f; }
+.ui-green  { background: linear-gradient(160deg, #11402f, #0c261e); border-color: #1d6048; }
+.ui-purple { background: linear-gradient(160deg, #2c2260, #1a1438); border-color: #46388c; }
+.ui-red    { background: linear-gradient(160deg, #4d2025, #2b1216); border-color: #7a3039; }
+.ui-amber  { background: linear-gradient(160deg, #4a3a12, #2a200a); border-color: #7a6120; }
+
+.ui-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.ui-row > * { flex: 1 1 200px; }
+.ui-label { font-size: 12px; opacity: 0.7; }
+.ui-value { font-size: 26px; font-weight: 700; }
+.ui-muted { opacity: 0.7; font-size: 13px; }
+
+.ui-search { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.ui-search-box {
+  flex: 1 1 280px; display: flex; align-items: center; gap: 10px;
+  padding: 0 16px; height: 46px; border-radius: 999px;
+  background: #0d1526; border: 2px solid #26354f;
+}
+.ui-search-box:focus-within { border-color: #22b8e8; box-shadow: 0 0 14px rgba(34, 184, 232, 0.35); }
+.ui-search-box input {
+  flex: 1; background: transparent; border: 0; outline: 0; color: #e6edf7; font-size: 15px;
+}
+.ui-btn {
+  height: 46px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #1a2640; color: #e6edf7; border: 1px solid #33466b; font-size: 15px;
+}
+.ui-btn:hover { background: #22325a; }
+.ui-btn:disabled { opacity: 0.6; cursor: default; }
+.ui-results { margin-top: 8px; display: grid; gap: 4px; }
+.ui-results button {
+  text-align: left; padding: 10px 14px; border-radius: 10px; cursor: pointer;
+  background: #101a30; color: #e6edf7; border: 1px solid #26354f;
+}
+.ui-results button:hover { background: #1b2a48; }
+.ui-error { color: #ff7b72; }

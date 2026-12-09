@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Wind, Activity, HeartPulse, CalendarDays, Map as MapIcon } from "lucide-react";
 import useLocation from "../hooks/useLocation";
 import { TrendCard, ForecastCard } from "../components/MlCards";
@@ -10,6 +11,7 @@ import StatsRow from "../components/StatsRow";
 import AdvisoryCard from "../components/AdvisoryCard";
 import TrafficCard from "../components/TrafficCard";
 import PollutionMap from "../components/PollutionMap";
+import { saveLocation } from "../utils/sharedLocation";
 
 // Testing aid: add ?previewAqi=30 to the address to see the banner for that AQI
 function readPreview() {
@@ -26,6 +28,18 @@ function Dashboard({ user }) {
   const hasLocation = Boolean(location.coords);
   const data = environment.data;
   const waqi = data?.airQuality?.waqi;
+
+  // share the detected location with the AQI History page
+  useEffect(() => {
+    const c = location.coords;
+    if (c) {
+      saveLocation({
+        lat: c.latitude ?? c.lat,
+        lon: c.longitude ?? c.lon,
+        name: "My location",
+      });
+    }
+  }, [location.coords]);
 
   return (
     <main className="dash">
@@ -67,8 +81,8 @@ function Dashboard({ user }) {
 
       <Section title="24-Hour Forecast" icon={CalendarDays}>
         <div className="cat-row">
-          <ForecastCard forecast={forecast} hasLocation={hasLocation} />
-          <TrendCard forecast={forecast} hasLocation={hasLocation} />
+          <ForecastCard forecast={forecast} hasLocation={hasLocation} currentAqi={waqi?.aqi} />
+          <TrendCard forecast={forecast} hasLocation={hasLocation} currentAqi={waqi?.aqi} />
         </div>
       </Section>
 

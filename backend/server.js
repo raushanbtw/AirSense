@@ -21,6 +21,7 @@ app.use("/api/traffic", require("./routes/trafficRoutes"));
 app.use("/api/environment", require("./routes/environmentRoutes"));
 app.use("/api/geocode", require("./routes/geocodeRoutes"));
 app.use("/api/ml", require("./routes/mlRoutes"));
+app.use("/api/history", require("./routes/historyRoutes"));
 
 connectMongo();
 
