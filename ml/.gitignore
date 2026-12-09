@@ -1,0 +1,6 @@
+__pycache__/
+*.bak
+.venv/
+.pytest_cache/
+.pytest_cache/
+*.duckdb

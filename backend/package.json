@@ -4,7 +4,11 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "collect": "node scripts/collect.js",
+    "test:alerts": "node scripts/testAlertLogic.js"
   },
   "keywords": [],
   "type": "commonjs",
@@ -15,7 +19,6 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "express-validator": "^7.3.2",
-    "firebase-admin": "^14.5.1",
     "mongoose": "^9.12.1",
     "web-push": "^4.0.0"
   }

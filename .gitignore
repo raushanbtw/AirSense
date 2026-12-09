@@ -24,4 +24,8 @@ ml/data/cleaned/
 ml/data/model_ready/
 
 # Generated ML files
-ml/models/
+ml/models/ml/data/processed/
+ml/data/prepared/*.parquet
+ml/data/prepared/*.npy
+ml/data/prepared/*.npz
+ml/data/prepared/*.npy

@@ -4,7 +4,7 @@ const ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, enabled: true },
   { id: "routes", label: "Routes", icon: Navigation, enabled: true },
   { id: "alerts", label: "Notifications", icon: Bell, enabled: true },
-  { id: "history", label: "History", icon: History, enabled: true },
+  { id: "history", label: "AQI History", icon: History, enabled: true },
   { id: "profile", label: "Profile", icon: User, enabled: true },
 ];
 

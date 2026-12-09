@@ -6,15 +6,13 @@ import BottomNav from "./components/BottomNav";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import RoutesPage from "./pages/RoutesPage";
-import useUserProfile from "./hooks/useUserProfile";
-import useTheme from "./hooks/useTheme";
+import History from "./pages/History";
 import AlertsPanel from "./components/alerts/AlertsPanel";
-import HistoryPage from "./pages/HistoryPage";
 import SettingsPanel from "./components/alerts/SettingsPanel";
 import useUnreadCount from "./components/alerts/useUnreadCount";
+import useUserProfile from "./hooks/useUserProfile";
+import useTheme from "./hooks/useTheme";
 import useIsMobile from "./hooks/useIsMobile";
-import History from "./pages/History";
-
 
 const SIDEBAR_KEY = "airsense_sidebar";
 
@@ -49,7 +47,7 @@ function App() {
     try {
       localStorage.setItem(SIDEBAR_KEY, next ? "collapsed" : "open");
     } catch {
-      // ignore: the choice just won't survive a reload
+      // the choice just won't survive a reload
     }
   };
 
@@ -60,8 +58,8 @@ function App() {
         onNavigate={setPage}
         collapsed={collapsed}
         onToggle={toggleSidebar}
+        unread={unread}
       />
-      <BottomNav page={page} onNavigate={setPage} unread={unread} />
 
       <div className="main">
         <Header
@@ -81,13 +79,14 @@ function App() {
           </div>
           {activePage === "routes" && <RoutesPage />}
           {activePage === "alerts" && <AlertsPanel userId={profile.user?._id} />}
-          {activePage === "history" && <HistoryPage />}
-          {activePage === "settings" && !isMobile && <SettingsPanel userId={profile.user?._id} />}
+          {activePage === "history" && <History />}
+          {activePage === "settings" && !isMobile && (
+            <SettingsPanel userId={profile.user?._id} />
+          )}
         </div>
-
       </div>
 
-      <BottomNav page={page} onNavigate={setPage} />
+      <BottomNav page={page} onNavigate={setPage} unread={unread} />
     </div>
   );
 }

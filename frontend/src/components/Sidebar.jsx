@@ -15,7 +15,7 @@ const ITEMS = [
   { id: "routes", label: "Map & Routes", icon: Navigation, enabled: true },
   { id: "alerts", label: "Alerts & Notifications", icon: Bell, enabled: true },
   { id: "profile", label: "My Health Profile", icon: HeartPulse, enabled: true },
-  { id: "history", label: "Exposure History", icon: History, enabled: true },
+  { id: "history", label: "AQI History", icon: History, enabled: true },
   { id: "settings", label: "Settings", icon: Settings, enabled: true },
 ];
 
