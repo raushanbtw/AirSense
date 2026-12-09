@@ -11,6 +11,7 @@ async function forward(res, path, options = {}) {
   }
 }
 
+router.get("/history", (req, res) => forward(res, `/api/v1/history?${new URLSearchParams(req.query)}`));
 router.get("/forecast", (req, res) => forward(res, `/api/v1/forecast?${new URLSearchParams(req.query)}`));
 router.get("/estimate", (req, res) => forward(res, `/api/v1/aqi/estimate?${new URLSearchParams(req.query)}`));
 router.get("/health-impact", (req, res) => forward(res, `/api/v1/health-impact?${new URLSearchParams(req.query)}`));

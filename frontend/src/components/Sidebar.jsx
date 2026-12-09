@@ -13,13 +13,13 @@ import Logo from "./Logo";
 const ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, enabled: true },
   { id: "routes", label: "Map & Routes", icon: Navigation, enabled: true },
-  { id: "alerts", label: "Alerts & Notifications", icon: Bell, enabled: false },
+  { id: "alerts", label: "Alerts & Notifications", icon: Bell, enabled: true },
   { id: "profile", label: "My Health Profile", icon: HeartPulse, enabled: true },
-  { id: "history", label: "Exposure History", icon: History, enabled: false },
-  { id: "settings", label: "Settings", icon: Settings, enabled: false },
+  { id: "history", label: "Exposure History", icon: History, enabled: true },
+  { id: "settings", label: "Settings", icon: Settings, enabled: true },
 ];
 
-function Sidebar({ page, onNavigate, collapsed, onToggle }) {
+function Sidebar({ page, onNavigate, collapsed, onToggle, unread = 0 }) {
   const ToggleIcon = collapsed ? ChevronsRight : ChevronsLeft;
 
   return (
@@ -51,6 +51,9 @@ function Sidebar({ page, onNavigate, collapsed, onToggle }) {
               >
                 <Icon size={20} />
                 <span className="nav-label">{item.label}</span>
+                {item.id === "alerts" && unread > 0 && (
+                  <span className="nav-badge">{unread > 99 ? "99+" : unread}</span>
+                )}
               </button>
             </li>
           );

@@ -14,10 +14,45 @@ const userSchema = new mongoose.Schema(
 
     alertPreferences: {
       enabled: { type: Boolean, default: true },
-      aqiThreshold: { type: Number, default: 100, min: 0, max: 500 },
+      pushEnabled: { type: Boolean, default: true },
+      aqiThreshold: { type: Number, default: 150, min: 0, max: 500 },
     },
+
+    // Where alerts are checked. Set from the Profile page.
+    location: {
+      latitude: { type: Number, min: -90, max: 90 },
+      longitude: { type: Number, min: -180, max: 180 },
+      label: { type: String, trim: true },
+    },
+
+    // Bookkeeping so the same episode does not alert every check
+    alertState: {
+      armed: { type: Boolean, default: true },
+      lastSentAt: Date,
+      lastCategory: String,
+      lastAqi: Number,
+    },
+
+    // Browser push (Firebase Cloud Messaging) registration tokens
+    pushTokens: [
+      {
+        token: { type: String, required: true },
+        addedAt: { type: Date, default: Date.now },
+      },
+    ],
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+    toJSON: {
+      // Never send push tokens or alert bookkeeping to the browser
+      transform: (doc, ret) => {
+        delete ret.pushTokens;
+        delete ret.alertState;
+        delete ret.__v;
+        return ret;
+      },
+    },
+  }
 );
 
 module.exports = mongoose.model("User", userSchema);

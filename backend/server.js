@@ -6,6 +6,8 @@ const connectMongo = require("./config/db");
 const app = express();
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
+app.use("/api/alerts", require("./routes/alertRoutes"));
+app.use("/api/settings", require("./routes/settingsRoutes"));
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });

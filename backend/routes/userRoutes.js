@@ -18,28 +18,25 @@ const userRules = [
     .withMessage("AQI threshold must be between 0 and 500"),
 ];
 
-// Copy only the fields we allow
-function pickUserFields(b) {
-  const fields = {
-    name: b.name,
-    email: b.email,
-    healthProfile: {
-      asthma: Boolean(b.healthProfile?.asthma),
-      elderly: Boolean(b.healthProfile?.elderly),
-      children: Boolean(b.healthProfile?.children),
-    },
-    alertPreferences: {
-      enabled: b.alertPreferences?.enabled !== false,
-      aqiThreshold:
-        b.alertPreferences?.aqiThreshold !== undefined
-          ? Number(b.alertPreferences.aqiThreshold)
-          : 100,
-    },
-  };
-  if (b.age !== undefined && b.age !== null && b.age !== "") {
-    fields.age = Number(b.age);
+// Copy only the fields we allow, as { "path": value }. Fields the request does not mention are left alone,
+// so saving the profile never resets the alert threshold, the saved alert location or the push tokens.
+function allowedFields(b) {
+  const f = { name: b.name, email: b.email };
+  if (b.healthProfile) {
+    f["healthProfile.asthma"] = Boolean(b.healthProfile.asthma);
+    f["healthProfile.elderly"] = Boolean(b.healthProfile.elderly);
+    f["healthProfile.children"] = Boolean(b.healthProfile.children);
   }
-  return fields;
+  if (b.alertPreferences?.enabled !== undefined) {
+    f["alertPreferences.enabled"] = b.alertPreferences.enabled !== false;
+  }
+  if (b.alertPreferences?.aqiThreshold !== undefined) {
+    f["alertPreferences.aqiThreshold"] = Number(b.alertPreferences.aqiThreshold);
+  }
+  if (b.age !== undefined && b.age !== null && b.age !== "") {
+    f.age = Number(b.age);
+  }
+  return f;
 }
 
 function handleSaveError(error, res) {
@@ -61,7 +58,9 @@ router.post("/", userRules, async (req, res) => {
   }
 
   try {
-    const user = await User.create(pickUserFields(req.body));
+    const user = new User();
+    user.set(allowedFields(req.body)); // schema defaults (threshold 150, alerts on) fill whatever is missing
+    await user.save();
     res.status(201).json(user);
   } catch (error) {
     handleSaveError(error, res);
@@ -103,7 +102,7 @@ router.put("/:id", userRules, async (req, res) => {
       return res.status(404).json({ error: "User not found" });
     }
 
-    const fields = pickUserFields(req.body);
+    const fields = allowedFields(req.body);
     user.set(fields);
     if (fields.age === undefined) user.age = undefined;
 
@@ -113,6 +112,7 @@ router.put("/:id", userRules, async (req, res) => {
     handleSaveError(error, res);
   }
 });
+
 // Find a user by email ("sign in" without a password: development only)
 router.post(
   "/lookup",
@@ -136,4 +136,5 @@ router.post(
     }
   }
 );
+
 module.exports = router;

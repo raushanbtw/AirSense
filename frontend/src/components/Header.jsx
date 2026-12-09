@@ -28,7 +28,6 @@ function Header({ status, userName, theme, onTheme }) {
           </button>
         </div>
 
-        <span className="chip">Backend: {status}</span>
         <span className="chip">
           <User size={14} /> {userName || "Guest"}
         </span>

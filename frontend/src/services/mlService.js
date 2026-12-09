@@ -40,3 +40,8 @@ export function mlErrorMessage(err) {
   if (err?.code === "ECONNABORTED") return "The service took too long to answer.";
   return "Forecast service is not reachable.";
 }
+
+export async function getHistory(lat, lon, hours = 24) {
+  const { data } = await api.get("/ml/history", { params: { lat, lon, hours }, timeout: 90000 });
+  return data;
+}

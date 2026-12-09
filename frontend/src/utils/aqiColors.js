@@ -1,11 +1,14 @@
+export const CPCB_BANDS = [
+  { max: 50,  label: "Good",         color: "#2e9e4f" },
+  { max: 100, label: "Satisfactory", color: "#8bc34a" },
+  { max: 200, label: "Moderate",     color: "#f2c230" },
+  { max: 300, label: "Poor",         color: "#f08a24" },
+  { max: 400, label: "Very Poor",    color: "#e0443e" },
+  { max: 500, label: "Severe",       color: "#8e1b3a" },
+];
+
 export function aqiCategory(aqi) {
-  if (typeof aqi !== "number") return { label: "No data", color: "#6b7280" };
-  if (aqi <= 50) return { label: "Good", color: "#16a34a" };
-  if (aqi <= 100) return { label: "Moderate", color: "#ca8a04" };
-  if (aqi <= 150) return { label: "Unhealthy for sensitive groups", color: "#ea580c" };
-  if (aqi <= 200) return { label: "Unhealthy", color: "#dc2626" };
-  if (aqi <= 300) return { label: "Very unhealthy", color: "#7c3aed" };
-  return { label: "Hazardous", color: "#7f1d1d" };
+  return CPCB_BANDS.find((b) => aqi <= b.max) || CPCB_BANDS[CPCB_BANDS.length - 1];
 }
 
 // Three moods for the banner image: good, moderate ("average") and poor ("bad")

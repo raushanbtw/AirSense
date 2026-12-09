@@ -8,19 +8,69 @@ from spatial_interp import haversine_km, interpolate
 OSRM_URL = "https://router.project-osrm.org/route/v1/driving"
 
 
-def fetch_routes(src, dst, provider="osrm", max_routes=3, timeout=20):
-    """src, dst = (lat, lon). Returns [{'distance_km','duration_min','coords':[(lat,lon),...]}], fastest first."""
+def _osrm(points, alternatives=False, timeout=20):
+    """points = [(lat, lon), ...]. Returns a list of {'distance_km','duration_min','coords'}; [] on failure."""
+    path = ";".join(f"{lon},{lat}" for lat, lon in points)
+    params = {"overview": "full", "geometries": "geojson", "steps": "false"}
+    if alternatives:
+        params["alternatives"] = 3
+    try:
+        r = requests.get(f"{OSRM_URL}/{path}", params=params, timeout=timeout)
+        r.raise_for_status()
+        data = r.json()
+    except (requests.RequestException, ValueError):
+        return []
+    if data.get("code") != "Ok":
+        return []
+    return [{"distance_km": rt["distance"] / 1000, "duration_min": rt["duration"] / 60,
+             "coords": [(c[1], c[0]) for c in rt["geometry"]["coordinates"]]} for rt in data.get("routes", [])]
+
+
+def _via_points(src, dst, frac=0.18):
+    """Two points beside the middle of the straight line (left and right), to force a different road."""
+    mlat, mlon = (src[0] + dst[0]) / 2, (src[1] + dst[1]) / 2
+    dlat, dlon = dst[0] - src[0], dst[1] - src[1]
+    return [(mlat + s * (-dlon) * frac, mlon + s * dlat * frac) for s in (1, -1)]
+
+
+def _is_duplicate(a, b):
+    """True when two routes are practically the same road."""
+    if abs(a["distance_km"] - b["distance_km"]) > max(0.5, 0.02 * a["distance_km"]):
+        return False
+    if abs(a["duration_min"] - b["duration_min"]) > max(1.0, 0.03 * a["duration_min"]):
+        return False
+    return True
+
+
+def fetch_routes(src, dst, provider="osrm", max_routes=3, timeout=12, max_detour=1.6):
+    """src, dst = (lat, lon). Returns [{'distance_km','duration_min','coords'}], fastest first.
+    The direct request and two side-point requests run in parallel."""
+    from concurrent.futures import ThreadPoolExecutor
+
     if provider != "osrm":
         raise NotImplementedError("Only OSRM is wired in; add Google Directions here later (same return format).")
-    url = f"{OSRM_URL}/{src[1]},{src[0]};{dst[1]},{dst[0]}"
-    r = requests.get(url, params={"alternatives": max_routes, "overview": "full", "geometries": "geojson", "steps": "false"}, timeout=timeout)
-    r.raise_for_status()
-    data = r.json()
-    if data.get("code") != "Ok" or not data.get("routes"):
-        raise RuntimeError(f"routing failed: {data.get('code')} {data.get('message', '')}")
-    routes = [{"distance_km": rt["distance"] / 1000, "duration_min": rt["duration"] / 60,
-               "coords": [(c[1], c[0]) for c in rt["geometry"]["coordinates"]]} for rt in data["routes"][:max_routes]]
-    return sorted(routes, key=lambda x: x["duration_min"])
+
+    jobs = [([src, dst], True)] + [([src, v, dst], False) for v in _via_points(src, dst)]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = list(pool.map(lambda j: _osrm(j[0], alternatives=j[1], timeout=timeout), jobs))
+
+    candidates = [rt for res in results for rt in res]
+    if not candidates:
+        raise RuntimeError("routing failed: no route found between the two points")
+
+    candidates.sort(key=lambda x: x["duration_min"])
+    fastest = candidates[0]["duration_min"]
+
+    kept = []
+    for rt in candidates:
+        if rt["duration_min"] > fastest * max_detour:
+            continue
+        if any(_is_duplicate(rt, k) for k in kept):
+            continue
+        kept.append(rt)
+        if len(kept) == max_routes:
+            break
+    return kept
 
 
 def segment(coords, seg_km=1.0):

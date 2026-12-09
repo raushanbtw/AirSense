@@ -8,6 +8,13 @@ import Profile from "./pages/Profile";
 import RoutesPage from "./pages/RoutesPage";
 import useUserProfile from "./hooks/useUserProfile";
 import useTheme from "./hooks/useTheme";
+import AlertsPanel from "./components/alerts/AlertsPanel";
+import HistoryPage from "./pages/HistoryPage";
+import SettingsPanel from "./components/alerts/SettingsPanel";
+import useUnreadCount from "./components/alerts/useUnreadCount";
+import useIsMobile from "./hooks/useIsMobile";
+import History from "./pages/History";
+
 
 const SIDEBAR_KEY = "airsense_sidebar";
 
@@ -24,6 +31,9 @@ function App() {
   const [page, setPage] = useState("dashboard");
   const [collapsed, setCollapsed] = useState(readCollapsed);
   const profile = useUserProfile();
+  const isMobile = useIsMobile();
+  const activePage = isMobile && page === "settings" ? "profile" : page;
+  const unread = useUnreadCount(profile.user?._id);
   const { theme, setTheme } = useTheme();
 
   useEffect(() => {
@@ -51,6 +61,7 @@ function App() {
         collapsed={collapsed}
         onToggle={toggleSidebar}
       />
+      <BottomNav page={page} onNavigate={setPage} unread={unread} />
 
       <div className="main">
         <Header
@@ -59,15 +70,21 @@ function App() {
           theme={theme}
           onTheme={setTheme}
         />
+
         <div className="content">
-          <div hidden={page !== "dashboard"}>
+          <div hidden={activePage !== "dashboard"}>
             <Dashboard user={profile.user} />
           </div>
-          <div hidden={page !== "profile"}>
+          <div hidden={activePage !== "profile"}>
             <Profile profile={profile} />
+            {isMobile && <SettingsPanel userId={profile.user?._id} />}
           </div>
-          {page === "routes" && <RoutesPage />}
+          {activePage === "routes" && <RoutesPage />}
+          {activePage === "alerts" && <AlertsPanel userId={profile.user?._id} />}
+          {activePage === "history" && <HistoryPage />}
+          {activePage === "settings" && !isMobile && <SettingsPanel userId={profile.user?._id} />}
         </div>
+
       </div>
 
       <BottomNav page={page} onNavigate={setPage} />
