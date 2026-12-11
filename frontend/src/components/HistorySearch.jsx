@@ -62,12 +62,12 @@ export default function HistorySearch({ onChange }) {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && search()}
           />
+          <button type="button" className="ui-btn" onClick={search} disabled={busy}>
+            {busy ? "..." : "Search"}
+          </button>
         </div>
-        <button className="ui-btn" onClick={detect} disabled={busy}>
+        <button type="button" className="ui-btn" onClick={detect} disabled={busy}>
           <LocateFixed size={16} /> Detect Current Location
-        </button>
-        <button className="ui-btn" onClick={search} disabled={busy}>
-          {busy ? "..." : "Search"}
         </button>
       </div>
       {results.length > 0 && (

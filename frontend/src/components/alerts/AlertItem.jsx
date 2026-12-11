@@ -14,9 +14,9 @@ export default function AlertItem({ alert, onRead, onDismiss, onDelete }) {
         {alert.pushSent && <span>Push sent</span>}
       </div>
       <div className="alert-actions">
-        {onRead && !alert.read && <button onClick={() => onRead(alert._id)}>Mark as read</button>}
-        {onDismiss && <button onClick={() => onDismiss(alert._id)}>Dismiss</button>}
-        {onDelete && <button onClick={() => onDelete(alert._id)}>Delete</button>}
+        {onRead && !alert.read && <button className="btn-read" onClick={() => onRead(alert._id)}>Mark as read</button>}
+        {onDismiss && <button className="btn-dismiss" onClick={() => onDismiss(alert._id)}>Dismiss</button>}
+        {onDelete && <button className="btn-delete" onClick={() => onDelete(alert._id)}>Delete</button>}
       </div>
     </div>
   );

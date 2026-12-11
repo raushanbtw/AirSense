@@ -63,5 +63,5 @@ export default function RouteMap({ routes = [], selected = null, source = null, 
     else if (bounds.length === 1) map.current.setView(bounds[0], 11);
   }, [routes, selected, source, dest]);
 
-  return <div ref={el} style={{ height, width: "100%", borderRadius: 8, margin: "8px 0" }} />;
+  return <div ref={el} className="route-map" style={{ height }} />;
 }

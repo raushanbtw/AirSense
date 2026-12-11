@@ -1,78 +1,224 @@
 /* ==========================================================================
-   AIRSENSE DASHBOARD STYLES
-   ==========================================================================
+   AIRSENSE STYLES (cleaned: every rule appears once, themes use variables)
 
-   CONTENTS
-    1. Reset and base
-    2. Page layout
-    3. Sidebar
-    4. Top bar
-    5. Light / dark theme switch
-    6. Cards, colour tints and text helpers
-    7. Hero banner and search bar
-    8. Dashboard categories (pollutants, stats, rows, forecast, traffic, map)
-    9. Profile page
-   10. Light mode theme
-   11. Dark mode theme
-   12. Neon search bar animation
-   13. Small screens
-   14. Reduced motion
+   1. Theme variables (light = default, dark = [data-theme="dark"])
+   2. Reset and base
+   3. Page layout
+   4. Sidebar and logo
+   5. Top bar and theme switch
+   6. Cards, tints, text helpers
+   7. Hero banner and search
+   8. Dashboard categories
+   9. Profile page
+  10. Dark-only extras (neon search, map)
+  11. Small screens and reduced motion
 
-   WHERE TO CHANGE COMMON THINGS
-    - Card colours ........ section 6 (base), 10 (light), 11 (dark)
-    - Shadow edges ........ section 10 (light), 11 (dark)
-    - Glass effect ........ section 10 (light mode only)
-    - Neon speed / colours  section 12
-    - Sizes of pollutant numbers ... section 8
-    - Gap between categories ....... section 2 (.dash)
-
-   RULE OF THUMB: a rule that only applies in one theme goes in section 10 or
-   11. Everything else goes in the section for that part of the page.
+   To change a colour, edit section 1. Nothing else needs to change.
    ========================================================================== */
 
 
 /* ==========================================================================
-   1. RESET AND BASE
+   1. THEME VARIABLES
+   Each tint has 3 values: -  background, -b border, -d the deeper inner box
    ========================================================================== */
 
+/* LIGHT THEME: every colour and size is a variable here. Change colours in this block. */
+:root {
+  color-scheme: light;
+
+  --page-bg: linear-gradient(180deg, #f7faff 0%, #eef4fc 100%);
+  --text: #1f2933;
+  --text-soft: #52606d;
+  --text-tiny: #52606d;
+  --muted: #7b8794;
+  --heading: #17324d;
+  --cat-icon:  #004a06;
+  --err: #b42318;
+  --ok: #137333;
+  --link: #0b5d7a;
+  --link-hover-bg: #e6f2f7;
+
+  --card-bg: #ffffff;
+  --card-border: #f0dbdb;
+  --card-shadow: 0 1px 2px rgba(20, 50, 90, 0.06), 0 6px 18px rgba(20, 50, 90, 0.07);
+  --inner-bg: #f1f5fb;
+  --chip-bg: #ffffff;
+  --chip-border: #d5deea;
+  --chip-shadow: 0 1px 2px rgba(20, 50, 90, 0.08);
+  --bar-bg: #dbe3ee;
+  --input-bg: #ffffff;
+  --input-text: #1f2933;
+  --input-border: #cbd5e1;
+  --pop-bg: #ffffff;
+  --pop-text: #1f2933;
+  --pop-line: #e4e7eb;
+  --topbar-bg: transparent;
+
+  --hero-text: #17324d;
+  --hero-text-soft: #3e4c59;
+  --mood-good: #15803d;
+  --mood-moderate: #b45309;
+  --mood-poor: #dc2626;
+  --hero-num-shadow: none;
+  --sb-edge: rgba(25, 125, 0, 0.4);
+
+  --btn-bg: #004a06;
+  --btn-bg-hover: #00760c;
+  --btn-text: #ffffff;
+  --symbol-color: #098b00;
+  --btn-glow: rgba(0, 111, 15, 0.35);
+
+  --z: 1; /* page zoom, raised on very large screens (section 16) */
+
+  /* sidebar */
+  --sb-bg: linear-gradient(180deg, #ffffff 0%, #eef4fd 100%);
+  --sb-text: #25405f;
+  --sb-border: #dbe4f0;
+  --sb-item-line: rgba(3, 75, 0, 0.1);
+  --sb-hover: rgba(0, 110, 42, 0.08);
+  --sb-active: linear-gradient(90deg, #0d4200eb 0%, #004401ec 100%);
+  --sb-active-text: #ffffff;
+  --sb-shadow: none;
+  --brand-box-bg: #ffffff;
+  --brand-box-border: #dbe4f0;
+
+  /* hero banner: the photo stays, this dark layer sits on top of it */
+  --hero-shade: linear-gradient(100deg, rgba(255, 255, 255, 0.94) 0%, rgba(243, 248, 255, 0.88) 45%, rgba(236, 244, 255, 0.45) 100%);
+  --hero-border: #cdd6e3;
+  --hero-shadow: 0 6px 22px rgba(10, 40, 90, 0.25);
+
+  /* tints */
+  --white:  #ffffff; --white-b:  #d5deea; --white-d:  #f1f5fb;
+  --blue:   #eaf2ffc9; --blue-b:   #c4dafac1; --blue-d:   #d6e6ffe3;
+  --green:  #e8f8efc1; --green-b:  #b5e4c8d6; --green-d:  #cdf1dce0;
+  --purple: #f1edfcd0; --purple-b: #d6caf2df; --purple-d: #e3dafae1;
+  --pink:   #e8f8ef; --pink-b:   #b5e4c8; --pink-d:  #cdf1dc;
+  --yellow: #eaf2ff; --yellow-b:   #c4dafa; --yellow-d:   #d6e6ff;
+  --red:    #e8f8ef; --red-b:    #b5e4c8; --red-d:    #cdf1dc;
+  --teal:   #e2f6f6; --teal-b:   #a8d9d9; --teal-d:   #c6ecec;
+  --grey:   #eef1f6; --grey-b:   #d0d7e2; --grey-d:   #dde3ec;
+}
+
+/* DARK THEME: the same variable names with dark values. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page-bg: #07070b;
+  --text: #f2f2f7;
+  --text-soft: #a9a9bd;
+  --text-tiny: #8a8aa0;
+  --muted: #7a7a90;
+  --heading: #ececf5;
+  --cat-icon: #8b8bf0;
+  --err: #ff7063;
+  --ok: #69e199;
+  --link: #7cc4f5;
+  --link-hover-bg: #22272d;
+
+  --btn-bg: #7ed321;
+  --btn-bg-hover: #93e63a;
+  --btn-text: #10200a;
+  --symbol-color: #7ed321;
+  --btn-glow: rgba(126, 211, 33, 0.4);
+
+  --card-bg: #1a1e22;
+  --card-border: #2c3137;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --inner-bg: #14171a;
+  --chip-bg: #1a1e22;
+  --chip-border: #2c3137;
+  --chip-shadow: none;
+  --bar-bg: #2c3137;
+  --input-bg: #111417;
+  --input-text: #f2f2f7;
+  --input-border: #2f353b;
+  --pop-bg: #1a1e22;
+  --pop-text: #f2f2f7;
+  --pop-line: #2c3137;
+  --topbar-bg: transparent;
+
+  --sb-bg: linear-gradient(180deg, #10101a 0%, #0b0b12 100%);
+  --sb-text: #d6d6e6;
+  --sb-border: rgba(255, 255, 255, 0.08);
+  --sb-item-line: rgba(255, 255, 255, 0.07);
+  --sb-hover: rgba(255, 255, 255, 0.07);
+  --sb-active: linear-gradient(135deg, #4f4fd6 0%, #6a6af0 100%);
+  --sb-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --brand-box-bg: rgba(255, 255, 255, 0.03);
+  --brand-box-border: rgba(255, 255, 255, 0.08);
+
+  /* hero: the tint matches the page colour, light grey border */
+  --hero-text: #ffffff;
+  --hero-text-soft: #d3e8f6;
+  --mood-good: #4ade80;
+  --mood-moderate: #facc15;
+  --mood-poor: #ff5a5a;
+  --hero-num-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --sb-edge: rgba(255, 255, 255, 0.4);
+  --hero-shade: linear-gradient(90deg, rgba(7, 7, 11, 0.97) 0%, rgba(9, 9, 16, 0.9) 38%, rgba(22, 16, 52, 0.4) 75%, rgba(22, 16, 52, 0.15) 100%);
+  --hero-border: rgba(255, 255, 255, 0.2);
+  --hero-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+
+  --deep: #14171a;
+  --white: #1a1e22; --white-b: #2c3137; --white-d: var(--deep);
+  --blue: #1a1e22; --blue-b: #2c3137; --blue-d: var(--deep);
+  --green: #1a1e22; --green-b: #2c3137; --green-d: var(--deep);
+  --purple: #1a1e22; --purple-b: #2c3137; --purple-d: var(--deep);
+  --pink: #1a1e22; --pink-b: #2c3137; --pink-d: var(--deep);
+  --yellow: #1a1e22; --yellow-b: #2c3137; --yellow-d: var(--deep);
+  --red: #1a1e22; --red-b: #2c3137; --red-d: var(--deep);
+  --teal: #1a1e22; --teal-b: #2c3137; --teal-d: var(--deep);
+  --grey: #1a1e22; --grey-b: #2c3137; --grey-d: var(--deep);
+}
+
+
+/* ==========================================================================
+   2. RESET AND BASE
+   ========================================================================== */
+
+/* Padding and border are counted inside every element's width. */
 * {
   box-sizing: border-box;
 }
 
+/* Page background, base font and text colour. */
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background: #bbd1fd; /* the light theme draws its own background in section 10 */
-  color: #1f2933;
+  background: var(--page-bg);
+  background-attachment: fixed;
+  color: var(--text);
 }
 
-h1,
-h2,
-h3,
-p {
+/* Remove the browser's default gaps around headings and paragraphs. */
+h1, h2, h3, p {
   margin: 0;
 }
 
+/* Base style of ALL buttons: theme colour, round corners, smooth hover. */
 button {
   font: inherit;
   cursor: pointer;
   border: none;
   border-radius: 20px;
   padding: 8px 14px;
-  background: #00002de8;
-  color: #ffffff;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  transition: background 0.2s, transform 0.12s, box-shadow 0.2s;
 }
 
+/* Faded look for buttons that cannot be clicked. */
 button:disabled {
   opacity: 0.6;
   cursor: default;
 }
 
+/* Small gap on the left of secondary buttons. */
 button.secondary {
-  background: #52606d;
   margin-left: 8px;
 }
 
+/* Inputs use the same font as the page. */
 input[type="text"],
 input[type="email"],
 input[type="number"] {
@@ -81,14 +227,16 @@ input[type="number"] {
 
 
 /* ==========================================================================
-   2. PAGE LAYOUT
+   3. PAGE LAYOUT
    ========================================================================== */
 
+/* Whole page: sidebar on the left, content on the right. */
 .app {
   display: flex;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--z, 1));
 }
 
+/* Right side of the page (top bar + content). */
 .main {
   flex: 1;
   min-width: 0;
@@ -96,39 +244,43 @@ input[type="number"] {
   flex-direction: column;
 }
 
+/* Space around the page content. */
 .content {
-  padding: 0 20px 24px;
+  padding: 0 36px 24px 20px;
 }
 
-/* The dashboard: a centred column with a big gap between categories */
+/* Centred column that holds all dashboard sections. */
 .dash {
   display: grid;
   gap: 34px;
-  max-width: 1320px;
+  max-width: 1600px;
   margin: 0 auto;
   padding-bottom: 24px;
 }
 
-/* One category = a heading plus its cards */
+/* One dashboard section (heading + cards). */
 .category {
   display: grid;
   gap: 12px;
 }
 
+/* Section heading row (icon + title). */
 .category-title {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0 2px;
   font-size: 1.1rem;
-  color: #17324d;
+  color: var(--heading);
 }
 
+/* Colour of the section heading icon. */
 .category-title svg {
-  color: #2f7fe0;
+  color: var(--cat-icon);
 }
 
-/* thin line after the heading */
+/* the line after the heading */
+/* Thin line after the section heading. */
 .category-title::after {
   content: "";
   flex: 1;
@@ -137,151 +289,274 @@ input[type="number"] {
   opacity: 0.15;
 }
 
+/* Small note on the right of a section heading. */
+.category-meta {
+  order: 2;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-tiny);
+}
+
 
 /* ==========================================================================
-   3. SIDEBAR
+   4. SIDEBAR AND LOGO
    ========================================================================== */
 
+/* Floating rounded sidebar panel. */
 .sidebar {
+  display: flex;
+  flex-direction: column;
   width: 230px;
   flex-shrink: 0;
   position: sticky;
-  top: 0;
-  height: 100vh;
-  padding: 16px 10px;
-  color: #ffffff;
-  background: linear-gradient(180deg, #f8f8f8 0%, #abdbff 60%, #d7e6ff 100%);
+  top: 12px;
+  align-self: flex-start;
+  height: calc(100vh / var(--z, 1) - 24px);
+  margin: 12px 0 12px 12px;
+  padding: 16px 12px;
+  border-radius: 22px;
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  border: 1px solid var(--sb-border);
+  box-shadow: var(--sb-shadow);
   transition: width 0.25s ease;
 }
 
-/* With your own picture: a blue layer on top keeps the text readable.
-   The picture itself is set from Sidebar.jsx through --sidebar-image. */
-.sidebar.has-image {
-  /* background-image: linear-gradient(rgba(125, 113, 113, 0.613), rgba(93, 137, 155, 0.172)),
-    var(--sidebar-image); */
-  background-size: cover;
-  background-position: center;
-}
-
+/* Menu list without bullets. */
 .sidebar ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 4px;
+  gap: 2px;
 }
 
-.brand {
+/* Thin line between menu items. */
+.sidebar li {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--sb-item-line);
+}
+
+/* Logo box: logo on the left, hide/show button on the right */
+/* Box at the top of the sidebar (logo + hide button). */
+.brand-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 10px 18px;
-  font-size: 1.3rem;
-  font-weight: 700;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 8px 10px;
+  border: 1px solid var(--brand-box-border);
+  border-radius: 16px;
+  background: var(--brand-box-bg);
 }
 
+/* Two logo images are rendered; CSS shows the one for the current theme */
+/* Logo size (sidebar and top bar). */
+.brand-logo,
+.topbar-logo {
+  height: 40px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+}
+
+/* The dark-mode logo is hidden by default (light mode shows the light logo). */
+.logo-dark {
+  display: none;
+}
+
+/* Dark mode: hide the light-mode logo. */
+:root[data-theme="dark"] .logo-light {
+  display: none;
+}
+
+/* Dark mode: show the dark-mode logo. */
+:root[data-theme="dark"] .logo-dark {
+  display: block;
+}
+
+/* Text logo used when no logo image exists. */
+.logo-fallback,
+.brand-fallback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--sb-text);
+}
+
+/* Button that hides / shows the sidebar. */
+.collapse-btn {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--sb-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sb-text);
+}
+
+/* Tint when hovering the hide button. */
+.collapse-btn:hover {
+  background: var(--sb-hover);
+}
+
+/* One sidebar menu button. */
 .nav-btn {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
   width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
   background: transparent;
-  color: #000000;
+  color: var(--sb-text);
+  font-weight: 500;
   text-align: left;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.12s;
 }
 
+/* Sidebar hover: tint plus a light bottom edge. */
 .nav-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--sb-hover);
+  box-shadow: inset 0 -2px 0 var(--sb-edge);
 }
 
+/* Selected item: soft gradient */
+/* Selected sidebar item (gradient). */
 .sidebar li.active .nav-btn {
-  background: #2f7fe0;
-  color: #fff;
+  background: var(--sb-active);
+  color: var(--sb-active-text);
   font-weight: 600;
+  box-shadow: 0 4px 12px rgba(10, 100, 100, 0.25);
 }
 
+/* Menu item that is not available. */
 .nav-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
+/* Quote box at the bottom of the sidebar (optional) */
+/* Quote box at the bottom of the sidebar. */
+.sidebar-quote {
+  margin-top: auto;
+  padding: 12px 14px;
+  border: 1px solid var(--brand-box-border);
+  border-radius: 14px;
+  background: var(--brand-box-bg);
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--text-soft);
+}
+
 /* Hidden state: icons only */
+/* Hidden sidebar: narrow, icons only. */
 .sidebar.collapsed {
   width: 68px;
 }
 
-.sidebar.collapsed .nav-label {
+/* Hidden sidebar: hide the text labels. */
+.sidebar.collapsed .nav-label,
+.sidebar.collapsed .sidebar-quote,
+.sidebar.collapsed .logo-fallback strong {
   display: none;
 }
 
+/* Hidden sidebar: centre the icons. */
 .sidebar.collapsed .nav-btn {
   justify-content: center;
   padding: 10px 0;
 }
 
-.sidebar.collapsed .brand {
-  justify-content: center;
-  padding-left: 0;
-  padding-right: 0;
+/* Hidden sidebar: stack the logo box vertically. */
+.sidebar.collapsed .brand-row {
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+/* Hidden sidebar: hide the logo. */
+.sidebar.collapsed .brand-logo,
+.sidebar.collapsed .logo-light,
+.sidebar.collapsed .logo-dark,
+.sidebar.collapsed .logo-fallback {
+  display: none !important;
+}
+
+/* Hidden sidebar: only the hide button stays, no box around it. */
+.sidebar.collapsed .brand-row {
+  border: none;
+  background: transparent;
 }
 
 
 /* ==========================================================================
-   4. TOP BAR
+   5. TOP BAR AND THEME SWITCH
    ========================================================================== */
 
+/* Top bar (logo, theme switch, user chip). It has the same colour as the page. */
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 14px 20px;
+  padding: 14px 36px 14px 24px;
+  background: var(--topbar-bg);
 }
 
+/* Page title in the top bar. */
 .topbar h1 {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
 }
 
+/* Small grey text under a title. */
 .subtitle {
   font-size: 0.9rem;
-  color: #52606d;
+  color: var(--text-soft);
 }
 
+/* Right side of the top bar, always pushed to the right. */
 .topbar-right {
   display: flex;
   gap: 8px;
+  margin-left: auto;
 }
 
+/* Small rounded pill (user name). */
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #fff;
-  border: 1px solid #cdd4de;
-  border-radius: 999px;
   padding: 6px 12px;
+  border: 1px solid var(--chip-border);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--text);
+  box-shadow: var(--chip-shadow);
   font-size: 0.85rem;
 }
 
-
-/* ==========================================================================
-   5. LIGHT / DARK THEME SWITCH
-   A sliding knob (::before) moves under the sun and moon icons.
-   ========================================================================== */
-
+/* Sliding knob under the sun and moon icons */
+/* Light / dark switch. */
 .theme-toggle {
   position: relative;
   display: inline-flex;
-  background: #fff;
-  border: 1px solid #cdd4de;
-  border-radius: 999px;
   padding: 3px;
+  border: 1px solid var(--chip-border);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  box-shadow: var(--chip-shadow);
 }
 
-/* The knob */
+/* The sliding round knob of the switch. */
 .theme-toggle::before {
   content: "";
   position: absolute;
@@ -290,16 +565,18 @@ input[type="number"] {
   width: 34px;
   height: 28px;
   border-radius: 999px;
-  background: #0b5d7a;
+  background: var(--btn-bg);
   z-index: 0;
   transition: transform 0.4s cubic-bezier(0.4, 1.5, 0.5, 1), background 0.3s;
 }
 
+/* Dark mode: the knob moves to the moon side. */
 :root[data-theme="dark"] .theme-toggle::before {
   transform: translateX(34px);
-  background: #2f7fe0;
+  background: var(--btn-bg);
 }
 
+/* The sun and moon buttons. */
 .theme-toggle button {
   position: relative;
   z-index: 1;
@@ -311,53 +588,58 @@ input[type="number"] {
   padding: 0;
   border-radius: 999px;
   background: transparent;
-  color: #52606d;
+  color: var(--text-soft);
 }
 
-/* The knob is the highlight, so the active button stays transparent */
+/* The active sun / moon button. */
 .theme-toggle button.on {
   background: transparent;
-  color: #fff;
+  color: var(--btn-text);
 }
 
-/* Icons spin and fade when they become active or inactive */
+/* Smooth spin of the sun / moon icon. */
 .theme-toggle button svg {
   transition: transform 0.8s ease, opacity 0.3s, color 0.3s;
 }
 
+/* Inactive icon: smaller and faded. */
 .theme-toggle button:not(.on) svg {
   opacity: 0.6;
   transform: rotate(-40deg) scale(0.85);
 }
 
+/* Active icon: bigger. */
 .theme-toggle button.on svg {
   opacity: 1;
   transform: rotate(60deg) scale(1.1);
 }
 
+/* Sun icon colour. */
 .theme-toggle button:first-child.on svg {
   color: #ffc94a; /* sun */
 }
 
+/* Moon icon colour. */
 .theme-toggle button:last-child.on svg {
-  color: #181818; /* moon */
+  color: var(--btn-text); /* moon */
 }
 
 
 /* ==========================================================================
-   6. CARDS, COLOUR TINTS AND TEXT HELPERS
+   6. CARDS, TINTS, TEXT HELPERS
+   A tint class only sets three variables; the card reads them.
    ========================================================================== */
 
-/* Base card. The shadow here is a fallback: sections 10 and 11 set the
-   real edge for each theme. */
+/* Base card: every box on the pages uses this. */
 .card {
-  background: #fff;
-  border: 1px solid #dde3ea;
-  border-radius: 14px;
+  background: var(--t-bg, var(--card-bg));
+  border: 1px solid var(--t-border, var(--card-border));
+  border-radius: 16px;
   padding: 14px 16px;
-  box-shadow: 0 2px 6px rgba(15, 40, 80, 0.1);
+  box-shadow: var(--card-shadow);
 }
 
+/* Card title. */
 .card h2 {
   display: flex;
   align-items: center;
@@ -366,48 +648,65 @@ input[type="number"] {
   font-size: 1.05rem;
 }
 
-/* Colour tints: each box gets its own colour so it stands out from the page */
-.tint-white  { background: #ffffff; border-color: #cdd7e4; }
-.tint-blue   { background: #dcecff; border-color: #a9cbf5; }
-.tint-green  { background: #dbf4e5; border-color: #a6dcbd; }
-.tint-purple { background: #e9e0fb; border-color: #c6b5ee; }
-.tint-pink   { background: #fde0e6; border-color: #f2b3c0; }
-.tint-yellow { background: #fff0c9; border-color: #efd07c; }
-.tint-red    { background: #fddcd8; border-color: #f0a79e; }
-.tint-teal   { background: #d8f2f2; border-color: #9fd6d6; }
-.tint-grey   { background: #e6eaf0; border-color: #c5cdd9; }
+.tint-white  { --t-bg: var(--white);  --t-border: var(--white-b);  --t-deep: var(--white-d); }
+.tint-blue   { --t-bg: var(--blue);   --t-border: var(--blue-b);   --t-deep: var(--blue-d); }
+.tint-green  { --t-bg: var(--green);  --t-border: var(--green-b);  --t-deep: var(--green-d); }
+.tint-purple { --t-bg: var(--purple); --t-border: var(--purple-b); --t-deep: var(--purple-d); }
+.tint-pink   { --t-bg: var(--pink);   --t-border: var(--pink-b);   --t-deep: var(--pink-d); }
+.tint-yellow { --t-bg: var(--yellow); --t-border: var(--yellow-b); --t-deep: var(--yellow-d); }
+.tint-red    { --t-bg: var(--red);    --t-border: var(--red-b);    --t-deep: var(--red-d); }
+.tint-teal   { --t-bg: var(--teal);   --t-border: var(--teal-b);   --t-deep: var(--teal-d); }
+.tint-grey   { --t-bg: var(--grey);   --t-border: var(--grey-b);   --t-deep: var(--grey-d); }
 
-/* Small boxes that sit inside cards */
+/* small boxes inside cards use the deeper tint */
+/* Small inner boxes inside cards use the deeper tint. */
 .pollutant-value,
 .fc-box,
 .icon-bubble {
-  background: rgba(241, 255, 248, 0);
+  background: var(--t-deep, var(--inner-bg));
 }
 
-/* Text helpers */
+/* small status pill (e.g. "Good", "Moderate") */
+/* Small status pill (for example Good / Moderate). */
+.status-badge {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #1f2933;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* Small grey text. */
 .small {
-  font-size: 0.8rem;
-  color: #3e4c59;
   margin-bottom: 8%;
+  font-size: 0.8rem;
+  color: var(--text-soft);
 }
 
+/* Extra small text. */
 .tiny {
   font-size: 0.72rem;
-  color: #52606d;
+  color: var(--text-tiny);
 }
 
+/* Make an inline element take a full line. */
 .block {
   display: block;
 }
 
+/* Red error text. */
 .error {
-  color: #b42318;
+  color: var(--err);
 }
 
+/* Green success text. */
 .success {
-  color: #137333;
+  color: var(--ok);
 }
 
+/* One line of advice text. */
 .advice-line {
   margin: 6px 0;
   font-size: 0.88rem;
@@ -415,58 +714,53 @@ input[type="number"] {
 
 
 /* ==========================================================================
-   7. HERO BANNER AND SEARCH BAR
+   7. HERO BANNER AND SEARCH
    ========================================================================== */
 
+/* Top banner with the AQI, location and search. */
 .hero {
   position: relative;
   min-height: 220px;
-  border-radius: 16px;
+  border: 1px solid var(--hero-border);
+  border-radius: 18px;
   overflow: hidden;
-  color: #ffffff;
-  box-shadow: 0 3px 10px rgba(10, 40, 90, 0.25); /* fallback, see sections 10/11 */
+  color: var(--hero-text);
+  box-shadow: var(--hero-shadow);
 }
 
-/* Photo (or drawn skyline) fills the whole banner */
+/* Photo (or drawn skyline) fills the banner */
+/* Photo layer of the banner (1px bigger on every side to hide edge lines). */
 .scene {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
 }
 
+/* Make the photo fill the banner. */
 .scene-img {
   object-fit: cover;
   object-position: center;
   transition: filter 0.8s;
 }
 
-/* White fog over the photo. Its strength is set from HeroImage.jsx
-   according to the AQI. */
+/* White fog over the photo; HeroImage.jsx sets its strength from the AQI */
+/* White fog over the photo; its strength depends on the AQI. */
 .fog {
   pointer-events: none;
-  background: linear-gradient(
-    to top,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(255, 255, 255, 0.6) 55%,
-    rgba(255, 255, 255, 0.25) 100%
-  );
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.6) 55%, rgba(255, 255, 255, 0.25) 100%);
   transition: opacity 0.6s;
 }
 
-/* Dark layer on the left so the white text stays readable */
+/* Dark layer so the white text stays readable; the photo shows through on the right */
+/* Colour tint over the photo so the text stays readable. */
 .hero-shade {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(8, 28, 66, 0.777) 0%,
-    rgba(8, 28, 66, 0.8) 32%,
-    rgba(8, 28, 66, 0.25) 75%,
-    rgba(8, 28, 66, 0) 100%
-  );
+  inset: -1px;
+  background: var(--hero-shade);
 }
 
+/* Content of the banner (AQI block on the left, info on the right). */
 .hero-body {
   position: relative;
   display: flex;
@@ -475,31 +769,52 @@ input[type="number"] {
   padding: 18px 22px;
 }
 
-/* Left: the big AQI number */
+/* Left part of the banner: AQI number and level. */
 .hero-aqi {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-width: 150px;
+  min-width: 0;
 }
 
+/* Row with the text "Current AQI" and the level pill. */
+.hero-aqi-top {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 16px;
+}
+
+/* The text "Current AQI". */
 .hero-label {
+  color: var(--hero-text);
   font-size: 0.95rem;
+  font-weight: 500;
 }
 
+/* The big AQI number. */
 .hero-number {
   font-size: 4.5rem;
   font-weight: 800;
   line-height: 1.2;
+  text-shadow: var(--hero-num-shadow);
 }
 
+.hero.mood-good .hero-number     { color: var(--mood-good); } /* AQI 0 to 50 */
+.hero.mood-moderate .hero-number { color: var(--mood-moderate); } /* AQI 51 to 100 */
+.hero.mood-poor .hero-number     { color: var(--mood-poor); } /* AQI above 100 */
+
+/* Small level pill (Moderate, Poor ...). */
 .hero-pill {
-  padding: 4px 14px;
+  padding: 2px 10px;
   border-radius: 999px;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
 }
 
+/* "Preview, not real data" note. */
 .hero-preview {
   margin-top: 6px;
   padding: 2px 8px;
@@ -508,25 +823,39 @@ input[type="number"] {
   font-size: 0.72rem;
 }
 
-/* Right: place name, details and search */
+/* Right part of the banner: location and search; vertical line on its left. */
 .hero-main {
   flex: 1;
   min-width: 280px;
+  padding-left: 26px;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
 }
 
+/* Place name with the pin icon. */
 .hero-place {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 1.2rem;
+  color: var(--hero-text-soft);
 }
 
+/* Small info lines under the place name. */
 .hero-sub {
   margin-top: 4px;
-  font-size: 0.85rem;
-  opacity: 0.95;
+  font-size: 0.8rem;
+  color: var(--hero-text-soft);
 }
 
+/* first line under the place name = latitude / longitude, in a mono font */
+/* First info line (accuracy / coordinates) in a mono font. */
+.hero-place + .hero-sub {
+  font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+/* Red error message inside the banner. */
 .hero-error {
   display: inline-block;
   margin-top: 6px;
@@ -536,82 +865,112 @@ input[type="number"] {
   font-size: 0.85rem;
 }
 
-/* Search bar (the animated neon edge is in section 12) */
-.searchbar {
+/* Search: a text pill plus two separate buttons */
+/* Row with the search bar and the Detect button. */
+.search-row {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  max-width: 700px;
+  align-items: center;
+  gap: 10px;
+  max-width: 900px;
   margin-top: 12px;
-  padding: 6px 8px 6px 14px;
-  border-radius: 999px;
-  background: #fff;
-  color: #1f2933;
 }
 
+/* The search bar pill (the Search button sits inside it). */
+.searchbar {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px 3px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 999px;
+  background: var(--input-bg);
+  color: var(--input-text);
+}
+
+/* Text box inside the search bar. */
 .searchbar input {
-  flex: 1;
-  min-width: 160px;
+  flex: 1 1 0;
+  min-width: 0;
   border: none;
   outline: none;
   background: transparent;
+  color: inherit;
 }
 
-.searchbar button {
+/* Light mode: blue glow while typing in the search bar. */
+:root:not([data-theme="dark"]) .searchbar:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* Shape of the search buttons. */
+.search-btn {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 7px 16px;
+  font-size: 0.85rem;
   border-radius: 999px;
-  background: #0b2d63;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-.searchbar button.ghost {
-  background: #fff;
-  color: #0b3a66;
-  border: 1px solid #cbd2d9;
+/* Colour of the Search and Detect buttons. */
+.search-btn.detect,
+.search-btn.go {
+  background: var(--btn-bg);
+  color: var(--btn-text);
 }
 
 /* Place search results */
+/* Search result list. */
 .results {
   list-style: none;
   margin: 8px 0 0;
   padding: 0;
 }
 
+/* Result list box inside the banner. */
 .hero-results {
   max-width: 700px;
   padding: 4px;
   border-radius: 10px;
-  background: #fff;
-  color: #1f2933;
+  background: var(--pop-bg);
+  color: var(--pop-text);
 }
 
+/* Line between result items. */
 .hero-results li + li {
-  border-top: 1px solid #e4e7eb;
+  border-top: 1px solid var(--pop-line);
 }
 
+/* One search result row (looks like a link). */
 button.link {
   display: block;
   width: 100%;
   padding: 8px 10px;
   background: none;
-  color: #0b5d7a;
+  color: var(--link);
   text-align: left;
 }
 
+/* Tint when hovering a search result. */
 button.link:hover {
-  background: #e6f2f7;
+  background: var(--link-hover-bg);
 }
 
-/* "Enter coordinates instead" */
+/* The text "Enter coordinates instead". */
 .hero-details summary {
   margin-top: 10px;
   font-size: 0.85rem;
   cursor: pointer;
 }
 
+/* Latitude / longitude input row. */
 .hero-details .coords {
   display: flex;
   flex-wrap: wrap;
@@ -619,6 +978,7 @@ button.link:hover {
   margin-top: 6px;
 }
 
+/* Coordinate input boxes. */
 .hero-details input {
   width: 130px;
   padding: 6px 9px;
@@ -631,32 +991,42 @@ button.link:hover {
    8. DASHBOARD CATEGORIES
    ========================================================================== */
 
-/* ----- 8.1 Air Pollutants ----- */
+/* ----- Air Pollutants ----- */
 
+/* Grid of pollutant cards (5 in a row). */
 .pollutant-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 12px;
-  align-items: stretch; /* all five cards share one height */
+  align-items: stretch;
 }
 
-/* Card content is a column, so the value box can sit at the bottom */
+/* One pollutant card. */
 .pollutant {
   display: flex;
   flex-direction: column;
   padding: 12px 14px;
 }
 
+/* Row with symbol, name and level badge. */
 .pollutant-head {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
+/* Pollutant name (CO, PM10 ...): white in dark mode, black in light mode. */
 .pollutant-name {
+  color: var(--text);
   font-size: 1.3rem;
 }
 
+/* Pollutant symbol: one colour for all symbols. */
+.pollutant-icon {
+  color: var(--symbol-color);
+}
+
+/* Short description of the pollutant. */
 .pollutant-desc {
   margin-top: 6px;
   min-height: 2.6em;
@@ -664,7 +1034,8 @@ button.link:hover {
   line-height: 1.35;
 }
 
-/* The value box is pinned to the bottom, so all numbers line up */
+/* pinned to the bottom so all numbers line up */
+/* Value box at the bottom of the card. */
 .pollutant-value {
   margin-top: auto;
   padding: 10px 6px;
@@ -674,6 +1045,7 @@ button.link:hover {
   font-weight: 700;
 }
 
+/* Big number in the value box. */
 .pollutant-number {
   display: block;
   font-size: 2rem;
@@ -681,6 +1053,7 @@ button.link:hover {
   line-height: 1.1;
 }
 
+/* Unit under the number. */
 .pollutant-value small {
   display: block;
   margin-top: 2px;
@@ -688,7 +1061,7 @@ button.link:hover {
   font-weight: 500;
 }
 
-/* Source line under the value: two lines at most, so every card ends equally */
+/* Station name under the card (two lines at most). */
 .pollutant > .tiny {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -698,8 +1071,9 @@ button.link:hover {
   min-height: 2.6em;
 }
 
-/* ----- 8.2 Stats ----- */
+/* ----- Stats ----- */
 
+/* Grid of the stat cards. */
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -707,6 +1081,7 @@ button.link:hover {
   align-items: stretch;
 }
 
+/* One stat card. */
 .stat {
   display: flex;
   align-items: center;
@@ -714,6 +1089,7 @@ button.link:hover {
   padding: 12px 14px;
 }
 
+/* Round holder for an icon. */
 .icon-bubble {
   display: grid;
   place-items: center;
@@ -723,18 +1099,21 @@ button.link:hover {
   border-radius: 50%;
 }
 
+/* Stat label. */
 .stat-title {
   display: block;
   font-size: 0.8rem;
-  color: #3e4c59;
+  color: var(--text-soft);
 }
 
+/* Stat value. */
 .stat-value {
   font-size: 1.2rem;
 }
 
-/* ----- 8.3 Rows of side-by-side cards (Health & Traffic, Forecast) ----- */
+/* ----- Rows of side-by-side cards ----- */
 
+/* Row of cards side by side. */
 .cat-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -742,74 +1121,85 @@ button.link:hover {
   align-items: stretch;
 }
 
+/* Cards in a row get the same height. */
 .cat-row > .card {
   display: flex;
   flex-direction: column;
 }
 
-/* ----- 8.4 Traffic speed bar ----- */
+/* ----- Traffic bar ----- */
 
+/* Grey track of a progress bar. */
 .bar {
   height: 10px;
   margin: 8px 0;
   border-radius: 6px;
-  background: #d9dee5;
+  background: var(--bar-bg);
   overflow: hidden;
 }
 
+/* Coloured part of a progress bar. */
 .bar > span {
   display: block;
   height: 100%;
 }
 
-/* ----- 8.5 24-hour forecast boxes ----- */
+/* ----- 24-hour forecast boxes ----- */
 
+/* Row of the 5 forecast boxes. */
 .fc-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 8px;
-  margin-bottom: 8px;
+  margin: auto 0;
 }
 
+/* One forecast box. */
 .fc-box {
   padding: 10px 4px;
   border-radius: 10px;
   text-align: center;
 }
 
+/* Forecast box label (Now, +3h ...). */
 .fc-box span {
   display: block;
   font-size: 0.8rem;
 }
 
+/* Forecast AQI number. */
 .fc-box strong {
   display: block;
   font-size: 1.3rem;
 }
 
+/* Forecast box with no data. */
 .fc-box.muted {
-  color: #7b8794;
+  color: var(--muted);
 }
 
+/* Coloured bar under the forecast number. */
 .fc-bar {
   height: 6px;
   margin: 6px 8px 0;
   border-radius: 3px;
 }
 
-/* ----- 8.6 Pollution map ----- */
+/* ----- Pollution map ----- */
 
+/* Map size. */
 .map {
   width: 100%;
   height: 260px;
   border-radius: 8px;
 }
 
+/* Taller map on the dashboard. */
 .map-card .map {
   height: 320px;
 }
 
-/* the darker pin for "your location" */
+/* Darker pin for your own location on the map. */
 .user-marker {
   filter: hue-rotate(150deg) brightness(0.8);
 }
@@ -819,326 +1209,272 @@ button.link:hover {
    9. PROFILE PAGE
    ========================================================================== */
 
+/* Health Profile page spacing. */
 .profile {
   padding: 8px 0 20px;
 }
 
+/* Narrow card of the old profile form. */
 .profile-card {
   max-width: 480px;
 }
 
+/* Group box inside the form. */
+.profile-card fieldset {
+  margin: 14px 0;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+}
+
+/* Form label spacing. */
 .profile-card form label {
   display: block;
   margin: 10px 0;
   font-size: 0.9rem;
 }
 
-.profile-card form input[type="text"],
-.profile-card form input[type="email"],
-.profile-card form input[type="number"] {
-  display: block;
-  width: 100%;
-  margin-top: 4px;
-  padding: 7px 9px;
-  border: 1px solid #cbd2d9;
-  border-radius: 6px;
-}
-
-.profile-card fieldset {
-  margin: 14px 0;
-  border: 1px solid #dde3ea;
-  border-radius: 6px;
-}
-
-/* !important is needed to beat ".profile-card form label" above */
+/* !important beats ".profile-card form label" above */
+/* Checkbox row. */
 .check {
   display: flex !important;
   align-items: center;
   gap: 8px;
 }
 
+/* Small sub heading. */
 .subhead {
   margin: 14px 0 6px;
   font-size: 0.95rem;
 }
 
-
-/* ==========================================================================
-   10. LIGHT MODE THEME
-   Glass cards, a soft coloured background and 1 px edge shadows.
-   (Everything here applies unless data-theme="dark" is set.)
-   ========================================================================== */
-
-/* Page background: soft colour glows, so the glass has something to blur */
-:root:not([data-theme="dark"]) body {
-  background:
-    radial-gradient(900px 520px at 8% -8%, #cfe3ff 0%, transparent 60%),
-    radial-gradient(800px 480px at 96% 6%, #f0d9ff 0%, transparent 55%),
-    radial-gradient(900px 600px at 60% 105%, #d3f3e6 0%, transparent 60%),
-    #bbd1fd;
-  background-attachment: fixed;
+/* banner */
+/* Height of the profile banner. */
+.profile-hero {
+  min-height: 170px;
 }
 
-/* Glass card, with a dark edge at the bottom-right and a teal edge at the top-left */
-:root:not([data-theme="dark"]) .card {
-  background: rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  backdrop-filter: blur(14px) saturate(160%);
-  box-shadow:
-    1px 1px 1px rgba(70, 90, 130, 0.55),
-    -1px -2px 2px rgba(62, 131, 148, 0.682),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+/* Content of the profile banner. */
+.profile-hero .hero-body {
+  align-items: center;
+  gap: 20px;
+  padding: 22px 26px;
 }
 
-/* Each colour keeps its tint, now see-through */
-:root:not([data-theme="dark"]) .tint-white  { background: rgba(255, 255, 255, 0.6); }
-:root:not([data-theme="dark"]) .tint-blue   { background: rgba(190, 214, 255, 0.62); }
-:root:not([data-theme="dark"]) .tint-green  { background: rgba(185, 238, 208, 0.62); }
-:root:not([data-theme="dark"]) .tint-purple { background: rgba(215, 200, 250, 0.62); }
-:root:not([data-theme="dark"]) .tint-pink   { background: rgba(252, 200, 212, 0.62); }
-:root:not([data-theme="dark"]) .tint-yellow { background: rgba(255, 232, 160, 0.62); }
-:root:not([data-theme="dark"]) .tint-red    { background: rgba(252, 190, 182, 0.62); }
-:root:not([data-theme="dark"]) .tint-teal   { background: rgba(176, 230, 230, 0.62); }
-:root:not([data-theme="dark"]) .tint-grey   { background: rgba(212, 220, 232, 0.62); }
-
-/* Banner: a white edge and the same 1 px shadow */
-:root:not([data-theme="dark"]) .hero {
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow:
-    1px 1px 1px rgba(70, 90, 130, 0.55),
-    -1px -1px 1px rgba(255, 255, 255, 0.95);
-}
-
-/* Top bar chips and the theme switch: small glass pills */
-:root:not([data-theme="dark"]) .chip,
-:root:not([data-theme="dark"]) .theme-toggle {
-  background: rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow:
-    1px 1px 1px rgba(70, 90, 130, 0.55),
-    -1px -1px 1px rgba(255, 255, 255, 0.95);
-}
-
-/* Small boxes inside cards */
-:root:not([data-theme="dark"]) .pollutant-value,
-:root:not([data-theme="dark"]) .icon-bubble,
-:root:not([data-theme="dark"]) .fc-box {
-  box-shadow:
-    1px 1px 1px rgba(112, 138, 190, 0.55),
-    -1px -1px 1px rgba(255, 255, 255, 0.95);
-}
-
-
-/* ==========================================================================
-   11. DARK MODE THEME
-   Solid cards (no glass), 1 px edge shadows, a darker sidebar.
-   (Applies when <html data-theme="dark">.)
-   ========================================================================== */
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-/* ----- 11.1 Page and text ----- */
-
-[data-theme="dark"] body {
-  background: #0f1724;
+/* Big round letter badge on the profile page. */
+.pf-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   color: #ffffff;
+  font-size: 2rem;
+  font-weight: 800;
 }
 
-[data-theme="dark"] .subtitle,
-[data-theme="dark"] .small,
-[data-theme="dark"] .stat-title {
-  color: #b8c4d4;
+/* Greeting text on the profile page. */
+.pf-hello {
+  font-size: 1.6rem;
+  font-weight: 800;
 }
 
-[data-theme="dark"] .tiny {
-  color: #9aa8bb;
+/* Row of small tags. */
+.pf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
 }
 
-[data-theme="dark"] .error {
-  color: #ff7063;
+/* One small tag. */
+.pf-chip {
+  padding: 3px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.8rem;
 }
 
-[data-theme="dark"] .success {
-  color: #69e199;
+/* form */
+/* Space between profile sections. */
+.pf-form {
+  display: grid;
+  gap: 34px;
 }
 
-[data-theme="dark"] .category-title {
-  color: #e6edf5;
+/* Grid of form fields. */
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 14px;
 }
 
-[data-theme="dark"] .category-title svg {
-  color: #6aa9ff;
+/* One form field. */
+.pf-field {
+  display: block;
+  margin: 8px 0;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
-/* ----- 11.2 Top bar chips and the theme switch ----- */
-
-[data-theme="dark"] .chip,
-[data-theme="dark"] .theme-toggle {
-  background: #1a2436;
-  border-color: #2b3a52;
-  color: #e6edf5;
-  box-shadow:
-    1px 1px 1px rgba(0, 0, 0, 0.8),
-    -1px -1px 1px rgba(140, 170, 220, 0.28);
+/* Look of the text / email / number inputs. */
+.pf-field input[type="text"],
+.pf-field input[type="email"],
+.pf-field input[type="number"],
+.profile-card form input[type="text"],
+.profile-card form input[type="email"],
+.profile-card form input[type="number"] {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--input-text);
+  font-weight: 400;
 }
 
-[data-theme="dark"] .theme-toggle button {
-  color: #9aa8bb;
+/* Outline while typing. */
+.pf-field input:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
 }
 
-[data-theme="dark"] .theme-toggle button.on {
-  background: transparent;
-  color: #fff;
+/* Sign-in card. */
+.pf-signin {
+  max-width: 460px;
 }
 
-/* ----- 11.3 Cards (the card rule must come before the tints) ----- */
-
-[data-theme="dark"] .card {
-  background: #1a2436;
-  border-color: #2b3a52;
-  box-shadow:
-    1px 1px 1px rgba(0, 0, 0, 0.8),
-    -1px -1px 1px rgba(140, 170, 220, 0.28);
+/* Buttons with an icon and text. */
+.pf-signin button,
+.pf-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
-[data-theme="dark"] .tint-white  { background: #1a2436d7; border-color: #2f3f58; }
-[data-theme="dark"] .tint-blue   { background: #16304fc0; border-color: #25507f; }
-[data-theme="dark"] .tint-green  { background: #123a2aca; border-color: #23634a; }
-[data-theme="dark"] .tint-purple { background: #2a2250d9; border-color: #4a3d86; }
-[data-theme="dark"] .tint-pink   { background: #4a1f2cd1; border-color: #7d3a4e; }
-[data-theme="dark"] .tint-yellow { background: #4a3b12e3; border-color: #7d6420; }
-[data-theme="dark"] .tint-red    { background: #4d2220e3; border-color: #833c37; }
-[data-theme="dark"] .tint-teal   { background: #123b3ddf; border-color: #25686b; }
-[data-theme="dark"] .tint-grey   { background: #222c3c; border-color: #3a475c; }
-
-/* ----- 11.4 Small boxes inside cards ----- */
-
-[data-theme="dark"] .pollutant-value,
-[data-theme="dark"] .icon-bubble,
-[data-theme="dark"] .fc-box {
-  background: rgba(255, 255, 255, 0.047);
-  box-shadow:
-    1px 1px 1px rgba(18, 9, 9, 0.8),
-    -1px -1px 1px rgba(140, 170, 220, 0.28);
+/* Space above the small text. */
+.pf-signin .tiny {
+  margin-top: 10px;
 }
 
-[data-theme="dark"] .fc-box.muted {
-  color: #8190a5;
+/* selectable tiles (health flags and the alert switch) */
+/* Grid of selectable tiles. */
+.tile-grid,
+.pf-alert {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  align-items: stretch;
 }
 
-[data-theme="dark"] .bar {
-  background: #2b3a52;
+/* Selectable tile (asthma, elderly ...). */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 130px;
+  cursor: pointer;
+  user-select: none;
 }
 
-/* ----- 11.5 Banner and search ----- */
-
-[data-theme="dark"] .hero {
-  border: 1px solid #2b3a52;
-  box-shadow:
-    1px 1px 1px rgba(0, 0, 0, 0.8),
-    -1px -1px 1px rgba(140, 170, 220, 0.28);
+/* the checkbox stays for keyboards but is invisible */
+/* Hide the real checkbox (kept for keyboard users). */
+.tile input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
-[data-theme="dark"] .hero-shade {
-  background: linear-gradient(
-    90deg,
-    rgba(4, 12, 30, 0.95) 0%,
-    rgba(4, 12, 30, 0.85) 32%,
-    rgba(4, 12, 30, 0.45) 75%,
-    rgba(4, 12, 30, 0.2) 100%
-  );
+/* Outline for keyboard users. */
+.tile:focus-within {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
 }
 
-/* (the search bar background is the neon block in section 12) */
-[data-theme="dark"] .searchbar {
-  color: #e6edf5;
+/* Round check mark on a tile. */
+.tile-check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.35;
 }
 
-[data-theme="dark"] .searchbar input {
-  color: #e6edf5;
+/* Check mark when the tile is selected. */
+.tile.on .tile-check {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  opacity: 1;
 }
 
-[data-theme="dark"] .searchbar button.ghost {
-  background: #1a2436;
-  color: #cfe0f5;
-  border-color: #3a475c;
+/* Alert threshold controls. */
+.pf-threshold-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
-[data-theme="dark"] .hero-results {
-  background: #1a2436;
-  color: #e6edf5;
+/* Threshold number box. */
+.pf-threshold-row input[type="number"] {
+  width: 110px;
+  margin-top: 5px;
 }
 
-[data-theme="dark"] .hero-results li + li {
-  border-top-color: #2b3a52;
+/* Threshold slider. */
+.pf-threshold-row input[type="range"] {
+  flex: 1;
+  min-width: 140px;
+  margin-top: 5px;
+  accent-color: #2563eb;
 }
 
-[data-theme="dark"] button.link {
-  color: #8ec5ff;
+/* Coloured level pill. */
+.pf-pill {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
-[data-theme="dark"] button.link:hover {
-  background: #223149;
+/* Saved / error message box. */
+.pf-msg {
+  padding: 10px 16px;
 }
 
-/* ----- 11.6 Profile form ----- */
-
-[data-theme="dark"] .profile-card form input[type="text"],
-[data-theme="dark"] .profile-card form input[type="email"],
-[data-theme="dark"] .profile-card form input[type="number"] {
-  background: #0f1724;
-  color: #e6edf5;
-  border-color: #3a475c;
+/* Row of profile buttons. */
+.pf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-[data-theme="dark"] .profile-card fieldset {
-  border-color: #2b3a52;
-}
-
-/* ----- 11.7 Map: darken the tiles, popups and zoom buttons ----- */
-
-[data-theme="dark"] .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
-}
-
-[data-theme="dark"] .leaflet-popup-content-wrapper,
-[data-theme="dark"] .leaflet-popup-tip {
-  background: #1a2436;
-  color: #e6edf5;
-}
-
-[data-theme="dark"] .leaflet-bar a {
-  background: #1a2436;
-  color: #e6edf5;
-  border-color: #3a475c;
-}
-
-/* ----- 11.8 Sidebar: much darker (the has-image rule must come second) ----- */
-
-[data-theme="dark"] .sidebar {
-  background-image: linear-gradient(180deg, #050b18 0%, #07142b 60%, #040a16 100%);
-  border-right: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 6px 0 26px rgba(0, 0, 0, 0.65);
-}
-
-[data-theme="dark"] .sidebar.has-image {
-  background-image: linear-gradient(rgba(2, 6, 16, 0.86), rgba(2, 6, 16, 0.97)),
-    var(--sidebar-image);
-  background-size: cover;
-  background-position: center;
+/* Secondary profile button without the left gap. */
+.pf-actions button.secondary {
+  margin-left: 0;
 }
 
 
 /* ==========================================================================
-   12. NEON SEARCH BAR ANIMATION
-   A coloured light runs around the search bar's edge. The edge is a
-   conic-gradient border whose start angle (--neon-angle) keeps turning.
+   10. DARK-ONLY EXTRAS
    ========================================================================== */
 
+/* Neon light running around the search bar */
 @property --neon-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -1151,361 +1487,57 @@ button.link:hover {
   }
 }
 
-/* Light mode: 3 px edge, cyan, teal and coral, slower (3.5 s per turn) */
-:root:not([data-theme="dark"]) .searchbar {
+/* Dark mode: glowing border that runs around the search bar. */
+:root[data-theme="dark"] .searchbar {
   border: 3px solid transparent;
   background:
-    linear-gradient(#ffffff, #c4d6eb) padding-box,
+    linear-gradient(#14141f, #0b0b12) padding-box,
     conic-gradient(
         from var(--neon-angle),
         transparent 0%,
         transparent 55%,
-        #00a8c5 72%,
-        #ffea03 86%,
-        #ff990a 94%,
+        #7c6cff 72%,
+        #5757e0 86%,
+        #b9a8ff 94%,
         transparent 100%
       )
       border-box;
   animation: neon-spin 3.5s linear infinite;
-  box-shadow:
-    0 0 10px rgba(0, 213, 255, 0.55),
-    0 0 26px rgba(122, 92, 255, 0.35);
+  box-shadow: 0 0 10px rgba(124, 108, 255, 0.45), 0 0 26px rgba(87, 87, 224, 0.3);
 }
 
-/* Dark mode: 2 px edge, cyan, pink and blue, */
-[data-theme="dark"] .searchbar {
-  border: 3px solid transparent;
-  background:
-    linear-gradient(#252d3a, #0f1828) padding-box,
-    conic-gradient(
-        from var(--neon-angle),
-        transparent 0%,
-        transparent 55%,
-        #00d5ff 72%,
-        #008094 86%,
-        #bdaf91 94%,
-        transparent 100%
-      )
-      border-box;
-  animation: neon-spin 3.5s linear infinite;
-  box-shadow:
-    0 0 10px rgba(0, 240, 255, 0.45),
-    0 0 26px rgba(122, 92, 255, 0.3);
+/* Map tiles, popups and zoom buttons */
+/* Dark mode: darken the map tiles. */
+[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
 }
 
-
-/* ==========================================================================
-   13. SMALL SCREENS
-   ========================================================================== */
-
-@media (max-width: 1100px) {
-  .pollutant-grid {
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  }
+/* Dark mode: map popups. */
+[data-theme="dark"] .leaflet-popup-content-wrapper,
+[data-theme="dark"] .leaflet-popup-tip {
+  background: #1a2436;
+  color: #e6edf5;
 }
 
-@media (max-width: 820px) {
-  .sidebar {
-    width: 64px;
-  }
-
-  .nav-label {
-    display: none;
-  }
-
-  .fc-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-
-/* ==========================================================================
-   14. REDUCED MOTION
-   People who ask their system for less motion get no running neon light
-   and no animated theme switch.
-   ========================================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .searchbar {
-    animation: none;
-  }
-
-  .theme-toggle::before,
-  .theme-toggle button svg {
-    transition: none;
-  }
-}
-
-/* ================= Sidebar redesign: logo, dividers and light/dark colours ================= */
-
-/* ---- Colours: change them here ---- */
-
-/* Light theme (default) */
-.sidebar {
-  --sb-bg: linear-gradient(180deg, #f7faff 0%, #e8f0fc 100%);
-  --sb-text: #25405f;
-  --sb-line: rgba(37, 64, 95, 0.14);       /* lines between the items */
-  --sb-border: rgba(37, 64, 95, 0.22);     /* line between sidebar and page */
-  --sb-hover: rgba(37, 99, 235, 0.1);
-  --sb-active-bg: #2563eb;
-  --sb-active-text: #ffffff;
-  --sb-shadow: none;
-}
-
-/* Dark theme */
-:root[data-theme="dark"] .sidebar {
-  --sb-bg: linear-gradient(180deg, #060b16 0%, #0a1426 100%);
-  --sb-text: #cfdcee;
-  --sb-line: rgba(255, 255, 255, 0.09);
-  --sb-border: rgba(255, 255, 255, 0.16);
-  --sb-hover: rgba(255, 255, 255, 0.08);
-  --sb-active-bg: #2563eb;
-  --sb-active-text: #ffffff;
-  --sb-shadow: 6px 0 26px rgba(0, 0, 0, 0.55);
-}
-
-/* ---- Sidebar body, with the dividing line on its right edge ---- */
-
-:root .sidebar {
-  background: var(--sb-bg);
-  color: var(--sb-text);
-  border-right: 1px solid var(--sb-border);
-  box-shadow: var(--sb-shadow);
-}
-
-/* ---- Logo row: logo on the left, hide/show button on the right ---- */
-
-.brand-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 2px 4px 14px;
-  border-bottom: 1px solid var(--sb-line);   /* line below the logo */
-}
-
-.brand-logo {
-  height: 38px;
-  width: auto;
-  max-width: 150px;
-  object-fit: contain;
-}
-
-.brand-fallback {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--sb-text);
-}
-
-/* Hide/show button: symbol only */
-.collapse-btn {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid var(--sb-line);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--sb-text);
-}
-
-.collapse-btn:hover {
-  background: var(--sb-hover);
-}
-
-/* ---- Menu: a line under every item ---- */
-
-.sidebar ul {
-  gap: 0;
-}
-
-.sidebar li {
-  padding: 5px 0;
-  border-bottom: 1px solid var(--sb-line);
-}
-
-:root .sidebar .nav-btn {
-  color: var(--sb-text);
-}
-
-:root .sidebar .nav-btn:hover:not(:disabled) {
-  background: var(--sb-hover);
-}
-
-:root .sidebar li.active .nav-btn {
-  background: var(--sb-active-bg);
-  color: var(--sb-active-text);
-  font-weight: 600;
-}
-
-/* ---- Hidden sidebar (icons only): logo above the button ---- */
-
-.sidebar.collapsed .brand-row {
-  flex-direction: column;
-  gap: 10px;
-  padding: 2px 0 12px;
-}
-
-.sidebar.collapsed .brand-logo {
-  height: auto;
-  max-width: 40px;
-}
-
-@media (max-width: 820px) {
-  .brand-row {
-    flex-direction: column;
-    gap: 10px;
-    padding: 2px 0 12px;
-  }
-
-  .brand-logo {
-    height: auto;
-    max-width: 40px;
-  }
-}
-
-/* ================= AQI number colour: green, yellow, red ================= */
-
-.hero-number {
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-}
-
-.hero.mood-good .hero-number {
-  color: #4ade80;    /* AQI 0 to 50 */
-}
-
-.hero.mood-moderate .hero-number {
-  color: #facc15;    /* AQI 51 to 100 */
-}
-
-.hero.mood-poor .hero-number {
-  color: #ff5a5a;    /* AQI above 100 */
-}
-
-/* ================= Sidebar v3: gradient, bigger logo, mobile bottom bar ================= */
-
-/* ---- Gradient colours (the sidebar and the mobile bottom bar share them) ---- */
-
-/* Light theme */
-.sidebar,
-.bottom-nav {
-  --sb-bg: linear-gradient(180deg, #9cbafd 0%, #aacbd4 55%);
-  --sb-text: #1e3a5f;
-  --sb-line: rgba(30, 58, 95, 0.16);
-  --sb-border: rgba(30, 58, 95, 0.25);
-  --sb-hover: rgba(37, 99, 235, 0.12);
-  --sb-active-bg: #24355b;
-  --sb-active-text: #ffffff;
-}
-
-/* Dark theme */
-:root[data-theme="dark"] .sidebar,
-:root[data-theme="dark"] .bottom-nav {
-  --sb-bg: linear-gradient(180deg, #1a2436 0%, #1a2436, #02243b);
-  --sb-text: #d6e2f5;
-  --sb-line: rgba(255, 255, 255, 0.12);
-  --sb-border: rgba(255, 255, 255, 0.18);
-  --sb-hover: rgba(255, 255, 255, 0.1);
-  --sb-active-bg:  #41537a;
-  --sb-active-text: #ffffff;
-}
-
-/* ---- Bigger logo ---- */
-
-.brand-logo {
-  width: 155px;
-  height: 100px;
-  max-width: none;
-  object-fit: contain;
-}
-
-.sidebar.collapsed .brand-logo {
-  width: 44px;
-  height: 44px;
-  max-width: none;
-}
-
-/* the name next to the icon when no logo file exists */
-.logo-fallback {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--sb-text);
-}
-
-.sidebar.collapsed .logo-fallback strong {
-  display: none;
-}
-
-/* ---- Top bar: only the logo on the left ---- */
-
-.topbar-logo {
-  max-width: 150px;
-  height: 44px;
-  object-fit: contain;
-}
-
-/* ---- Search: text box pill and two separate buttons ---- */
-
-.search-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  max-width: 900px;
-  margin-top: 12px;
-}
-
-.search-row .searchbar {
-  flex: 1 1 260px;
-  max-width: none;
-  margin-top: 0;
-  padding: 9px 16px;
-  flex-wrap: nowrap;
-}
-
-.search-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-}
-
-.search-btn.detect {
-  background: #ffffff;
-  color: #0b3a66;
-  border: 1px solid #cbd2d9;
-}
-
-.search-btn.go {
-  background: #0b2d63d8;
-  color: #ffffff;
-}
-
-[data-theme="dark"] .search-btn.detect {
-  background: #1a2436d1;
-  color: #cfe0f5;
+/* Dark mode: map zoom buttons. */
+[data-theme="dark"] .leaflet-bar a {
+  background: #1a2436;
+  color: #e6edf5;
   border-color: #3a475c;
 }
 
-[data-theme="dark"] .search-btn.go {
-  background: #1a2436ce;
-}
 
-/* ---- Mobile bottom bar (hidden on bigger screens) ---- */
+/* ==========================================================================
+   11. SMALL SCREENS AND REDUCED MOTION
+   ========================================================================== */
 
+/* Mobile bottom bar: hidden on bigger screens */
+/* Phone bottom menu (hidden on big screens). */
 .bottom-nav {
   display: none;
 }
 
+/* One bottom menu button. */
 .bn-item {
   flex: 1;
   display: flex;
@@ -1519,23 +1551,68 @@ button.link:hover {
   font-size: 0.72rem;
 }
 
+/* Selected bottom menu button. */
 .bn-item.active {
-  background: var(--sb-active-bg);
+  background: var(--sb-active);
   color: var(--sb-active-text);
   font-weight: 600;
 }
 
+/* Bottom menu button that is not available. */
 .bn-item:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
+@media (max-width: 1100px) {
+  /* Narrow screens: pollutant cards wrap automatically. */
+  .pollutant-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+/* sidebar shrinks to icons */
+@media (max-width: 820px) {
+  /* Small screens: the sidebar shrinks to icons. */
+  .sidebar {
+    width: 68px;
+  }
+
+  /* Small screens: hide the menu text. */
+  .nav-label,
+  .sidebar-quote {
+    display: none;
+  }
+
+  /* Small screens: stack the logo box vertically. */
+  .brand-row {
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 0;
+  }
+
+  /* Small screens: hide the logo inside the sidebar (the top bar logo stays). */
+  .sidebar .brand-logo,
+  .sidebar .logo-light,
+  .sidebar .logo-dark,
+  .sidebar .logo-fallback {
+    display: none !important;
+  }
+
+  /* Small screens: forecast boxes in 3 columns. */
+  .fc-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* phone: the bottom bar replaces the sidebar */
 @media (max-width: 768px) {
-  /* no sidebar on a phone: the bottom bar replaces it */
+  /* Phones: hide the sidebar, the bottom menu is used instead. */
   .sidebar {
     display: none;
   }
 
+  /* Phones: show the bottom menu. */
   .bottom-nav {
     display: flex;
     justify-content: space-around;
@@ -1551,228 +1628,762 @@ button.link:hover {
     box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
   }
 
-  /* leave room so the bar doesn't cover the end of the page */
+  /* Phones: leave room for the bottom menu. */
   .content {
     padding-bottom: 88px;
   }
 }
 
-/* Sidebar narrower than 820 px but still visible (769 to 820 px): small logo */
-@media (max-width: 820px) {
-  .brand-logo {
-    width: 44px;
-    height: 44px;
+@media (prefers-reduced-motion: reduce) {
+  /* Reduced motion: no running animation on the search bar. */
+  .searchbar {
+    animation: none;
+  }
+
+  /* Reduced motion: no animation on the theme switch. */
+  .theme-toggle::before,
+  .theme-toggle button svg {
+    transition: none;
   }
 }
 
-/* ================= Profile page redesign (dashboard look) ================= */
 
-/* ---- Banner ---- */
+/* ==========================================================================
+   12. NEW PARTS: top bar colours, AQI meter, level badges, traffic, advisory
+   ========================================================================== */
 
-.profile-hero {
-  min-height: 170px;
+/* ----- Top bar: light in light mode, dark in dark mode (colour is --topbar-bg) ----- */
+/* Space below the top bar before the content starts. */
+.topbar {
+  margin-bottom: 10px;
 }
 
-.profile-hero .hero-body {
-  align-items: center;
-  gap: 20px;
-  padding: 22px 26px;
+/* ----- AQI meter: 0 to 300+, green > yellow > red > dark red ----- */
+/* AQI meter: stretches to the width of the row above it. */
+.hero-aqi .aqi-meter {
+  align-self: stretch;
+  margin-top: 22px;
 }
 
-.pf-avatar {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
-  border: 3px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  color: #fff;
-  font-size: 2rem;
-  font-weight: 800;
-}
-
-.pf-hello {
-  font-size: 1.6rem;
-  font-weight: 800;
-}
-
-.pf-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.pf-chip {
-  padding: 3px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+/* The gradient bar from 0 to 300+. */
+.aqi-meter-track {
+  position: relative;
+  height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
-  font-size: 0.8rem;
+  background: linear-gradient(90deg, #22c55e 0%, #a3e635 16%, #facc15 33%, #f97316 50%, #ef4444 66%, #b91c1c 83%, #7f1d1d 100%);
 }
 
-/* ---- Form layout ---- */
-
-.pf-form {
-  display: grid;
-  gap: 34px;
+/* Dot that shows the current AQI (same colour as the level). */
+.aqi-meter-dot {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #0b1b33;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
 }
 
-.pf-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0 14px;
+/* Thin mark at the alert value. */
+.aqi-meter-alert {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateX(-50%);
 }
 
-.pf-field {
-  display: block;
-  margin: 8px 0;
-  font-size: 0.85rem;
-  font-weight: 600;
+/* Numbers under the meter. */
+.aqi-meter-labels {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  opacity: 0.9;
 }
 
-.pf-field input[type="text"],
-.pf-field input[type="email"],
-.pf-field input[type="number"] {
-  display: block;
-  width: 100%;
-  margin-top: 5px;
-  padding: 10px 12px;
-  border: 1px solid rgba(30, 58, 95, 0.25);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.8);
-  color: #1f2933;
-  font-weight: 400;
+/* The text "Alert: 100" under the meter. */
+.aqi-meter-alert-label {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
 }
 
-.pf-field input:focus {
-  outline: 2px solid #2563eb;
-  outline-offset: 1px;
+/* stack the hero on small screens: no vertical line then */
+@media (max-width: 700px) {
+  /* Narrow banner: no vertical line. */
+  .hero-main {
+    padding-left: 0;
+    border-left: none;
+  }
 }
 
-/* sign-in card */
-.pf-signin {
-  max-width: 460px;
+/* ----- Level badge (Low / Moderate / High) ----- */
+/* Low / Moderate / High badge in the pollutant cards. */
+.level-badge {
+  margin-left: auto;
+  padding: 2px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-.pf-signin button,
-.pf-actions button {
-  display: inline-flex;
+/* Text area of a stat card. */
+.stat-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Title row of a stat card. */
+.stat-top {
+  display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.pf-signin .tiny {
-  margin-top: 10px;
-}
-
-/* ---- Selectable tiles (health flags and the alert switch) ---- */
-
-.tile-grid,
-.pf-alert {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
-  align-items: stretch;
-}
-
-.tile {
-  position: relative;
+/* ----- Shared card header and pill (Traffic, Health Advisory) ----- */
+/* Card header row (icon, title, pill). */
+.card-head {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: 130px;
-  cursor: pointer;
-  user-select: none;
-}
-
-/* the checkbox stays in the page for keyboards, but is invisible */
-.tile input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.tile:focus-within {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
-}
-
-.tile-check {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  opacity: 0.35;
-}
-
-.tile.on .tile-check {
-  background: #2563eb;
-  border-color: #2563eb;
-  color: #fff;
-  opacity: 1;
-}
-
-/* ---- Threshold control ---- */
-
-.pf-threshold-row {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Title area takes the free space. */
+.card-head .grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Card header title. */
+.card-head strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+/* Small rounded pill. */
+.pill {
+  padding: 3px 12px;
+  border: 1px solid var(--t-border, var(--card-border));
+  border-radius: 999px;
+  background: var(--t-deep, var(--inner-bg));
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Small coloured dot inside a pill. */
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+.level-low      { background: #d1f5df; color: #0f6b3a; }
+.level-moderate { background: #fff0c2; color: #8a5a00; }
+.level-high     { background: #ffd6d2; color: #a3261a; }
+
+:root[data-theme="dark"] .level-low      { background: rgba(74, 222, 128, 0.18); color: #6ee7a0; }
+:root[data-theme="dark"] .level-moderate { background: rgba(250, 204, 21, 0.18); color: #facc15; }
+:root[data-theme="dark"] .level-high     { background: rgba(255, 90, 90, 0.2);   color: #ff8a80; }
+
+/* ----- Traffic card ----- */
+/* The two speed boxes of the traffic card. */
+.tc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 
-.pf-threshold-row input[type="number"] {
-  width: 110px;
-  margin-top: 5px;
+/* One speed box. */
+.tc-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--t-deep, var(--inner-bg));
 }
 
-.pf-threshold-row input[type="range"] {
-  flex: 1;
-  min-width: 140px;
-  margin-top: 5px;
-  accent-color: #2563eb;
-}
-
-.pf-pill {
-  display: inline-block;
-  padding: 2px 12px;
-  border-radius: 999px;
-  color: #fff;
+/* Speed label. */
+.tc-box span {
+  display: block;
   font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+/* Speed number. */
+.tc-box strong {
+  font-size: 1.4rem;
+}
+
+/* Thicker bar in the traffic card. */
+.traffic .bar {
+  height: 12px;
+  margin: 16px 0 4px;
+}
+
+/* ----- Health advisory card (compact) ----- */
+/* Health advisory card spacing. */
+.advisory {
+  padding: 12px 14px;
+}
+
+/* Header spacing in the advisory card. */
+.advisory .card-head {
+  margin-bottom: 8px;
+}
+
+/* Main advice sentence (takes the alert colour). */
+.adv-headline {
+  margin-bottom: 8px;
+  color: var(--tone, inherit);
+  font-size: 1rem;
   font-weight: 700;
 }
 
-/* ---- Messages and buttons ---- */
-
-.pf-msg {
-  padding: 10px 16px;
-}
-
-.pf-actions {
+/* Row of short advice tips. */
+.adv-chips {
   display: flex;
   flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* One advice tip. */
+.adv-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--t-deep, var(--inner-bg));
+  font-size: 0.8rem;
+}
+
+/* "Extra care" line. */
+.adv-for {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-tiny);
+}
+
+/* forecast card: one-line peak summary */
+/* Peak AQI line at the bottom of the forecast card. */
+.fc-peak {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 0.85rem;
+}
+
+/* "Loading data..." line in the banner */
+/* Green "Loading data..." text. */
+.hero-loading {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   13. BUTTON HOVER / CLICK, PLAIN-TEXT LEVEL
+   ========================================================================== */
+
+/* Button hover: lighter colour and a glow. */
+.search-btn:hover:not(:disabled),
+.ui-btn:hover:not(:disabled),
+.alerts-panel button:hover:not(:disabled),
+.pf-signin button:hover:not(:disabled),
+.pf-actions button:hover:not(:disabled),
+.hero-details button:hover:not(:disabled),
+button.secondary:hover:not(:disabled) {
+  background: var(--btn-bg-hover);
+  box-shadow: 0 4px 14px var(--btn-glow);
+}
+
+/* click animation for every button */
+/* Click animation: the button shrinks slightly. */
+button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+
+
+/* ==========================================================================
+   14. REFERENCE-STYLE CARDS (Health Advisory, Traffic Corridor, Forecast, Trend)
+   ========================================================================== */
+
+/* Mono font for small technical text. */
+.mono {
+  font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--text-soft);
+}
+
+/* title row used by the forecast and trend cards */
+/* Title row of the forecast and trend cards. */
+.card-title {
+  display: flex;
+  align-items: center;
   gap: 10px;
+  margin-bottom: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
-.pf-actions button.secondary {
-  margin-left: 0;
+/* Colour of the card title icon. */
+.card-title svg {
+  color: var(--cat-icon);
 }
 
-/* ---- Dark mode ---- */
+/* Right side note in a card title (Confidence, Threshold). */
+.card-title .mono {
+  margin-left: auto;
+  font-weight: 400;
+}
 
-[data-theme="dark"] .pf-field input[type="text"],
-[data-theme="dark"] .pf-field input[type="email"],
-[data-theme="dark"] .pf-field input[type="number"] {
-  background: rgba(10, 16, 30, 0.7);
-  color: #e6edf5;
-  border-color: rgba(255, 255, 255, 0.18);
+/* pill tinted with the AQI colour (dark theme) */
+/* Dark mode: pill tinted with the AQI colour. */
+:root[data-theme="dark"] .pill.tone {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--tone) 18%, transparent);
+  color: var(--tone);
+}
+
+/* health advisory footer: extra care on the left, link on the right */
+/* Footer of the advisory card (extra care + link). */
+.adv-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--t-border, var(--card-border));
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+/* Space under the advice tips. */
+.adv-chips {
+  margin-bottom: 14px;
+}
+
+/* "View cleaner routes" link button. */
+.view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--link);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Underline on hover. */
+.view-link:hover {
+  text-decoration: underline;
+}
+
+/* "Now" box in the forecast is outlined */
+/* The "Now" forecast box has an outline. */
+.fc-box.now {
+  border: 1px solid var(--text-soft);
+}
+
+
+/* ==========================================================================
+   15. BUTTON ROLES, ADVISORY ALERT TEXT, MOBILE
+   ========================================================================== */
+
+/* Colours of the special buttons (green, red, amber, grey). */
+:root {
+  --btn-green: #16a34a;
+  --btn-green-hover: #22b35a;
+  --btn-red: #dc2626;
+  --btn-red-hover: #ef4444;
+  --btn-amber: #d97706;
+  --btn-amber-hover: #ea8a12;
+  --btn-slate: #64748b;
+  --btn-slate-hover: #7a8799;
+}
+
+/* Save = green, Mark as read = green */
+/* Save and Mark as read buttons are green. */
+.alerts-panel .settings-actions button:first-child,
+.alerts-panel .panel-head button,
+.alerts-panel .alert-actions .btn-read,
+.pf-actions button:not(.secondary) {
+  background: var(--btn-green);
+}
+
+/* Hover colour of the green buttons. */
+.alerts-panel .settings-actions button:first-child:hover:not(:disabled),
+.alerts-panel .panel-head button:hover:not(:disabled),
+.alerts-panel .alert-actions .btn-read:hover:not(:disabled),
+.pf-actions button:not(.secondary):hover:not(:disabled) {
+  background: var(--btn-green-hover);
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+}
+
+/* Sign out and Delete = red */
+/* Sign out and Delete buttons are red. */
+.pf-actions button.secondary,
+.btn-signout,
+.alerts-panel .alert-actions .btn-delete {
+  background: var(--btn-red);
+}
+
+/* Hover colour of the red buttons. */
+.pf-actions button.secondary:hover:not(:disabled),
+.btn-signout:hover:not(:disabled),
+.alerts-panel .alert-actions .btn-delete:hover:not(:disabled) {
+  background: var(--btn-red-hover);
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+}
+
+/* Send test alert = amber, Dismiss = grey */
+/* Send test alert button is amber. */
+.alerts-panel .settings-actions button:nth-child(2) {
+  background: var(--btn-amber);
+}
+
+/* Hover colour of the amber button. */
+.alerts-panel .settings-actions button:nth-child(2):hover:not(:disabled) {
+  background: var(--btn-amber-hover);
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+}
+
+/* Dismiss button is grey. */
+.alerts-panel .alert-actions .btn-dismiss {
+  background: var(--btn-slate);
+}
+
+/* Hover colour of the grey button. */
+.alerts-panel .alert-actions .btn-dismiss:hover:not(:disabled) {
+  background: var(--btn-slate-hover);
+}
+
+/* important words in the health advisory */
+/* White text on the red, amber and grey buttons. */
+.btn-signout,
+.alerts-panel .alert-actions .btn-delete,
+.alerts-panel .settings-actions button:nth-child(2),
+.alerts-panel .alert-actions .btn-dismiss {
+  color: #ffffff;
+}
+
+/* Important words in the advisory are red. */
+.adv-foot .warn {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+/* ----- Phones: smaller text, buttons and a compact banner ----- */
+@media (max-width: 600px) {
+  /* Phones: smaller base text size. */
+  html {
+    font-size: 14px;
+  }
+
+  /* Phones: smaller side space. */
+  .content {
+    padding: 0 14px 88px;
+  }
+
+  /* Phones: smaller top bar. */
+  .topbar {
+    padding: 10px 14px;
+    margin-bottom: 6px;
+  }
+
+  /* Phones: smaller gap between sections. */
+  .dash {
+    gap: 20px;
+  }
+
+  /* Phones: smaller cards. */
+  .card {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  /* Phones: smaller buttons. */
+  button {
+    padding: 7px 12px;
+  }
+
+  /* Phones: smaller section headings. */
+  .category-title {
+    font-size: 1rem;
+  }
+
+  /* banner: AQI number on the left, meter on the right */
+  /* Phones: banner without a minimum height. */
+  .hero {
+    min-height: 0;
+    border-radius: 16px;
+  }
+
+  /* Phones: banner layout: location left, AQI number right, search below, meter at the bottom. */
+  .hero-body {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "top top"
+      "loc num"
+      "find find"
+      "meter meter";
+    gap: 10px 12px;
+    padding: 14px 14px 30px;
+  }
+
+  /* Phones: let the AQI parts take part in the banner grid. */
+  .hero-aqi,
+  .hero-main {
+    display: contents;
+  }
+
+  /* Phones: "Current AQI" + level at the top. */
+  .hero-aqi-top {
+    grid-area: top;
+  }
+
+  /* Phones: preview note at the top right. */
+  .hero-preview {
+    grid-area: top;
+    justify-self: end;
+  }
+
+  /* Phones: location + station on the left. */
+  .hero-loc {
+    grid-area: loc;
+    min-width: 0;
+  }
+
+  /* Phones: AQI number on the right (a little away from the edge). */
+  .hero-number {
+    grid-area: num;
+    align-self: center;
+    margin-right: 22px;
+    font-size: 3.4rem;
+    line-height: 1;
+  }
+
+  /* Phones: search under the location and number. */
+  .hero-find {
+    grid-area: find;
+    min-width: 0;
+  }
+
+  /* Phones: meter at the bottom of the banner. */
+  .hero-aqi .aqi-meter {
+    grid-area: meter;
+    align-self: auto;
+    margin-top: 2px;
+  }
+
+  /* no latitude / longitude on a phone, measured time in the bottom right corner */
+  /* Phones: hide latitude / longitude. */
+  .hero-coords,
+  .hero-sep {
+    display: none;
+  }
+
+  /* Phones: measured time in the bottom right corner, small. */
+  .hero-measured {
+    position: absolute;
+    right: 14px;
+    bottom: 8px;
+    font-size: 0.62rem;
+    opacity: 0.85;
+  }
+
+  /* Phones: hide the user name. */
+  .chip-name {
+    display: none;
+  }
+
+  /* Phones: smaller user chip. */
+  .topbar .chip {
+    padding: 4px;
+  }
+
+  /* Phones: smaller place name. */
+  .hero-place {
+    font-size: 1rem;
+  }
+
+  /* Phones: smaller info text. */
+  .hero-sub {
+    font-size: 0.72rem;
+  }
+
+  /* Phones: smaller gaps around the search. */
+  .search-row {
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  /* Phones: search bar takes the full row. */
+  .searchbar {
+    flex-basis: 100%;
+  }
+
+  /* Phones: smaller search text. */
+  .searchbar input {
+    min-width: 0;
+    font-size: 0.85rem;
+  }
+
+  /* Phones: smaller search buttons. */
+  .search-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  /* Phones: Detect button takes the full row. */
+  .search-btn.detect {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  /* cards in two columns instead of one long column */
+  /* Phones: pollutant and stat cards in two columns. */
+  .pollutant-grid,
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  /* Phones: smaller pollutant card. */
+  .pollutant {
+    padding: 10px;
+  }
+
+  /* Phones: smaller pollutant name. */
+  .pollutant-name {
+    font-size: 1.05rem;
+  }
+
+  /* Phones: hide the pollutant description. */
+  .pollutant-desc {
+    display: none;
+  }
+
+  /* Phones: smaller pollutant number. */
+  .pollutant-number {
+    font-size: 1.5rem;
+  }
+
+  /* Phones: smaller value box. */
+  .pollutant-value {
+    padding: 8px 4px;
+  }
+
+  /* Phones: smaller stat card. */
+  .stat {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  /* Phones: smaller stat value. */
+  .stat-value {
+    font-size: 1rem;
+  }
+
+  /* Phones: cards stacked in one column. */
+  .cat-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Phones: forecast boxes in one tight row. */
+  .fc-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+
+  /* Phones: smaller forecast number. */
+  .fc-box strong {
+    font-size: 1rem;
+  }
+
+  /* Phones: smaller forecast label. */
+  .fc-box span {
+    font-size: 0.7rem;
+  }
+
+  /* Phones: smaller speed number. */
+  .tc-box strong {
+    font-size: 1.15rem;
+  }
+
+  /* Phones: shorter map. */
+  .map {
+    height: 220px;
+  }
+
+  /* Phones: settings blocks in one column. */
+  .alerts-panel.alerts-panel:has(.settings-block) {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   16. USER AVATAR AND VERY LARGE SCREENS (4K TV)
+   ========================================================================== */
+
+/* Round first-letter badge for the user. */
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--btn-bg);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* 2560 px and wider: scale everything up so it is readable from a distance */
+@media (min-width: 2560px) {
+  /* Very large screens (2560px and wider): scale the whole page to 1.5x. */
+  :root {
+    --z: 1.5;
+    zoom: 1.5;
+  }
+}
+
+@media (min-width: 3200px) {
+  /* 4K screens (3200px and wider): scale the whole page to 2x. */
+  :root {
+    --z: 2;
+    zoom: 2;
+  }
+}
+
+/* user chip: icon + name on desktop, only the round first letter on phones */
+/* The letter badge is hidden on desktop. */
+.chip .avatar {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  /* Phones: show the first-letter badge. */
+  .chip .avatar {
+    display: grid;
+  }
+
+  /* Phones: hide the user icon. */
+  .chip .chip-icon {
+    display: none;
+  }
 }

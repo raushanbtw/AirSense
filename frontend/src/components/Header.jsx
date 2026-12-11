@@ -2,6 +2,8 @@ import { Moon, Sun, User } from "lucide-react";
 import Logo from "./Logo";
 
 function Header({ status, userName, theme, onTheme }) {
+  const name = userName || "Guest";
+
   return (
     <header className="topbar">
       <Logo className="topbar-logo" />
@@ -28,8 +30,10 @@ function Header({ status, userName, theme, onTheme }) {
           </button>
         </div>
 
-        <span className="chip">
-          <User size={14} /> {userName || "Guest"}
+        <span className="chip" title={name}>
+          <User size={14} className="chip-icon" />
+          <span className="avatar">{name.charAt(0).toUpperCase()}</span>
+          <span className="chip-name">{name}</span>
         </span>
       </div>
     </header>

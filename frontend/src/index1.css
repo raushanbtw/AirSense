@@ -1,0 +1,2082 @@
+/* ==========================================================================
+   AIRSENSE STYLES (cleaned: every rule appears once, themes use variables)
+
+   1. Theme variables (light = default, dark = [data-theme="dark"])
+   2. Reset and base
+   3. Page layout
+   4. Sidebar and logo
+   5. Top bar and theme switch
+   6. Cards, tints, text helpers
+   7. Hero banner and search
+   8. Dashboard categories
+   9. Profile page
+  10. Dark-only extras (neon search, map)
+  11. Small screens and reduced motion
+
+   To change a colour, edit section 1. Nothing else needs to change.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. THEME VARIABLES
+   Each tint has 3 values: -  background, -b border, -d the deeper inner box
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --page-bg: linear-gradient(180deg, #f7faff 0%, #eef4fc 100%);
+  --text: #1f2933;
+  --text-soft: #52606d;
+  --text-tiny: #52606d;
+  --muted: #7b8794;
+  --heading: #17324d;
+  --cat-icon: #0e7490;
+  --err: #b42318;
+  --ok: #137333;
+  --link: #0b5d7a;
+  --link-hover-bg: #e6f2f7;
+
+  --card-bg: #ffffff;
+  --card-border: #dbe4f0;
+  --card-shadow: 0 1px 2px rgba(20, 50, 90, 0.06), 0 6px 18px rgba(20, 50, 90, 0.07);
+  --inner-bg: #f1f5fb;
+  --chip-bg: #ffffff;
+  --chip-border: #d5deea;
+  --chip-shadow: 0 1px 2px rgba(20, 50, 90, 0.08);
+  --bar-bg: #dbe3ee;
+  --input-bg: #ffffff;
+  --input-text: #1f2933;
+  --input-border: #cbd5e1;
+  --pop-bg: #ffffff;
+  --pop-text: #1f2933;
+  --pop-line: #e4e7eb;
+  --topbar-bg: transparent;
+
+  --hero-text: #17324d;
+  --hero-text-soft: #3e4c59;
+  --mood-good: #15803d;
+  --mood-moderate: #b45309;
+  --mood-poor: #dc2626;
+  --hero-num-shadow: none;
+  --sb-edge: rgba(37, 99, 235, 0.4);
+
+  --btn-bg: #2563eb;
+  --btn-bg-hover: #3b7bf5;
+
+  --z: 1; /* page zoom, raised on very large screens (section 16) */
+
+  /* sidebar */
+  --sb-bg: linear-gradient(180deg, #ffffff 0%, #eef4fd 100%);
+  --sb-text: #25405f;
+  --sb-border: #dbe4f0;
+  --sb-item-line: rgba(37, 64, 95, 0.1);
+  --sb-hover: rgba(37, 99, 235, 0.08);
+  --sb-active: linear-gradient(90deg, #001958 0%, #002465 100%);
+  --sb-active-text: #ffffff;
+  --sb-shadow: none;
+  --brand-box-bg: #ffffff;
+  --brand-box-border: #dbe4f0;
+
+  /* hero banner: the photo stays, this dark layer sits on top of it */
+  --hero-shade: linear-gradient(100deg, rgba(255, 255, 255, 0.94) 0%, rgba(243, 248, 255, 0.88) 45%, rgba(236, 244, 255, 0.45) 100%);
+  --hero-border: #cdd6e3;
+  --hero-shadow: 0 6px 22px rgba(10, 40, 90, 0.25);
+
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page-bg: #07070b;
+  --text: #f2f2f7;
+  --text-soft: #a9a9bd;
+  --text-tiny: #8a8aa0;
+  --muted: #7a7a90;
+  --heading: #ececf5;
+  --cat-icon: #8b8bf0;
+  --err: #ff7063;
+  --ok: #69e199;
+  --link: #7cc4f5;
+  --link-hover-bg: #22272d;
+
+  --btn-bg: #5757e0;
+  --btn-bg-hover: #6c6cf2;
+
+  --card-bg: #1a1e22;
+  --card-border: #2c3137;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --inner-bg: #14171a;
+  --chip-bg: #1a1e22;
+  --chip-border: #2c3137;
+  --chip-shadow: none;
+  --bar-bg: #2c3137;
+  --input-bg: #111417;
+  --input-text: #f2f2f7;
+  --input-border: #2f353b;
+  --pop-bg: #1a1e22;
+  --pop-text: #f2f2f7;
+  --pop-line: #2c3137;
+  --topbar-bg: transparent;
+
+  --sb-bg: linear-gradient(180deg, #10101a 0%, #0b0b12 100%);
+  --sb-text: #d6d6e6;
+  --sb-border: rgba(255, 255, 255, 0.08);
+  --sb-item-line: rgba(255, 255, 255, 0.07);
+  --sb-hover: rgba(255, 255, 255, 0.07);
+  --sb-active: linear-gradient(135deg, #6e7fdee9 0%, #94b0f365 100%);
+  --sb-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --brand-box-bg: rgba(255, 255, 255, 0.03);
+  --brand-box-border: rgba(255, 255, 255, 0.08);
+
+  /* hero: the tint matches the page colour, light grey border */
+  --hero-text: #ffffff;
+  --hero-text-soft: #d3e8f6;
+  --mood-good: #4ade80;
+  --mood-moderate: #facc15;
+  --mood-poor: #ff5a5a;
+  --hero-num-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --sb-edge: rgba(255, 255, 255, 0.4);
+  --hero-shade: linear-gradient(90deg, rgba(7, 7, 11, 0.97) 0%, rgba(9, 9, 16, 0.9) 38%, rgba(22, 16, 52, 0.4) 75%, rgba(22, 16, 52, 0.15) 100%);
+  --hero-border: rgba(255, 255, 255, 0.2);
+  --hero-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+
+  --deep: #14171a;
+  --white: #1a1e22; --white-b: #2c3137; --white-d: var(--deep);
+  --blue: #1a1e22; --blue-b: #2c3137; --blue-d: var(--deep);
+  --green: #1a1e22; --green-b: #2c3137; --green-d: var(--deep);
+  --purple: #1a1e22; --purple-b: #2c3137; --purple-d: var(--deep);
+  --pink: #1a1e22; --pink-b: #2c3137; --pink-d: var(--deep);
+  --yellow: #1a1e22; --yellow-b: #2c3137; --yellow-d: var(--deep);
+  --red: #1a1e22; --red-b: #2c3137; --red-d: var(--deep);
+  --teal: #1a1e22; --teal-b: #2c3137; --teal-d: var(--deep);
+  --grey: #1a1e22; --grey-b: #2c3137; --grey-d: var(--deep);
+}
+
+
+/* ==========================================================================
+   2. RESET AND BASE
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--page-bg);
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 14px;
+  background: var(--btn-bg);
+  color: #ffffff;
+  transition: background 0.2s, transform 0.12s, box-shadow 0.2s;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button.secondary {
+  margin-left: 8px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"] {
+  font: inherit;
+}
+
+
+/* ==========================================================================
+   3. PAGE LAYOUT
+   ========================================================================== */
+
+.app {
+  display: flex;
+  min-height: calc(100vh / var(--z, 1));
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  padding: 0 36px 24px 20px;
+}
+
+.dash {
+  display: grid;
+  gap: 34px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+
+.category {
+  display: grid;
+  gap: 12px;
+}
+
+.category-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 2px;
+  font-size: 1.1rem;
+  color: var(--heading);
+}
+
+.category-title svg {
+  color: var(--cat-icon);
+}
+
+/* the line after the heading */
+.category-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.15;
+}
+
+.category-meta {
+  order: 2;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-tiny);
+}
+
+
+/* ==========================================================================
+   4. SIDEBAR AND LOGO
+   ========================================================================== */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 230px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 12px;
+  align-self: flex-start;
+  height: calc(100vh / var(--z, 1) - 24px);
+  margin: 12px 0 12px 12px;
+  padding: 16px 12px;
+  border-radius: 22px;
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  border: 1px solid var(--sb-border);
+  box-shadow: var(--sb-shadow);
+  transition: width 0.25s ease;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.sidebar li {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--sb-item-line);
+}
+
+/* Logo box: logo on the left, hide/show button on the right */
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 8px 10px;
+  border: 1px solid var(--brand-box-border);
+  border-radius: 16px;
+  background: var(--brand-box-bg);
+}
+
+/* Two logo images are rendered; CSS shows the one for the current theme */
+.brand-logo,
+.topbar-logo {
+  height: 40px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+}
+
+.logo-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .logo-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .logo-dark {
+  display: block;
+}
+
+.logo-fallback,
+.brand-fallback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--sb-text);
+}
+
+.collapse-btn {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--sb-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sb-text);
+}
+
+.collapse-btn:hover {
+  background: var(--sb-hover);
+}
+
+.nav-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--sb-text);
+  font-weight: 500;
+  text-align: left;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.12s;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: var(--sb-hover);
+  box-shadow: inset 0 -2px 0 var(--sb-edge);
+}
+
+/* Selected item: soft gradient */
+.sidebar li.active .nav-btn {
+  background: var(--sb-active);
+  color: var(--sb-active-text);
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(10, 100, 100, 0.25);
+}
+
+.nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Quote box at the bottom of the sidebar (optional) */
+.sidebar-quote {
+  margin-top: auto;
+  padding: 12px 14px;
+  border: 1px solid var(--brand-box-border);
+  border-radius: 14px;
+  background: var(--brand-box-bg);
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--text-soft);
+}
+
+/* Hidden state: icons only */
+.sidebar.collapsed {
+  width: 68px;
+}
+
+.sidebar.collapsed .nav-label,
+.sidebar.collapsed .sidebar-quote,
+.sidebar.collapsed .logo-fallback strong {
+  display: none;
+}
+
+.sidebar.collapsed .nav-btn {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.sidebar.collapsed .brand-row {
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.sidebar.collapsed .brand-logo,
+.sidebar.collapsed .logo-light,
+.sidebar.collapsed .logo-dark,
+.sidebar.collapsed .logo-fallback {
+  display: none !important;
+}
+
+.sidebar.collapsed .brand-row {
+  border: none;
+  background: transparent;
+}
+
+
+/* ==========================================================================
+   5. TOP BAR AND THEME SWITCH
+   ========================================================================== */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 36px 14px 24px;
+  background: var(--topbar-bg);
+}
+
+.topbar h1 {
+  font-size: 1.2rem;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.topbar-right {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--chip-border);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--text);
+  box-shadow: var(--chip-shadow);
+  font-size: 0.85rem;
+}
+
+/* Sliding knob under the sun and moon icons */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--chip-border);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  box-shadow: var(--chip-shadow);
+}
+
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 34px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  z-index: 0;
+  transition: transform 0.4s cubic-bezier(0.4, 1.5, 0.5, 1), background 0.3s;
+}
+
+:root[data-theme="dark"] .theme-toggle::before {
+  transform: translateX(34px);
+  background: var(--btn-bg);
+}
+
+.theme-toggle button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+}
+
+.theme-toggle button.on {
+  background: transparent;
+  color: #ffffff;
+}
+
+.theme-toggle button svg {
+  transition: transform 0.8s ease, opacity 0.3s, color 0.3s;
+}
+
+.theme-toggle button:not(.on) svg {
+  opacity: 0.6;
+  transform: rotate(-40deg) scale(0.85);
+}
+
+.theme-toggle button.on svg {
+  opacity: 1;
+  transform: rotate(60deg) scale(1.1);
+}
+
+.theme-toggle button:first-child.on svg {
+  color: #ffc94a; /* sun */
+}
+
+.theme-toggle button:last-child.on svg {
+  color: #ffffff; /* moon */
+}
+
+
+/* ==========================================================================
+   6. CARDS, TINTS, TEXT HELPERS
+   A tint class only sets three variables; the card reads them.
+   ========================================================================== */
+
+.card {
+  background: var(--t-bg, var(--card-bg));
+  border: 1px solid var(--t-border, var(--card-border));
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: var(--card-shadow);
+}
+
+.card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+.tint-white  { --t-bg: var(--white);  --t-border: var(--white-b);  --t-deep: var(--white-d); }
+.tint-blue   { --t-bg: var(--blue);   --t-border: var(--blue-b);   --t-deep: var(--blue-d); }
+.tint-green  { --t-bg: var(--green);  --t-border: var(--green-b);  --t-deep: var(--green-d); }
+.tint-purple { --t-bg: var(--purple); --t-border: var(--purple-b); --t-deep: var(--purple-d); }
+.tint-pink   { --t-bg: var(--pink);   --t-border: var(--pink-b);   --t-deep: var(--pink-d); }
+.tint-yellow { --t-bg: var(--yellow); --t-border: var(--yellow-b); --t-deep: var(--yellow-d); }
+.tint-red    { --t-bg: var(--red);    --t-border: var(--red-b);    --t-deep: var(--red-d); }
+.tint-teal   { --t-bg: var(--teal);   --t-border: var(--teal-b);   --t-deep: var(--teal-d); }
+.tint-grey   { --t-bg: var(--grey);   --t-border: var(--grey-b);   --t-deep: var(--grey-d); }
+
+/* small boxes inside cards use the deeper tint */
+.pollutant-value,
+.fc-box,
+.icon-bubble {
+  background: var(--t-deep, var(--inner-bg));
+}
+
+/* small status pill (e.g. "Good", "Moderate") */
+.status-badge {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #1f2933;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.small {
+  margin-bottom: 8%;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+.tiny {
+  font-size: 0.72rem;
+  color: var(--text-tiny);
+}
+
+.block {
+  display: block;
+}
+
+.error {
+  color: var(--err);
+}
+
+.success {
+  color: var(--ok);
+}
+
+.advice-line {
+  margin: 6px 0;
+  font-size: 0.88rem;
+}
+
+
+/* ==========================================================================
+   7. HERO BANNER AND SEARCH
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 220px;
+  border: 1px solid var(--hero-border);
+  border-radius: 18px;
+  overflow: hidden;
+  color: var(--hero-text);
+  box-shadow: var(--hero-shadow);
+}
+
+/* Photo (or drawn skyline) fills the banner */
+.scene {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+}
+
+.scene-img {
+  object-fit: cover;
+  object-position: center;
+  transition: filter 0.8s;
+}
+
+/* White fog over the photo; HeroImage.jsx sets its strength from the AQI */
+.fog {
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.6) 55%, rgba(255, 255, 255, 0.25) 100%);
+  transition: opacity 0.6s;
+}
+
+/* Dark layer so the white text stays readable; the photo shows through on the right */
+.hero-shade {
+  position: absolute;
+  inset: -1px;
+  background: var(--hero-shade);
+}
+
+.hero-body {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  padding: 18px 22px;
+}
+
+.hero-aqi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.hero-aqi-top {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 16px;
+}
+
+.hero-label {
+  color: var(--hero-text);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.hero-number {
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-shadow: var(--hero-num-shadow);
+}
+
+.hero.mood-good .hero-number     { color: var(--mood-good); } /* AQI 0 to 50 */
+.hero.mood-moderate .hero-number { color: var(--mood-moderate); } /* AQI 51 to 100 */
+.hero.mood-poor .hero-number     { color: var(--mood-poor); } /* AQI above 100 */
+
+.hero-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.hero-preview {
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.72rem;
+}
+
+.hero-main {
+  flex: 1;
+  min-width: 280px;
+  padding-left: 26px;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.hero-place {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.2rem;
+  color: var(--hero-text-soft);
+}
+
+.hero-sub {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--hero-text-soft);
+}
+
+/* first line under the place name = latitude / longitude, in a mono font */
+.hero-place + .hero-sub {
+  font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.hero-error {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(180, 35, 24, 0.9);
+  font-size: 0.85rem;
+}
+
+/* Search: a text pill plus two separate buttons */
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: 700px;
+  margin-top: 12px;
+}
+
+.searchbar {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px 3px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 999px;
+  background: var(--input-bg);
+  color: var(--input-text);
+}
+
+.searchbar input {
+  flex: 1;
+  min-width: 160px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+}
+
+:root:not([data-theme="dark"]) .searchbar:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.search-btn.detect,
+.search-btn.go {
+  background: var(--btn-bg);
+  color: #ffffff;
+}
+
+/* Place search results */
+.results {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.hero-results {
+  max-width: 700px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--pop-bg);
+  color: var(--pop-text);
+}
+
+.hero-results li + li {
+  border-top: 1px solid var(--pop-line);
+}
+
+button.link {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  background: none;
+  color: var(--link);
+  text-align: left;
+}
+
+button.link:hover {
+  background: var(--link-hover-bg);
+}
+
+.hero-details summary {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.hero-details .coords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.hero-details input {
+  width: 130px;
+  padding: 6px 9px;
+  border: none;
+  border-radius: 6px;
+}
+
+
+/* ==========================================================================
+   8. DASHBOARD CATEGORIES
+   ========================================================================== */
+
+/* ----- Air Pollutants ----- */
+
+.pollutant-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.pollutant {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+}
+
+.pollutant-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pollutant-name {
+  font-size: 1.3rem;
+}
+
+.pollutant-desc {
+  margin-top: 6px;
+  min-height: 2.6em;
+  font-size: 0.69rem;
+  line-height: 1.35;
+}
+
+/* pinned to the bottom so all numbers line up */
+.pollutant-value {
+  margin-top: auto;
+  padding: 10px 6px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.pollutant-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.pollutant-value small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.pollutant > .tiny {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 6px;
+  min-height: 2.6em;
+}
+
+/* ----- Stats ----- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.icon-bubble {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.stat-title {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+.stat-value {
+  font-size: 1.2rem;
+}
+
+/* ----- Rows of side-by-side cards ----- */
+
+.cat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.cat-row > .card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----- Traffic bar ----- */
+
+.bar {
+  height: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  background: var(--bar-bg);
+  overflow: hidden;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+}
+
+/* ----- 24-hour forecast boxes ----- */
+
+.fc-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: auto 0;
+}
+
+.fc-box {
+  padding: 10px 4px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.fc-box span {
+  display: block;
+  font-size: 0.8rem;
+}
+
+.fc-box strong {
+  display: block;
+  font-size: 1.3rem;
+}
+
+.fc-box.muted {
+  color: var(--muted);
+}
+
+.fc-bar {
+  height: 6px;
+  margin: 6px 8px 0;
+  border-radius: 3px;
+}
+
+/* ----- Pollution map ----- */
+
+.map {
+  width: 100%;
+  height: 260px;
+  border-radius: 8px;
+}
+
+.map-card .map {
+  height: 320px;
+}
+
+.user-marker {
+  filter: hue-rotate(150deg) brightness(0.8);
+}
+
+
+/* ==========================================================================
+   9. PROFILE PAGE
+   ========================================================================== */
+
+.profile {
+  padding: 8px 0 20px;
+}
+
+.profile-card {
+  max-width: 480px;
+}
+
+.profile-card fieldset {
+  margin: 14px 0;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+}
+
+.profile-card form label {
+  display: block;
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+
+/* !important beats ".profile-card form label" above */
+.check {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+.subhead {
+  margin: 14px 0 6px;
+  font-size: 0.95rem;
+}
+
+/* banner */
+.profile-hero {
+  min-height: 170px;
+}
+
+.profile-hero .hero-body {
+  align-items: center;
+  gap: 20px;
+  padding: 22px 26px;
+}
+
+.pf-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.pf-hello {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.pf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pf-chip {
+  padding: 3px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.8rem;
+}
+
+/* form */
+.pf-form {
+  display: grid;
+  gap: 34px;
+}
+
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 14px;
+}
+
+.pf-field {
+  display: block;
+  margin: 8px 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.pf-field input[type="text"],
+.pf-field input[type="email"],
+.pf-field input[type="number"],
+.profile-card form input[type="text"],
+.profile-card form input[type="email"],
+.profile-card form input[type="number"] {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--input-text);
+  font-weight: 400;
+}
+
+.pf-field input:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.pf-signin {
+  max-width: 460px;
+}
+
+.pf-signin button,
+.pf-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf-signin .tiny {
+  margin-top: 10px;
+}
+
+/* selectable tiles (health flags and the alert switch) */
+.tile-grid,
+.pf-alert {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 130px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* the checkbox stays for keyboards but is invisible */
+.tile input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tile:focus-within {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.tile-check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.35;
+}
+
+.tile.on .tile-check {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  opacity: 1;
+}
+
+.pf-threshold-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pf-threshold-row input[type="number"] {
+  width: 110px;
+  margin-top: 5px;
+}
+
+.pf-threshold-row input[type="range"] {
+  flex: 1;
+  min-width: 140px;
+  margin-top: 5px;
+  accent-color: #2563eb;
+}
+
+.pf-pill {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pf-msg {
+  padding: 10px 16px;
+}
+
+.pf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pf-actions button.secondary {
+  margin-left: 0;
+}
+
+
+/* ==========================================================================
+   10. DARK-ONLY EXTRAS
+   ========================================================================== */
+
+/* Neon light running around the search bar */
+@property --neon-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes neon-spin {
+  to {
+    --neon-angle: 360deg;
+  }
+}
+
+:root[data-theme="dark"] .searchbar {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#14141f, #0b0b12) padding-box,
+    conic-gradient(
+        from var(--neon-angle),
+        transparent 0%,
+        transparent 55%,
+        #7c6cff 72%,
+        #5757e0 86%,
+        #b9a8ff 94%,
+        transparent 100%
+      )
+      border-box;
+  animation: neon-spin 3.5s linear infinite;
+  box-shadow: 0 0 10px rgba(124, 108, 255, 0.45), 0 0 26px rgba(87, 87, 224, 0.3);
+}
+
+/* Map tiles, popups and zoom buttons */
+[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+}
+
+[data-theme="dark"] .leaflet-popup-content-wrapper,
+[data-theme="dark"] .leaflet-popup-tip {
+  background: #1a2436;
+  color: #e6edf5;
+}
+
+[data-theme="dark"] .leaflet-bar a {
+  background: #1a2436;
+  color: #e6edf5;
+  border-color: #3a475c;
+}
+
+
+/* ==========================================================================
+   11. SMALL SCREENS AND REDUCED MOTION
+   ========================================================================== */
+
+/* Mobile bottom bar: hidden on bigger screens */
+.bottom-nav {
+  display: none;
+}
+
+.bn-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--sb-text);
+  font-size: 0.72rem;
+}
+
+.bn-item.active {
+  background: var(--sb-active);
+  color: var(--sb-active-text);
+  font-weight: 600;
+}
+
+.bn-item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1100px) {
+  .pollutant-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+/* sidebar shrinks to icons */
+@media (max-width: 820px) {
+  .sidebar {
+    width: 68px;
+  }
+
+  .nav-label,
+  .sidebar-quote {
+    display: none;
+  }
+
+  .brand-row {
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 0;
+  }
+
+  .sidebar .brand-logo,
+  .sidebar .logo-light,
+  .sidebar .logo-dark,
+  .sidebar .logo-fallback {
+    display: none !important;
+  }
+
+  .fc-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* phone: the bottom bar replaces the sidebar */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    gap: 6px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2000;
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    background: var(--sb-bg);
+    border-top: 1px solid var(--sb-border);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .content {
+    padding-bottom: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchbar {
+    animation: none;
+  }
+
+  .theme-toggle::before,
+  .theme-toggle button svg {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   12. NEW PARTS: top bar colours, AQI meter, level badges, traffic, advisory
+   ========================================================================== */
+
+/* ----- Top bar: light in light mode, dark in dark mode (colour is --topbar-bg) ----- */
+.topbar {
+  margin-bottom: 10px;
+}
+
+/* ----- AQI meter: 0 to 300+, green > yellow > red > dark red ----- */
+.hero-aqi .aqi-meter {
+  align-self: stretch;
+  margin-top: 22px;
+}
+
+.aqi-meter-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e 0%, #a3e635 16%, #facc15 33%, #f97316 50%, #ef4444 66%, #b91c1c 83%, #7f1d1d 100%);
+}
+
+.aqi-meter-dot {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #0b1b33;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
+}
+
+.aqi-meter-alert {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateX(-50%);
+}
+
+.aqi-meter-labels {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  opacity: 0.9;
+}
+
+.aqi-meter-alert-label {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* stack the hero on small screens: no vertical line then */
+@media (max-width: 700px) {
+  .hero-main {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+/* ----- Level badge (Low / Moderate / High) ----- */
+.level-badge {
+  margin-left: auto;
+  padding: 2px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stat-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ----- Shared card header and pill (Traffic, Health Advisory) ----- */
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card-head .grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-head strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.pill {
+  padding: 3px 12px;
+  border: 1px solid var(--t-border, var(--card-border));
+  border-radius: 999px;
+  background: var(--t-deep, var(--inner-bg));
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+.level-low      { background: #d1f5df; color: #0f6b3a; }
+.level-moderate { background: #fff0c2; color: #8a5a00; }
+.level-high     { background: #ffd6d2; color: #a3261a; }
+
+:root[data-theme="dark"] .level-low      { background: rgba(74, 222, 128, 0.18); color: #6ee7a0; }
+:root[data-theme="dark"] .level-moderate { background: rgba(250, 204, 21, 0.18); color: #facc15; }
+:root[data-theme="dark"] .level-high     { background: rgba(255, 90, 90, 0.2);   color: #ff8a80; }
+
+/* ----- Traffic card ----- */
+.tc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tc-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--t-deep, var(--inner-bg));
+}
+
+.tc-box span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+.tc-box strong {
+  font-size: 1.4rem;
+}
+
+.traffic .bar {
+  height: 12px;
+  margin: 16px 0 4px;
+}
+
+/* ----- Health advisory card (compact) ----- */
+.advisory {
+  padding: 12px 14px;
+}
+
+.advisory .card-head {
+  margin-bottom: 8px;
+}
+
+.adv-headline {
+  margin-bottom: 8px;
+  color: var(--tone, inherit);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.adv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.adv-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--t-deep, var(--inner-bg));
+  font-size: 0.8rem;
+}
+
+.adv-for {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-tiny);
+}
+
+/* forecast card: one-line peak summary */
+.fc-peak {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 0.85rem;
+}
+
+/* "Loading data..." line in the banner */
+.hero-loading {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   13. BUTTON HOVER / CLICK, PLAIN-TEXT LEVEL
+   ========================================================================== */
+
+.search-btn:hover:not(:disabled),
+.ui-btn:hover:not(:disabled),
+.alerts-panel button:hover:not(:disabled),
+.pf-signin button:hover:not(:disabled),
+.pf-actions button:hover:not(:disabled),
+.hero-details button:hover:not(:disabled),
+button.secondary:hover:not(:disabled) {
+  background: var(--btn-bg-hover);
+  box-shadow: 0 4px 14px rgba(87, 87, 224, 0.35);
+}
+
+/* click animation for every button */
+button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+
+
+/* ==========================================================================
+   14. REFERENCE-STYLE CARDS (Health Advisory, Traffic Corridor, Forecast, Trend)
+   ========================================================================== */
+
+.mono {
+  font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--text-soft);
+}
+
+/* title row used by the forecast and trend cards */
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.card-title svg {
+  color: var(--cat-icon);
+}
+
+.card-title .mono {
+  margin-left: auto;
+  font-weight: 400;
+}
+
+/* pill tinted with the AQI colour (dark theme) */
+:root[data-theme="dark"] .pill.tone {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--tone) 18%, transparent);
+  color: var(--tone);
+}
+
+/* health advisory footer: extra care on the left, link on the right */
+.adv-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--t-border, var(--card-border));
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+.adv-chips {
+  margin-bottom: 14px;
+}
+
+.view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--link);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.view-link:hover {
+  text-decoration: underline;
+}
+
+/* "Now" box in the forecast is outlined */
+.fc-box.now {
+  border: 1px solid var(--text-soft);
+}
+
+
+/* ==========================================================================
+   15. BUTTON ROLES, ADVISORY ALERT TEXT, MOBILE
+   ========================================================================== */
+
+:root {
+  --btn-green: #16a34a;
+  --btn-green-hover: #22b35a;
+  --btn-red: #dc2626;
+  --btn-red-hover: #ef4444;
+  --btn-amber: #d97706;
+  --btn-amber-hover: #ea8a12;
+  --btn-slate: #64748b;
+  --btn-slate-hover: #7a8799;
+}
+
+/* Save = green, Mark as read = green */
+.alerts-panel .settings-actions button:first-child,
+.alerts-panel .panel-head button,
+.alerts-panel .alert-actions .btn-read,
+.pf-actions button:not(.secondary) {
+  background: var(--btn-green);
+}
+
+.alerts-panel .settings-actions button:first-child:hover:not(:disabled),
+.alerts-panel .panel-head button:hover:not(:disabled),
+.alerts-panel .alert-actions .btn-read:hover:not(:disabled),
+.pf-actions button:not(.secondary):hover:not(:disabled) {
+  background: var(--btn-green-hover);
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+}
+
+/* Sign out and Delete = red */
+.pf-actions button.secondary,
+.btn-signout,
+.alerts-panel .alert-actions .btn-delete {
+  background: var(--btn-red);
+}
+
+.pf-actions button.secondary:hover:not(:disabled),
+.btn-signout:hover:not(:disabled),
+.alerts-panel .alert-actions .btn-delete:hover:not(:disabled) {
+  background: var(--btn-red-hover);
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+}
+
+/* Send test alert = amber, Dismiss = grey */
+.alerts-panel .settings-actions button:nth-child(2) {
+  background: var(--btn-amber);
+}
+
+.alerts-panel .settings-actions button:nth-child(2):hover:not(:disabled) {
+  background: var(--btn-amber-hover);
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+}
+
+.alerts-panel .alert-actions .btn-dismiss {
+  background: var(--btn-slate);
+}
+
+.alerts-panel .alert-actions .btn-dismiss:hover:not(:disabled) {
+  background: var(--btn-slate-hover);
+}
+
+/* important words in the health advisory */
+.adv-foot .warn {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+/* ----- Phones: smaller text, buttons and a compact banner ----- */
+@media (max-width: 600px) {
+  html {
+    font-size: 14px;
+  }
+
+  .content {
+    padding: 0 14px 88px;
+  }
+
+  .topbar {
+    padding: 10px 14px;
+    margin-bottom: 6px;
+  }
+
+  .dash {
+    gap: 20px;
+  }
+
+  .card {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  button {
+    padding: 7px 12px;
+  }
+
+  .category-title {
+    font-size: 1rem;
+  }
+
+  /* banner: AQI number on the left, meter on the right */
+  .hero {
+    min-height: 0;
+    border-radius: 16px;
+  }
+
+  .hero-body {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "top top"
+      "loc num"
+      "find find"
+      "meter meter";
+    gap: 10px 12px;
+    padding: 14px 14px 30px;
+  }
+
+  .hero-aqi,
+  .hero-main {
+    display: contents;
+  }
+
+  .hero-aqi-top {
+    grid-area: top;
+  }
+
+  .hero-preview {
+    grid-area: top;
+    justify-self: end;
+  }
+
+  .hero-loc {
+    grid-area: loc;
+    min-width: 0;
+  }
+
+  .hero-number {
+    grid-area: num;
+    align-self: center;
+    font-size: 3.4rem;
+    line-height: 1;
+  }
+
+  .hero-find {
+    grid-area: find;
+    min-width: 0;
+  }
+
+  .hero-aqi .aqi-meter {
+    grid-area: meter;
+    align-self: auto;
+    margin-top: 2px;
+  }
+
+  /* no latitude / longitude on a phone, measured time in the bottom right corner */
+  .hero-coords,
+  .hero-sep {
+    display: none;
+  }
+
+  .hero-measured {
+    position: absolute;
+    right: 14px;
+    bottom: 8px;
+    font-size: 0.62rem;
+    opacity: 0.85;
+  }
+
+  .chip-name {
+    display: none;
+  }
+
+  .topbar .chip {
+    padding: 4px;
+  }
+
+  .hero-place {
+    font-size: 1rem;
+  }
+
+  .hero-sub {
+    font-size: 0.72rem;
+  }
+
+  .search-row {
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .searchbar {
+    flex-basis: 100%;
+  }
+
+  .searchbar input {
+    min-width: 0;
+    font-size: 0.85rem;
+  }
+
+  .search-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .search-btn.detect {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  /* cards in two columns instead of one long column */
+  .pollutant-grid,
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .pollutant {
+    padding: 10px;
+  }
+
+  .pollutant-name {
+    font-size: 1.05rem;
+  }
+
+  .pollutant-desc {
+    display: none;
+  }
+
+  .pollutant-number {
+    font-size: 1.5rem;
+  }
+
+  .pollutant-value {
+    padding: 8px 4px;
+  }
+
+  .stat {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .stat-value {
+    font-size: 1rem;
+  }
+
+  .cat-row {
+    grid-template-columns: 1fr;
+  }
+
+  .fc-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+
+  .fc-box strong {
+    font-size: 1rem;
+  }
+
+  .fc-box span {
+    font-size: 0.7rem;
+  }
+
+  .tc-box strong {
+    font-size: 1.15rem;
+  }
+
+  .map {
+    height: 220px;
+  }
+
+  .alerts-panel.alerts-panel:has(.settings-block) {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   16. USER AVATAR AND VERY LARGE SCREENS (4K TV)
+   ========================================================================== */
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--btn-bg);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* 2560 px and wider: scale everything up so it is readable from a distance */
+@media (min-width: 2560px) {
+  :root {
+    --z: 1.5;
+    zoom: 1.5;
+  }
+}
+
+@media (min-width: 3200px) {
+  :root {
+    --z: 2;
+    zoom: 2;
+  }
+}
+
+/* user chip: icon + name on desktop, only the round first letter on phones */
+.chip .avatar {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .chip .avatar {
+    display: grid;
+  }
+
+  .chip .chip-icon {
+    display: none;
+  }
+}

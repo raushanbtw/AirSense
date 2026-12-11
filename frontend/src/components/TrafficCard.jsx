@@ -1,54 +1,50 @@
 import { Car } from "lucide-react";
 
-const COLORS = { low: "#16a34a", moderate: "#ca8a04", heavy: "#dc2626" };
+function levelOf(ratio) {
+  if (ratio >= 0.8) return { key: "low", label: "LOW", color: "#16a34a", tint: "tint-green" };
+  if (ratio >= 0.5) return { key: "moderate", label: "MODERATE", color: "#eab308", tint: "tint-yellow" };
+  return { key: "high", label: "HIGH", color: "#dc2626", tint: "tint-red" };
+}
 
-function TrafficCard({ traffic, hasLocation, loading }) {
-  let body;
-
-  if (!hasLocation) {
-    body = <p>Choose a location to see traffic.</p>;
-  } else if (loading) {
-    body = <p>Loading traffic...</p>;
-  } else if (!traffic) {
-    body = <p>Traffic data is unavailable for this location.</p>;
-  } else {
-    const ratio =
-      typeof traffic.currentSpeed === "number" && traffic.freeFlowSpeed
-        ? Math.min(100, Math.max(0, (traffic.currentSpeed / traffic.freeFlowSpeed) * 100))
-        : null;
-    const color = COLORS[traffic.congestionLevel] || "#6b7280";
-
-    body = (
-      <>
-        <p>
-          Congestion:{" "}
-          <strong style={{ color }}>
-            {traffic.congestionLevel ? traffic.congestionLevel.toUpperCase() : "n/a"}
-          </strong>
-        </p>
-        <p>
-          Current speed: <strong>{traffic.currentSpeed} km/h</strong>
-          <br />
-          Normal speed: <strong>{traffic.freeFlowSpeed} km/h</strong>
-        </p>
-        {ratio !== null && (
-          <div className="bar" title="Current speed compared with normal speed">
-            <span style={{ width: `${ratio}%`, background: color }} />
-          </div>
-        )}
-        <p className="tiny">Nearest road covered by TomTom.</p>
-      </>
-    );
-  }
+export default function TrafficCard({ traffic, hasLocation, loading }) {
+  const cur = traffic?.currentSpeed;
+  const free = traffic?.freeFlowSpeed;
+  const ok = Number.isFinite(cur) && Number.isFinite(free) && free > 0;
+  const ratio = ok ? Math.min(cur / free, 1) : 0;
+  const lv = levelOf(ratio);
 
   return (
-    <section className="card tint-white">
-      <h2>
-        <Car size={20} /> Traffic
-      </h2>
-      {body}
+    <section className={`card traffic ${ok ? lv.tint : "tint-grey"}`}>
+      
+      <div className="card-head">
+        <div
+          className="icon-bubble"
+          style={{ background: `color-mix(in srgb, ${ok ? lv.color : "#8a93a0"} 18%, transparent)`, color: ok ? lv.color : "#8a93a0" }}
+        >
+          <Car size={22} />
+        </div>
+        <div className="grow">
+          <strong>Traffic Corridor</strong>
+          <span className="tiny">Live corridor flow</span>
+        </div>
+        {ok && <span className={`pill level-${lv.key}`}>Congestion: {lv.label}</span>}
+        {traffic?.roadClosure && <span className="pill level-high">Road closed</span>}
+      </div>
+
+      {!hasLocation && <p className="tiny">Choose a location to see live traffic.</p>}
+      {hasLocation && loading && <p className="tiny">Loading traffic...</p>}
+      {hasLocation && !loading && !ok && <p className="tiny">Traffic data is not available here.</p>}
+
+      {ok && (
+        <>
+          <div className="tc-grid">
+            <div className="tc-box"><span>Current speed</span><strong>{Math.round(cur)} km/h</strong></div>
+            <div className="tc-box"><span>Normal speed</span><strong>{Math.round(free)} km/h</strong></div>
+          </div>
+          <div className="bar"><span style={{ width: `${ratio * 100}%`, background: lv.color }} /></div>
+          <p className="tiny">Moving at {Math.round(ratio * 100)}% of normal speed.</p>
+        </>
+      )}
     </section>
   );
 }
-
-export default TrafficCard;

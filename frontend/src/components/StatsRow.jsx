@@ -25,14 +25,17 @@ function show(value, unit) {
   return typeof value === "number" ? `${value} ${unit}` : "n/a";
 }
 
-function Stat({ icon: Icon, tint, title, children }) {
+function Stat({ icon: Icon, tint, title, badge, children }) {
   return (
     <div className={`card stat ${tint}`}>
       <div className="icon-bubble">
         <Icon size={22} />
       </div>
-      <div>
-        <span className="stat-title">{title}</span>
+      <div className="stat-body">
+        <div className="stat-top">
+          <span className="stat-title">{title}</span>
+          {badge}
+        </div>
         <strong className="stat-value">{children}</strong>
       </div>
     </div>
@@ -74,15 +77,28 @@ function StatsRow({ data, forecast }) {
         {monitor && <small className="tiny block">{monitor.km} km away</small>}
       </Stat>
 
-      <Stat icon={Thermometer} tint="tint-red" title="Temperature">
+      <Stat
+        icon={Thermometer}
+        tint="tint-red"
+        title="Temperature"
+      >
         {show(weather?.temperature, "°C")}
       </Stat>
 
-      <Stat icon={Droplets} tint="tint-teal" title="Humidity">
+      <Stat
+        icon={Droplets}
+        tint="tint-teal"
+        title="Humidity"
+      
+      >
         {show(weather?.humidity, "%")}
       </Stat>
 
-      <Stat icon={Wind} tint="tint-purple" title="Wind Speed">
+      <Stat
+        icon={Wind}
+        tint="tint-purple"
+        title="Wind Speed"
+      >
         {show(weather?.windSpeed, "m/s")}
       </Stat>
     </section>

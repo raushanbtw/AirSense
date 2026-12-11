@@ -13,7 +13,7 @@ import Logo from "./Logo";
 const ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, enabled: true },
   { id: "routes", label: "Map & Routes", icon: Navigation, enabled: true },
-  { id: "alerts", label: "Alerts & Notifications", icon: Bell, enabled: true },
+  { id: "alerts", label: "Notifications", icon: Bell, enabled: true },
   { id: "profile", label: "My Health Profile", icon: HeartPulse, enabled: true },
   { id: "history", label: "AQI History", icon: History, enabled: true },
   { id: "settings", label: "Settings", icon: Settings, enabled: true },

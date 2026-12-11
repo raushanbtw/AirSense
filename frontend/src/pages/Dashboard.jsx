@@ -28,6 +28,7 @@ function Dashboard({ user }) {
   const hasLocation = Boolean(location.coords);
   const data = environment.data;
   const waqi = data?.airQuality?.waqi;
+  const threshold = user?.alertPreferences?.aqiThreshold ?? 100;
 
   // share the detected location with the AQI History page
   useEffect(() => {
@@ -53,6 +54,7 @@ function Dashboard({ user }) {
         envLoading={environment.loading}
         envError={environment.error}
         previewAqi={readPreview()}
+        alertThreshold={threshold}
       />
 
       <Section title="Air Pollutants" icon={Wind}>
@@ -82,7 +84,12 @@ function Dashboard({ user }) {
       <Section title="24-Hour Forecast" icon={CalendarDays}>
         <div className="cat-row">
           <ForecastCard forecast={forecast} hasLocation={hasLocation} currentAqi={waqi?.aqi} />
-          <TrendCard forecast={forecast} hasLocation={hasLocation} currentAqi={waqi?.aqi} />
+          <TrendCard
+            forecast={forecast}
+            hasLocation={hasLocation}
+            currentAqi={waqi?.aqi}
+            threshold={threshold}
+          />
         </div>
       </Section>
 

@@ -1,21 +1,34 @@
-import { Wind } from "lucide-react";
+import { Cloud } from "lucide-react";
 
-// Finds src/assets/logo.png (or .jpg, .jpeg, .webp, .svg)
-const logoFiles = import.meta.glob("../assets/logo.{png,jpg,jpeg,webp,svg}", {
-  eager: true,
-  import: "default",
-});
-const LOGO = Object.values(logoFiles)[0] || null;
+// Picks up src/assets/logo.(png|jpg|jpeg|webp|svg)  -> dark mode
+// and        src/assets/light.(png|jpg|jpeg|webp|svg) -> light mode
+const first = (files) => Object.values(files)[0] || null;
 
-function Logo({ className = "" }) {
-  if (LOGO) return <img className={className} src={LOGO} alt="AirSense" />;
+const darkLogo = first(
+  import.meta.glob("../assets/logo.{png,jpg,jpeg,webp,svg}", { eager: true, import: "default" })
+);
+const lightLogo = first(
+  import.meta.glob("../assets/light.{png,jpg,jpeg,webp,svg}", { eager: true, import: "default" })
+);
 
-  // No logo file found: show an icon and the name instead
+function Logo({ className = "brand-logo" }) {
+  const dark = darkLogo || lightLogo;
+  const light = lightLogo || darkLogo;
+
+  if (!dark) {
+    return (
+      <span className="logo-fallback">
+        <Cloud size={26} />
+        <strong>AirSense</strong>
+      </span>
+    );
+  }
+
   return (
-    <span className="logo-fallback">
-      <Wind size={26} />
-      <strong>AirSense</strong>
-    </span>
+    <>
+      <img src={light} alt="AirSense" className={`${className} logo-light`} />
+      <img src={dark} alt="AirSense" className={`${className} logo-dark`} />
+    </>
   );
 }
 
