@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LocateFixed, MapPin, Search } from "lucide-react";
 import HeroImage from "./HeroImage";
 import { aqiCategory, aqiMood, formatTime } from "../utils/aqiColors";
@@ -23,6 +23,7 @@ function HeroBanner({
   const [searchError, setSearchError] = useState(null);
   const [lat, setLat] = useState("");
   const [lon, setLon] = useState("");
+  const reqId = useRef(0); // ignores outdated responses
 
   const realAqi = typeof waqi?.aqi === "number" ? waqi.aqi : null;
   const aqi = previewAqi ?? realAqi;
@@ -30,34 +31,57 @@ function HeroBanner({
   const mood = aqiMood(aqi);
   const distance = waqi?.station?.distanceKm;
 
-  const runSearch = async () => {
+  const clearSearch = () => {
+    reqId.current++; // cancels any search still running
+    setResults([]);
+    setSearchError(null);
+    setSearching(false);
+  };
+
+  const runSearch = async (q) => {
+    const id = ++reqId.current;
+    setSearching(true);
+    setSearchError(null);
+    try {
+      const places = await searchPlaces(q);
+      if (id !== reqId.current) return;
+      setResults(places);
+      if (places.length === 0) {
+        setSearchError("No places found. Try another spelling, or add the state name.");
+      }
+    } catch (err) {
+      if (id !== reqId.current) return;
+      setSearchError(err.response?.data?.error || "Search failed. Please try again.");
+    } finally {
+      if (id === reqId.current) setSearching(false);
+    }
+  };
+
+  // search while typing; clear everything when the box is emptied
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 2) {
+      clearSearch();
+      return;
+    }
+    const t = setTimeout(() => runSearch(q), 300);
+    return () => clearTimeout(t);
+  }, [query]);
+
+  // Enter / Search button
+  const submitSearch = () => {
     const q = query.trim();
     if (q.length < 2) {
       setSearchError("Type at least 2 characters.");
       return;
     }
-
-    setSearching(true);
-    setSearchError(null);
-    setResults([]);
-
-    try {
-      const places = await searchPlaces(q);
-      if (places.length === 0) {
-        setSearchError("No places found. Try another spelling, or add the state name.");
-      }
-      setResults(places);
-    } catch (err) {
-      setSearchError(err.response?.data?.error || "Search failed. Please try again.");
-    } finally {
-      setSearching(false);
-    }
+    runSearch(q);
   };
 
   const choosePlace = (place) => {
     const label = [place.name, place.state, place.country].filter(Boolean).join(", ");
     onManual(place.latitude, place.longitude, label);
-    setResults([]);
+    clearSearch();
     setQuery("");
   };
 
@@ -130,9 +154,14 @@ function HeroBanner({
                   placeholder="Search location (city, area or landmark)"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && runSearch()}
+                  onKeyDown={(e) => e.key === "Enter" && submitSearch()}
                 />
-                <button type="button" className="search-btn go" onClick={runSearch} disabled={searching}>
+                <button
+                  type="button"
+                  className="search-btn go"
+                  onClick={submitSearch}
+                  disabled={searching}
+                >
                   {searching ? "Searching..." : "Search"}
                 </button>
               </div>

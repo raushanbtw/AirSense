@@ -7,9 +7,10 @@ import Section from "../components/Section";
 import { aqiCategory } from "../utils/aqiColors";
 import { loadLocation } from "../utils/sharedLocation";
 import "./ui-theme.css";
+import useKeptState from "../hooks/useKeptState";
 
 export default function History() {
-  const [place, setPlace] = useState(() => {
+  const [place, setPlace] = useKeptState("history:place", () => {
     const l = loadLocation();
     return l ? { lat: l.lat, lon: l.lon, label: "My current location" } : null;
   });

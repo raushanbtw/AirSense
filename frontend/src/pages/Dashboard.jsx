@@ -12,6 +12,7 @@ import AdvisoryCard from "../components/AdvisoryCard";
 import TrafficCard from "../components/TrafficCard";
 import PollutionMap from "../components/PollutionMap";
 import { saveLocation } from "../utils/sharedLocation";
+import useAutoAlert from "../hooks/useAutoAlert";
 
 // Testing aid: add ?previewAqi=30 to the address to see the banner for that AQI
 function readPreview() {
@@ -29,6 +30,13 @@ function Dashboard({ user }) {
   const data = environment.data;
   const waqi = data?.airQuality?.waqi;
   const threshold = user?.alertPreferences?.aqiThreshold ?? 100;
+
+  useAutoAlert({
+    userId: user?._id ?? user?.id,
+    aqi: waqi?.aqi,
+    coords: location.coords,
+    place: "Your location",
+  });
 
   // share the detected location with the AQI History page
   useEffect(() => {

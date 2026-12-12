@@ -11,7 +11,7 @@ const BANDS = [
     tips: [[Home, "Limit time outdoors"], [Dumbbell, "No hard exercise outside"]]
   },
   {
-    max: Infinity, tone: "#dc2626", headline: "Unhealthy for everyone",
+    max: Infinity, tone: "#dc2626", Icon: ShieldAlert, headline: "Unhealthy for everyone",
     tips: [[Home, "Stay indoors"], [Wind, "Wear an N95 mask outside"]]
   },
 ];

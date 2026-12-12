@@ -6,6 +6,7 @@ import RouteMap from "../components/RouteMap";
 import { aqiCategory } from "../utils/aqiColors";
 import { compareRoutes, mlErrorMessage } from "../services/mlService";
 import "./ui-theme.css";
+import useKeptState from "../hooks/useKeptState";
 
 const fmt = (iso) =>
   new Date(iso).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -20,10 +21,15 @@ const LEGEND = [
 ];
 
 function RoutesPage() {
-  const [from, setFrom] = useState(null);
-  const [to, setTo] = useState(null);
-  const [selected, setSelected] = useState(null);
-  const [state, setState] = useState({ loading: false, error: null, result: null });
+  const [from, setFrom] = useKeptState("routes:from", null);
+  const [to, setTo] = useKeptState("routes:to", null);
+  const [selected, setSelected] = useKeptState("routes:selected", null);
+const [kept, setState] = useKeptState("routes:state", {
+  loading: false,
+  error: null,
+  result: null,
+});
+const state = kept.loading ? { ...kept, loading: false } : kept;
 
   const setPoint = (setter) => (place) => {
     setter(place);

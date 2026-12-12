@@ -60,7 +60,7 @@
   --mood-moderate: #b45309;
   --mood-poor: #dc2626;
   --hero-num-shadow: none;
-  --sb-edge: rgba(25, 125, 0, 0.4);
+  --sb-edge: rgba(19, 97, 0, 0.4);
 
   --btn-bg: #004a06;
   --btn-bg-hover: #00760c;
@@ -73,12 +73,12 @@
   /* sidebar */
   --sb-bg: linear-gradient(180deg, #ffffff 0%, #eef4fd 100%);
   --sb-text: #25405f;
-  --sb-border: #dbe4f0;
+  --sb-border: #d3dae3;
   --sb-item-line: rgba(3, 75, 0, 0.1);
   --sb-hover: rgba(0, 110, 42, 0.08);
   --sb-active: linear-gradient(90deg, #0d4200eb 0%, #004401ec 100%);
   --sb-active-text: #ffffff;
-  --sb-shadow: none;
+  --sb-shadow: 0 8px 30px rgba(174, 174, 174, 0.54);;
   --brand-box-bg: #ffffff;
   --brand-box-border: #dbe4f0;
 
@@ -115,11 +115,11 @@
   --link: #7cc4f5;
   --link-hover-bg: #22272d;
 
-  --btn-bg: #7ed321;
-  --btn-bg-hover: #93e63a;
-  --btn-text: #10200a;
+  --btn-bg: #003677;
+  --btn-bg-hover: #024ca5;
+  --btn-text: #ffffff;
   --symbol-color: #7ed321;
-  --btn-glow: rgba(126, 211, 33, 0.4);
+  --btn-glow: rgba(6, 111, 224, 0.564);
 
   --card-bg: #1a1e22;
   --card-border: #2c3137;
@@ -139,11 +139,11 @@
 
   --sb-bg: linear-gradient(180deg, #10101a 0%, #0b0b12 100%);
   --sb-text: #d6d6e6;
-  --sb-border: rgba(255, 255, 255, 0.08);
+  --sb-border: rgba(255, 255, 255, 0.096);
   --sb-item-line: rgba(255, 255, 255, 0.07);
   --sb-hover: rgba(255, 255, 255, 0.07);
-  --sb-active: linear-gradient(135deg, #4f4fd6 0%, #6a6af0 100%);
-  --sb-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --sb-active: linear-gradient(135deg, #003677 0%, #003a82 100%);
+  --sb-shadow: 0 8px 30px rgba(59, 59, 59, 0.4);
   --brand-box-bg: rgba(255, 255, 255, 0.03);
   --brand-box-border: rgba(255, 255, 255, 0.08);
 
@@ -154,7 +154,7 @@
   --mood-moderate: #facc15;
   --mood-poor: #ff5a5a;
   --hero-num-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-  --sb-edge: rgba(255, 255, 255, 0.4);
+  --sb-edge: rgba(64, 89, 177, 0.4);
   --hero-shade: linear-gradient(90deg, rgba(7, 7, 11, 0.97) 0%, rgba(9, 9, 16, 0.9) 38%, rgba(22, 16, 52, 0.4) 75%, rgba(22, 16, 52, 0.15) 100%);
   --hero-border: rgba(255, 255, 255, 0.2);
   --hero-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
@@ -1489,21 +1489,20 @@ button.link:hover {
 
 /* Dark mode: glowing border that runs around the search bar. */
 :root[data-theme="dark"] .searchbar {
-  border: 3px solid transparent;
+  border: 1.5px solid transparent;
   background:
     linear-gradient(#14141f, #0b0b12) padding-box,
     conic-gradient(
         from var(--neon-angle),
         transparent 0%,
         transparent 55%,
-        #7c6cff 72%,
-        #5757e0 86%,
-        #b9a8ff 94%,
+        #7fcce1e2 72%,
+        #0078a0f7 94%,
         transparent 100%
       )
       border-box;
   animation: neon-spin 3.5s linear infinite;
-  box-shadow: 0 0 10px rgba(124, 108, 255, 0.45), 0 0 26px rgba(87, 87, 224, 0.3);
+  box-shadow: 0 0 10px rgba(108, 120, 255, 0.45), 0 0 26px rgba(87, 87, 224, 0.3);
 }
 
 /* Map tiles, popups and zoom buttons */

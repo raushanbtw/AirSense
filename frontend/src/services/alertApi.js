@@ -22,6 +22,8 @@ export const dismissAlert = (id, userId) => request(`/alerts/${id}/dismiss`, { m
 export const deleteAlert = (id, userId) => request(`/alerts/${id}?userId=${userId}`, { method: "DELETE" });
 export const clearHistory = (userId) => request(`/alerts/history?userId=${userId}`, { method: "DELETE" });
 export const sendTestAlert = (userId) => request(`/alerts/test`, { method: "POST", body: body({ userId }) });
+export const checkAlert = (userId, aqi, context = {}) =>
+  request(`/alerts/check`, { method: "POST", body: body({ userId, aqi, ...context }) });
 
 export const getSettings = (userId) => request(`/settings/${userId}`);
 export const saveSettings = (userId, settings) =>

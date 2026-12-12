@@ -10,7 +10,7 @@ const alertSchema = new mongoose.Schema(
     advice: [{ type: String }],
     place: { type: String, default: "" },
     forecastTime: { type: Date },
-    source: { type: String, enum: ["forecast", "route", "test"], default: "forecast" },
+    source: { type: String, enum: ["forecast", "route", "test", "current"], default: "forecast" },
     read: { type: Boolean, default: false },       // user has seen it
     dismissed: { type: Boolean, default: false },  // hidden from Alerts, still in History
     pushSent: { type: Boolean, default: false },   // a browser notification was delivered
