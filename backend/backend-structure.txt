@@ -1,0 +1,48 @@
+.
+├── config
+│   ├── db.js
+│   └── influx.js
+├── models
+│   ├── Alert.js
+│   ├── PushSubscription.js
+│   └── User.js
+├── routes
+│   ├── airQualityRoutes.js
+│   ├── alertRoutes.js
+│   ├── environmentRoutes.js
+│   ├── geocodeRoutes.js
+│   ├── historyRoutes.js
+│   ├── locationRoutes.js
+│   ├── mlRoutes.js
+│   ├── settingsRoutes.js
+│   ├── trafficRoutes.js
+│   ├── userRoutes.js
+│   └── weatherRoutes.js
+├── scripts
+│   ├── collect.js
+│   ├── testAlertLogic.js
+│   └── testAlertService.js
+├── services
+│   ├── alertService.js
+│   ├── environmentService.js
+│   ├── geocodeService.js
+│   ├── openaqService.js
+│   ├── pushService.js
+│   ├── storageService.js
+│   ├── trafficService.js
+│   ├── waqiService.js
+│   └── weatherService.js
+├── utils
+│   ├── alertLogic.js
+│   ├── clean.js
+│   └── geo.js
+├── backend-structure.txt
+├── .env
+├── .env.example
+├── package.json
+├── package-lock.json
+├── server.js
+├── swagger.js
+└── swagger-output.json
+
+7 directories, 39 files

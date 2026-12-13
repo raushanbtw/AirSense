@@ -26,4 +26,8 @@ app.use("/api/history", require("./routes/historyRoutes"));
 connectMongo();
 
 const PORT = process.env.PORT || 5000;
+const swaggerUi = require("swagger-ui-express");
+app.use("/docs", swaggerUi.serve, (req, res, next) =>
+  swaggerUi.setup(require("./swagger-output.json"))(req, res, next)
+);
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
