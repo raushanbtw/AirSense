@@ -2,9 +2,13 @@
 
 Base URL: `http://localhost:5000/api`
 
+Interactive documentation (Swagger UI): `http://localhost:5000/docs`. The Python ML service
+has its own documentation at `http://localhost:8000/docs`.
+
 All responses are JSON. Validation problems return HTTP 400 with an `errors` list. If an
 external provider fails, the server returns HTTP 502, or lists the provider as unavailable
-(see `/environment`).
+(see `/environment`). There is no authentication on any endpoint (see
+`known-limitations.md`).
 
 ## Summary
 
@@ -13,12 +17,23 @@ external provider fails, the server returns HTTP 502, or lists the provider as u
 | GET | `/health` | Check that the server runs |
 | POST | `/users` | Register a user with a health profile |
 | GET | `/users/:id` | Get a user by ID |
+| PUT | `/users/:id` | Update a user's profile |
+| POST | `/users/lookup` | Sign in by email |
 | POST | `/location` | Validate coordinates |
 | GET | `/geocode?q=` | Find places by name |
 | GET | `/air-quality?lat=&lon=` | OpenAQ and WAQI air quality |
 | GET | `/weather?lat=&lon=` | Current weather |
 | GET | `/traffic?lat=&lon=` | Traffic flow on the nearest road |
 | GET | `/environment?lat=&lon=` | All of the above combined, and stored |
+| GET | `/history/aqi` | Observed AQI history for the History chart |
+| GET | `/ml/history` | AQI history series from the ML service |
+| GET | `/ml/forecast` | 24 hour AQI forecast |
+| GET | `/ml/estimate` | Estimate AQI at any point |
+| GET | `/ml/health-impact` | Health impact summary |
+| POST | `/ml/routes/compare` | Compare routes by pollution exposure |
+| GET | `/settings/:userId` | Get a user's notification settings |
+| PUT | `/settings/:userId` | Update a user's notification settings |
+| DELETE | `/alerts/:id` | Delete an alert |
 
 `lat` must be between -90 and 90, and `lon` between -180 and 180.
 
@@ -73,6 +88,17 @@ Returns the same object as above.
 | 400 | The ID is not a valid ID |
 | 404 | No user with this ID |
 
+## PUT /users/:id
+
+Updates the user's profile (for example the health profile and alert preferences) and
+returns the updated user. It uses the same validation rules as `POST /users`.
+
+## POST /users/lookup
+
+Signs a user in by email. There is no password, so anyone who knows a registered email can
+open that profile, and the response also shows whether an email is registered. This is
+acceptable for local development only.
+
 ## POST /location
 
 Request: `{ "latitude": 25.5941, "longitude": 85.1376 }`
@@ -83,6 +109,8 @@ either value is missing, not a number, or out of range.
 ## GET /geocode?q=Chatra
 
 `q` must be 2 to 100 characters. Several places can share a name, so the state is included.
+Search uses the OpenWeatherMap geocoding API, which returns at most 5 places and often
+misses small villages.
 
 ```json
 {
@@ -195,3 +223,35 @@ UTC, and stores the result in InfluxDB.
 - A failed provider is `null`, is listed in `unavailable`, and its message is in `errors`.
 - If all four fail, the status is 502 with an `errors` list.
 - A storage failure does not break the response. It is reported in `storage.error`.
+
+## History (Milestone 3)
+
+`GET /history/aqi` returns the observed AQI that the History page draws as the "past 24
+hours" part of the chart. Observed AQI exists only for places where readings were collected,
+so a searched place may have little or no history.
+
+## ML endpoints (Milestone 2)
+
+These routes forward the request to the Python ML service (`ML_SERVICE_URL`, port 8000),
+which holds the forecasting models. If the ML service is not running, these requests fail
+with an error and the rest of the API keeps working.
+
+| Path | What it returns |
+|---|---|
+| `GET /ml/history` | Past AQI series for a location, from the ML service |
+| `GET /ml/forecast` | The next 24 hours of AQI. Until a live data provider is connected, this replays the 2022-2024 dataset, so the timestamps end at 31 Dec 2024 |
+| `GET /ml/estimate` | An estimated AQI at any point, interpolated from nearby stations (IDW and Kriging). Less reliable far from stations |
+| `GET /ml/health-impact` | A health impact summary for the AQI |
+| `POST /ml/routes/compare` | Candidate routes with their pollution exposure, and the lowest-exposure route marked as recommended. It compares exposure, not travel time |
+
+## Settings and alerts (Milestone 3)
+
+| Path | What it does |
+|---|---|
+| `GET /settings/:userId` | Returns the user's notification settings |
+| `PUT /settings/:userId` | Updates the user's notification settings |
+| `DELETE /alerts/:id` | Deletes one alert |
+
+Alerts are created by the backend, not through the API. A user chooses their own AQI
+threshold (there is no default), and alerts are triggered every 1 hour for the same place.
+Push notifications are sent with Web Push (VAPID keys in `backend/.env`).
