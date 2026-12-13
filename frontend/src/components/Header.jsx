@@ -1,8 +1,14 @@
 import { Moon, Sun, User } from "lucide-react";
 import Logo from "./Logo";
+import { switchTheme } from "../utils/themeTransition";
 
 function Header({ status, userName, theme, onTheme }) {
   const name = userName || "Guest";
+
+  const change = (next, e) => {
+    if (next === theme) return; // already on this theme
+    switchTheme(() => onTheme(next), e);
+  };
 
   return (
     <header className="topbar">
@@ -13,7 +19,7 @@ function Header({ status, userName, theme, onTheme }) {
           <button
             type="button"
             className={theme === "light" ? "on" : ""}
-            onClick={() => onTheme("light")}
+            onClick={(e) => change("light", e)}
             aria-pressed={theme === "light"}
             title="Light mode"
           >
@@ -22,7 +28,7 @@ function Header({ status, userName, theme, onTheme }) {
           <button
             type="button"
             className={theme === "dark" ? "on" : ""}
-            onClick={() => onTheme("dark")}
+            onClick={(e) => change("dark", e)}
             aria-pressed={theme === "dark"}
             title="Dark mode"
           >

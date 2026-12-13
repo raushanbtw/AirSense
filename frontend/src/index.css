@@ -2386,3 +2386,71 @@ button:active:not(:disabled) {
     display: none;
   }
 }
+
+
+
+/* Sun / Moon button polish */
+.theme-toggle button {
+  transition: background-color 0.35s ease, color 0.35s ease, transform 0.2s ease;
+}
+.theme-toggle button:active {
+  transform: scale(0.92);
+}
+.theme-toggle button svg {
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.theme-toggle button.on svg {
+  transform: rotate(360deg) scale(1.1);
+}
+
+/* Radius of the soft circle, animated from JS */
+@property --tr {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Disable the default cross-fade; JS drives everything */
+::view-transition-group(root) {
+  animation: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--tx) var(--ty),
+    #000 calc(var(--tr) - var(--tf)),
+    transparent var(--tr)
+  );
+  mask-image: radial-gradient(
+    circle at var(--tx) var(--ty),
+    #000 calc(var(--tr) - var(--tf)),
+    transparent var(--tr)
+  );
+}
+
+/* Kill CSS transitions while the view transition runs
+   (prevents the new snapshot being captured mid-transition) */
+html.vt-running *,
+html.vt-running *::before,
+html.vt-running *::after {
+  transition: none !important;
+}
+
+/* Fallback fade (no View Transitions API) */
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition: background-color 0.4s ease, color 0.4s ease,
+    border-color 0.4s ease, fill 0.4s ease, stroke 0.4s ease !important;
+}
