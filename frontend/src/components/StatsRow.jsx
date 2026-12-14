@@ -1,10 +1,9 @@
 import { Gauge, MapPin, Thermometer, Droplets, Wind } from "lucide-react";
-import { getCurrentAir } from "../utils/currentAir";  
 
 function nearestMonitor(data) {
   const candidates = [];
 
-  const waqi = getCurrentAir(data);
+  const waqi = data?.airQuality?.waqi;
   if (waqi?.station?.name && typeof waqi.station.distanceKm === "number") {
     candidates.push({ name: waqi.station.name, km: waqi.station.distanceKm });
   }

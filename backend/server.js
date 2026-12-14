@@ -30,4 +30,6 @@ const swaggerUi = require("swagger-ui-express");
 app.use("/docs", swaggerUi.serve, (req, res, next) =>
   swaggerUi.setup(require("./swagger-output.json"))(req, res, next)
 );
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+// app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.use(cors({ origin: true }));
+app.listen(PORT, "0.0.0.0", () => console.log(`Server running on port ${PORT}`));
