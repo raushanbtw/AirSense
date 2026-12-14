@@ -13,6 +13,7 @@ import TrafficCard from "../components/TrafficCard";
 import PollutionMap from "../components/PollutionMap";
 import { saveLocation } from "../utils/sharedLocation";
 import useAutoAlert from "../hooks/useAutoAlert";
+import { getCurrentAir } from "../utils/currentAir";  
 
 // Testing aid: add ?previewAqi=30 to the address to see the banner for that AQI
 function readPreview() {
@@ -28,7 +29,7 @@ function Dashboard({ user }) {
   const forecast = useForecast(location.coords, {});
   const hasLocation = Boolean(location.coords);
   const data = environment.data;
-  const waqi = data?.airQuality?.waqi;
+  const waqi = getCurrentAir(data);
   const threshold = user?.alertPreferences?.aqiThreshold ?? 100;
 
   useAutoAlert({

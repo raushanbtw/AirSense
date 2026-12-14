@@ -59,6 +59,20 @@ async function storeEnvironment(env) {
     }
   }
 
+  // AQI computed from OpenAQ (used when WAQI is missing or too far).
+  // Tagged source "waqi" so the existing timeline query reads it unchanged.
+  if (!waqi && openaq && typeof env.aqi === "number") {
+    const first = Object.values(openaq.pollutants)[0];
+    const time = validTime(first?.timestamp) || new Date();
+    const point = new Point("air_quality")
+      .tag("source", "waqi")
+      .tag("pollutant", "aqi")
+      .tag("unit", "AQI")
+      .tag("station", env.station?.name || "unknown")
+      .tag("location_key", loc);
+    if (addFloat(point, "value", env.aqi)) points.push(point.timestamp(time));
+  }
+
   // Weather
   const w = env.weather;
   if (w) {

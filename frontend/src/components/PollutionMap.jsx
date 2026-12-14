@@ -6,7 +6,7 @@ import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import { formatTime } from "../utils/aqiColors";
-
+import { getCurrentAir } from "../utils/currentAir";  
 const NAMES = { pm25: "PM2.5", pm10: "PM10", no2: "NO2", o3: "O3", co: "CO", so2: "SO2" };
 
 const stationIcon = L.icon({
@@ -60,7 +60,7 @@ function collectStations(data) {
     }
   }
 
-  const waqi = data?.airQuality?.waqi;
+  const waqi = getCurrentAir(data);
   if (waqi && isNum(waqi.station?.latitude) && isNum(waqi.station?.longitude)) {
     const readings = [];
     if (isNum(waqi.aqi)) readings.push(`AQI: ${waqi.aqi}`);

@@ -1,5 +1,6 @@
 import { ShieldCheck, ShieldAlert, Home, Dumbbell, Wind, Sun, ArrowRight } from "lucide-react";
 import { aqiCategory } from "../utils/aqiColors";
+import { getCurrentAir } from "../utils/currentAir";  
 
 const BANDS = [
   {
@@ -25,7 +26,7 @@ function openRoutes() {
 }
 
 export default function AdvisoryCard({ user, data, loading, hasLocation }) {
-  const aqi = Number(data?.airQuality?.waqi?.aqi);
+  const aqi = Number(data?.aqi);
   const threshold = user?.alertPreferences?.aqiThreshold ?? 100;
   const profile = user?.healthProfile || {};
   const flags = [profile.asthma && "Asthma", profile.elderly && "Elderly", profile.children && "Children"].filter(Boolean);

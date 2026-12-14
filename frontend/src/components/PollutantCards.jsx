@@ -1,5 +1,6 @@
 import { Cloud, Flame, FlaskConical, Waves, Grip } from "lucide-react";
 import LevelBadge from "./LevelBadge";
+import { getCurrentAir } from "../utils/currentAir";  
 
 const ITEMS = [
   { key: "o3", name: "O₃", note: "Ground-level ozone that can irritate the lungs", icon: Cloud, tint: "tint-blue", color: "#3b82f6" },
@@ -20,7 +21,7 @@ function pick(data, key) {
     };
   }
 
-  const rawIndex = data?.airQuality?.waqi?.pollutants?.[key];
+  const rawIndex = getCurrentAir(data)?.pollutants?.[key];
   const index = Number(rawIndex);
   if (rawIndex != null && Number.isFinite(index)) {
     return { value: index, unit: "AQI sub-index", source: "WAQI" };
