@@ -67,7 +67,7 @@ router.get("/aqi", async (req, res) => {
   // 1. stored data
   try {
     const stored = await fromInflux(lat, lon, hours);
-    if (stored) return res.json(stored);
+    if (stored && stored.data.length >= 12) return res.json(stored);
   } catch (e) {
     console.error("history/aqi influx:", e.message);
   }

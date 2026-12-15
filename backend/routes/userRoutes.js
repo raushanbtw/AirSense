@@ -137,4 +137,25 @@ router.post(
   }
 );
 
+router.put(
+  "/:id/password",
+  [body("currentPassword").notEmpty(), body("newPassword").isLength({ min: 6 }).withMessage("New password must be at least 6 characters")],
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ error: "Invalid user ID" });
+    try {
+      const user = await User.findById(req.params.id).select("+password");
+      const ok = user?.password && (await bcrypt.compare(req.body.currentPassword, user.password));
+      if (!ok) return res.status(401).json({ error: "Current password is wrong" });
+      user.password = await bcrypt.hash(req.body.newPassword, 10);
+      await user.save();
+      res.json({ message: "Password changed" });
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Server error" });
+    }
+  }
+);
+
 module.exports = router;

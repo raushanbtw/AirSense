@@ -111,7 +111,7 @@ class LiveProvider:
 
     def latest_time(self, lat=None, lon=None, **_):
         """Last COMPLETE hour (IST label): at 15:20 the 14:00-15:00 hour is the newest finished one."""
-        return self.now_fn().floor("h") - pd.Timedelta(hours=1)
+        return self.now_fn().floor("h") - pd.Timedelta(hours=4)
 
     # ---- stations ----
     def _stations(self, lat, lon, max_stations):

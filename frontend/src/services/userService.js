@@ -14,7 +14,13 @@ export async function updateUser(id, data) {
   const res = await api.put(`/users/${id}`, data);
   return res.data;
 }
-export async function lookupUser(email) {
-  const res = await api.post("/users/lookup", { email });
+
+export async function loginUser(email, password) {
+  const res = await api.post("/users/login", { email, password });
+  return res.data;
+}
+
+export async function changePassword(id, currentPassword, newPassword) {
+  const res = await api.put(`/users/${id}/password`, { currentPassword, newPassword });
   return res.data;
 }

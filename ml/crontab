@@ -1,0 +1,1 @@
+0 2 * * * cd ~/CODING/Infosys/AirSense/ml && .venv/bin/python finetune.py >> finetune.log 2>&1

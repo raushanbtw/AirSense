@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { createUser, getUser, updateUser, lookupUser } from "../services/userService";
+import { createUser, getUser, updateUser, loginUser } from "../services/userService";
 
 const KEY = "airsense_user_id";
 
@@ -92,25 +92,24 @@ export default function useUserProfile() {
   );
 
   // Find an existing profile by email. Returns null on success, or an error message.
-  const signIn = useCallback(async (email) => {
-    setError(null);
-    setMessage(null);
-    setLoading(true);
-    try {
-      const found = await lookupUser(email);
-      setUser(found);
-      storeId(found._id);
-      setMessage("Signed in.");
-      return null;
-    } catch (err) {
-      if (err.response?.status === 404) return "No profile found for this email.";
-      const data = err.response?.data;
-      if (data?.errors) return data.errors.map((e) => e.msg).join(". ");
-      return data?.error || "Could not sign in. Please try again.";
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const signIn = useCallback(async (email, password) => {
+  setError(null);
+  setMessage(null);
+  setLoading(true);
+  try {
+    const found = await loginUser(email, password);
+    setUser(found);
+    storeId(found._id);
+    setMessage("Signed in.");
+    return null;
+  } catch (err) {
+    const data = err.response?.data;
+    if (data?.errors) return data.errors.map((e) => e.msg).join(". ");
+    return data?.error || "Could not sign in. Please try again.";
+  } finally {
+    setLoading(false);
+  }
+}, []);
 
   // Sign out of this browser. The saved profile is not deleted.
   const forget = useCallback(() => {

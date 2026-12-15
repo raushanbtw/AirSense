@@ -1,3 +1,4 @@
+import { changePassword } from "../services/userService";
 import { useEffect, useState } from "react";
 import {
   Wind,
@@ -17,6 +18,7 @@ import { aqiCategory } from "../utils/aqiColors";
 const EMPTY = {
   name: "",
   email: "",
+  password: "",
   age: "",
   asthma: false,
   elderly: false,
@@ -30,6 +32,7 @@ function toForm(user) {
   return {
     name: user.name || "",
     email: user.email || "",
+    password: "",
     age: user.age ?? "",
     asthma: Boolean(user.healthProfile?.asthma),
     elderly: Boolean(user.healthProfile?.elderly),
@@ -54,6 +57,7 @@ function toPayload(form) {
     },
   };
   if (String(form.age).trim() !== "") payload.age = Number(form.age);
+  if (form.password) payload.password = form.password;
   return payload;
 }
 
@@ -99,6 +103,11 @@ function Profile({ profile }) {
     const threshold = Number(form.threshold);
     if (!Number.isInteger(threshold) || threshold < 0 || threshold > 500) {
       setLocalError("The alert threshold must be a whole number between 0 and 500.");
+      return;
+    }
+
+    if (!user && form.password.length < 6) {
+      setLocalError("Password must be at least 6 characters.");
       return;
     }
 
@@ -183,6 +192,19 @@ function Profile({ profile }) {
                     onChange={(e) => set("email", e.target.value)}
                   />
                 </label>
+
+                {!user && (
+                  <label className="pf-field">
+                    Password (min 6 characters)
+                    <input
+                      type="password"
+                      minLength={6}
+                      required
+                      value={form.password}
+                      onChange={(e) => set("password", e.target.value)}
+                    />
+                  </label>
+                )}
 
                 <label className="pf-field">
                   Age (optional)
@@ -318,7 +340,43 @@ function Profile({ profile }) {
           )}
         </div>
       </form>
+      {user && <ChangePassword userId={user._id} />}
     </main>
+  );
+}
+
+function ChangePassword({ userId }) {
+  const [cur, setCur] = useState("");
+  const [next, setNext] = useState("");
+  const [msg, setMsg] = useState(null);
+  const [err, setErr] = useState(null);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setMsg(null); setErr(null);
+    try {
+      await changePassword(userId, cur, next);
+      setMsg("Password changed.");
+      setCur(""); setNext("");
+    } catch (ex) {
+      const d = ex.response?.data;
+      setErr(d?.errors?.map((x) => x.msg).join(". ") || d?.error || "Could not change password.");
+    }
+  };
+
+  return (
+    <form className="card tint-white" onSubmit={submit}>
+      <h2><ShieldCheck size={20} /> Change password</h2>
+      <label className="pf-field">Current password
+        <input type="password" value={cur} onChange={(e) => setCur(e.target.value)} required />
+      </label>
+      <label className="pf-field">New password (min 6)
+        <input type="password" minLength={6} value={next} onChange={(e) => setNext(e.target.value)} required />
+      </label>
+      {err && <p className="error">{err}</p>}
+      {msg && <p className="success">{msg}</p>}
+      <button type="submit">Update password</button>
+    </form>
   );
 }
 

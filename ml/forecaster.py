@@ -37,6 +37,12 @@ def ffill_tail(a, max_n=3):
         out[valid[-1] + 1:] = a[valid[-1]]
     return out
 
+def bfill_head(a, max_n=12):
+    out = a.copy()
+    valid = np.flatnonzero(~np.isnan(a))
+    if len(valid) and 0 < valid[0] <= max_n:
+        out[:valid[0]] = a[valid[0]]
+    return out
 
 def time_features(times):
     hod, dow, mon = times.hour.to_numpy(), times.day_of_week.to_numpy(), times.month.to_numpy() - 1
@@ -150,7 +156,7 @@ class Forecaster:
         extrapolated = 0
         for f in range(len(feats)):
             X[:, f] = fill_short_gaps(X[:, f], self.max_gap)
-            filled = ffill_tail(X[:, f])
+            filled = ffill_tail(bfill_head(X[:, f]), 6 if self.live else 3)
             if f == 0:
                 extrapolated = int(np.isnan(X[:, 0]).sum() - np.isnan(filled).sum())
             X[:, f] = filled

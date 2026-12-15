@@ -1,3 +1,4 @@
+const path = require("path");
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
@@ -31,5 +32,11 @@ app.use("/docs", swaggerUi.serve, (req, res, next) =>
   swaggerUi.setup(require("./swagger-output.json"))(req, res, next)
 );
 // app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+const cron = require("node-cron");
+const { execFile } = require("child_process");
+cron.schedule("0 * * * *", () =>
+  execFile("node", [path.join(__dirname, "scripts/collect.js")], (e, out, err) => console.log(out || err))
+);
 app.use(cors({ origin: true }));
 app.listen(PORT, "0.0.0.0", () => console.log(`Server running on port ${PORT}`));
