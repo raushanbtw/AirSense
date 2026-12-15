@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Eye, EyeOff, LogOut, Trash2 } from "lucide-react";
+import { api } from "../../api";
 import { getSettings, saveSettings, sendTestAlert } from "../../services/alertApi";
 import { enablePush, disablePush, getPushState } from "../../utils/push";
 import "./alerts.css";
@@ -10,11 +12,17 @@ const PUSH_TEXT = {
   off: "This browser is not registered for push notifications.",
 };
 
-export default function SettingsPanel({ userId }) {
+const errText = (e) =>
+  e.response?.data?.errors?.map((x) => x.msg).join(". ") || e.response?.data?.error || e.message;
+
+export default function SettingsPanel({ userId, onSignOut }) {
   const [form, setForm] = useState(null);
   const [pushState, setPushState] = useState("off");
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [pw, setPw] = useState({ current: "", next: "", confirm: "" });
+  const [showPw, setShowPw] = useState(false);
+  const [delPw, setDelPw] = useState("");
 
   useEffect(() => {
     if (!userId) return;
@@ -38,7 +46,7 @@ export default function SettingsPanel({ userId }) {
       const out = await fn();
       setMsg({ type: "ok", text: typeof okText === "function" ? okText(out) : okText });
     } catch (e) {
-      setMsg({ type: "error", text: e.message });
+      setMsg({ type: "error", text: errText(e) });
     } finally {
       setBusy(false);
     }
@@ -64,6 +72,39 @@ export default function SettingsPanel({ userId }) {
       out.push?.sent > 0
         ? "Test alert created and a push notification was sent."
         : `Test alert created. No push sent: ${out.push?.skipped || "unknown reason"}.`);
+
+  const changePassword = () => {
+    if (!pw.current || !pw.next) return setMsg({ type: "error", text: "Fill in the current and new password." });
+    if (pw.next.length < 6) return setMsg({ type: "error", text: "New password must be at least 6 characters." });
+    if (pw.next !== pw.confirm) return setMsg({ type: "error", text: "New passwords do not match." });
+    run(async () => {
+      await api.put(`/users/${userId}/password`, { currentPassword: pw.current, newPassword: pw.next });
+      setPw({ current: "", next: "", confirm: "" });
+    }, "Password changed.");
+  };
+
+  const deleteAccount = () => {
+    if (!delPw) return setMsg({ type: "error", text: "Enter your password to delete the account." });
+    if (!window.confirm("Delete your account permanently? This cannot be undone.")) return;
+    run(async () => {
+      await api.delete(`/users/${userId}`, { data: { password: delPw } });
+      onSignOut?.();
+    }, "Account deleted.");
+  };
+
+  const pwInput = (key, label, auto) => (
+    <label>
+      {label}
+      <div className="pw-wrap">
+        <input
+          type={showPw ? "text" : "password"}
+          autoComplete={auto}
+          value={pw[key]}
+          onChange={(e) => setPw((p) => ({ ...p, [key]: e.target.value }))}
+        />
+      </div>
+    </label>
+  );
 
   return (
     <div className="alerts-panel">
@@ -110,6 +151,7 @@ export default function SettingsPanel({ userId }) {
 
       <section className="settings-block">
         <h3>Profile</h3>
+        {form.email && <label>Email <input value={form.email} disabled /></label>}
         <label>Name <input value={form.name || ""} onChange={(e) => setField("name", e.target.value)} /></label>
         <label>Age <input type="number" min="1" max="120" value={form.age ?? ""} onChange={(e) => setField("age", e.target.value)} /></label>
       </section>
@@ -117,6 +159,44 @@ export default function SettingsPanel({ userId }) {
       <div className="settings-actions">
         <button disabled={busy} onClick={save}>Save settings</button>
         <button disabled={busy} onClick={testAlert}>Send test alert</button>
+      </div>
+
+      <div className="account-section">
+        <h3 className="account-title">Account</h3>
+
+        <div className="account-boxes">
+          <section className="settings-block">
+            <h3>Change password</h3>
+            {pwInput("current", "Current password", "current-password")}
+            {pwInput("next", "New password (min 6 characters)", "new-password")}
+            {pwInput("confirm", "Confirm new password", "new-password")}
+            <label className="check">
+              <input type="checkbox" checked={showPw} onChange={(e) => setShowPw(e.target.checked)} />
+              {showPw ? <EyeOff size={16} /> : <Eye size={16} />} Show passwords
+            </label>
+            <button disabled={busy} onClick={changePassword}>Change password</button>
+          </section>
+
+          <section className="settings-block">
+            <h3>Delete account</h3>
+            <p>Removes your profile permanently. This cannot be undone.</p>
+            <label>
+              Password
+              <div className="pw-wrap">
+                <input type="password" autoComplete="current-password" value={delPw} onChange={(e) => setDelPw(e.target.value)} />
+              </div>
+            </label>
+            <button className="btn-danger" disabled={busy} onClick={deleteAccount}>
+              <Trash2 size={16} /> Delete account
+            </button>
+          </section>
+        </div>
+      </div>
+
+      <div className="settings-signout">
+        <button className="btn-danger" disabled={busy} onClick={onSignOut}>
+          <LogOut size={16} /> Sign out
+        </button>
       </div>
     </div>
   );

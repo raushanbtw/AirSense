@@ -4,6 +4,7 @@ const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    password: { type: String, select: false },
     age: { type: Number, min: 1, max: 120 },
 
     healthProfile: {
@@ -44,8 +45,9 @@ const userSchema = new mongoose.Schema(
   {
     timestamps: true,
     toJSON: {
-      // Never send push tokens or alert bookkeeping to the browser
+      // Never send the password hash, push tokens or alert bookkeeping to the browser
       transform: (doc, ret) => {
+        delete ret.password;
         delete ret.pushTokens;
         delete ret.alertState;
         delete ret.__v;

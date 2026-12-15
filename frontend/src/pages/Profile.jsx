@@ -1,4 +1,3 @@
-import { changePassword } from "../services/userService";
 import { useEffect, useState } from "react";
 import {
   Wind,
@@ -9,6 +8,8 @@ import {
   LogOut,
   Save,
   ShieldCheck,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 import Section from "../components/Section";
 import HeroImage from "../components/HeroImage";
@@ -89,6 +90,7 @@ function Profile({ profile }) {
   const { user, loading, error, message, save, signIn, forget } = profile;
   const [form, setForm] = useState(toForm(user));
   const [localError, setLocalError] = useState(null);
+  const [showPw, setShowPw] = useState(false);
 
   useEffect(() => {
     setForm(toForm(user));
@@ -196,13 +198,23 @@ function Profile({ profile }) {
                 {!user && (
                   <label className="pf-field">
                     Password (min 6 characters)
-                    <input
-                      type="password"
-                      minLength={6}
-                      required
-                      value={form.password}
-                      onChange={(e) => set("password", e.target.value)}
-                    />
+                    <div className="pw-wrap">
+                      <input
+                        type={showPw ? "text" : "password"}
+                        minLength={6}
+                        required
+                        value={form.password}
+                        onChange={(e) => set("password", e.target.value)}
+                      />
+                      <button
+                        type="button"
+                        className="pw-eye"
+                        onClick={() => setShowPw((s) => !s)}
+                        aria-label={showPw ? "Hide password" : "Show password"}
+                      >
+                        {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                    </div>
                   </label>
                 )}
 
@@ -340,7 +352,6 @@ function Profile({ profile }) {
           )}
         </div>
       </form>
-      {user && <ChangePassword userId={user._id} />}
     </main>
   );
 }

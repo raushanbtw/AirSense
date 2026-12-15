@@ -158,23 +158,16 @@ function HeroBanner({
                 />
                 <button
                   type="button"
-                  className="search-btn go"
-                  onClick={submitSearch}
-                  disabled={searching}
+                  className="search-btn detect loc-in"
+                  onClick={onRequest}
+                  disabled={locationLoading}
+                  title="Detect current location"
+                  aria-label="Detect current location"
                 >
-                  {searching ? "Searching..." : "Search"}
+                  <LocateFixed size={16} />
+                  <span className="loc-text">{locationLoading ? "Locating..." : "Detect Current Location"}</span>
                 </button>
               </div>
-
-              <button
-                type="button"
-                className="search-btn detect"
-                onClick={onRequest}
-                disabled={locationLoading}
-              >
-                <LocateFixed size={16} />
-                {locationLoading ? "Locating..." : "Detect Current Location"}
-              </button>
             </div>
 
             {searchError && <p className="hero-error">{searchError}</p>}

@@ -14,13 +14,18 @@ export default function HistorySearch({ onChange }) {
             onChange={(e) => s.setQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && s.submit()}
           />
-          <button type="button" className="ui-btn" onClick={s.submit} disabled={s.busy}>
-            {s.busy ? "..." : "Search"}
+          <button
+            type="button"
+            className="ui-btn loc-btn"
+            onClick={s.detect}
+            disabled={s.busy}
+            title="Detect current location"
+            aria-label="Detect current location"
+          >
+            <LocateFixed size={16} />
+            <span className="loc-text">{s.busy ? "..." : "Detect Current Location"}</span>
           </button>
         </div>
-        <button type="button" className="ui-btn" onClick={s.detect} disabled={s.busy}>
-          <LocateFixed size={16} /> Detect Current Location
-        </button>
       </div>
       {s.results.length > 0 && (
         <div className="ui-results">

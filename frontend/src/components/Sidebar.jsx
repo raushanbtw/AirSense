@@ -1,12 +1,6 @@
 import {
-  LayoutDashboard,
-  Bell,
-  HeartPulse,
-  History,
-  Settings,
-  ChevronsLeft,
-  ChevronsRight,
-  Navigation,
+  LayoutDashboard, Bell, HeartPulse, History, Settings,
+  ChevronsLeft, ChevronsRight, Navigation, LogIn, LogOut,
 } from "lucide-react";
 import Logo from "./Logo";
 
@@ -19,21 +13,14 @@ const ITEMS = [
   { id: "settings", label: "Settings", icon: Settings, enabled: true },
 ];
 
-function Sidebar({ page, onNavigate, collapsed, onToggle, unread = 0 }) {
+function Sidebar({ page, onNavigate, collapsed, onToggle, unread = 0, user, onSignOut }) {
   const ToggleIcon = collapsed ? ChevronsRight : ChevronsLeft;
 
   return (
     <nav className={"sidebar" + (collapsed ? " collapsed" : "")}>
-      {/* Logo on the left, hide/show button on the right (symbol only) */}
       <div className="brand-row">
         <Logo className="brand-logo" />
-
-        <button
-          className="collapse-btn"
-          onClick={onToggle}
-          title={collapsed ? "Show sidebar" : "Hide sidebar"}
-          aria-label={collapsed ? "Show sidebar" : "Hide sidebar"}
-        >
+        <button className="collapse-btn" onClick={onToggle} title={collapsed ? "Show sidebar" : "Hide sidebar"} aria-label={collapsed ? "Show sidebar" : "Hide sidebar"}>
           <ToggleIcon size={18} />
         </button>
       </div>
@@ -46,7 +33,7 @@ function Sidebar({ page, onNavigate, collapsed, onToggle, unread = 0 }) {
               <button
                 className="nav-btn"
                 disabled={!item.enabled}
-                title={item.enabled ? item.label : "Coming in a later milestone"}
+                title={item.label}
                 onClick={() => item.enabled && onNavigate(item.id)}
               >
                 <Icon size={20} />
@@ -59,6 +46,20 @@ function Sidebar({ page, onNavigate, collapsed, onToggle, unread = 0 }) {
           );
         })}
       </ul>
+
+      <div className="side-auth">
+        {user ? (
+          <button className="nav-btn" onClick={onSignOut} title="Sign out">
+            <LogOut size={20} />
+            <span className="nav-label">Sign out</span>
+          </button>
+        ) : (
+          <button className="nav-btn" onClick={() => onNavigate("profile")} title="Log in">
+            <LogIn size={20} />
+            <span className="nav-label">Log in</span>
+          </button>
+        )}
+      </div>
     </nav>
   );
 }

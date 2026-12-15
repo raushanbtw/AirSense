@@ -13,18 +13,23 @@ export default function PlacePicker({ label, value, onChange }) {
         <div className="ui-search-box">
           <Search size={18} />
           <input
-            placeholder="Place name or 25.61, 85.14"
+            placeholder="Place name, or 25.61, 85.14 + Enter"
             value={s.query}
             onChange={(e) => s.setQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && s.submit()}
           />
-          <button type="button" className="ui-btn" onClick={s.submit} disabled={s.busy}>
-            {s.busy ? "..." : "Search"}
+          <button
+            type="button"
+            className="ui-btn loc-btn"
+            onClick={s.detect}
+            disabled={s.busy}
+            title="Use my location"
+            aria-label="Use my location"
+          >
+            <LocateFixed size={16} />
+            <span className="loc-text">{s.busy ? "..." : "My location"}</span>
           </button>
         </div>
-        <button type="button" className="ui-btn" onClick={s.detect} disabled={s.busy}>
-          <LocateFixed size={16} /> My location
-        </button>
       </div>
       {s.results.length > 0 && (
         <div className="ui-results">

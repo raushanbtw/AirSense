@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { api } from "./api";
+import { useState } from "react";
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import BottomNav from "./components/BottomNav";
@@ -25,7 +24,6 @@ function readCollapsed() {
 }
 
 function App() {
-  const [status, setStatus] = useState("checking...");
   const [page, setPage] = useState("dashboard");
   const [collapsed, setCollapsed] = useState(readCollapsed);
   const profile = useUserProfile();
@@ -33,13 +31,6 @@ function App() {
   const activePage = isMobile && page === "settings" ? "profile" : page;
   const unread = useUnreadCount(profile.user?._id);
   const { theme, setTheme } = useTheme();
-
-  useEffect(() => {
-    api
-      .get("/health")
-      .then((res) => setStatus(res.data.status))
-      .catch(() => setStatus("not reachable"));
-  }, []);
 
   const toggleSidebar = () => {
     const next = !collapsed;
@@ -59,29 +50,33 @@ function App() {
         collapsed={collapsed}
         onToggle={toggleSidebar}
         unread={unread}
+        user={profile.user}
+        onSignOut={profile.forget}
       />
 
       <div className="main">
         <Header
-          status={status}
           userName={profile.user?.name}
           theme={theme}
           onTheme={setTheme}
+          onNavigate={setPage}
         />
 
         <div className="content">
           <div hidden={activePage !== "dashboard"}>
-            <Dashboard user={profile.user} />
+            <Dashboard user={profile.user} onNavigate={setPage} />
           </div>
           <div hidden={activePage !== "profile"}>
             <Profile profile={profile} />
-            {isMobile && <SettingsPanel userId={profile.user?._id} />}
+            {isMobile && (
+              <SettingsPanel userId={profile.user?._id} onSignOut={profile.forget} />
+            )}
           </div>
           {activePage === "routes" && <RoutesPage />}
           {activePage === "alerts" && <AlertsPanel userId={profile.user?._id} />}
           {activePage === "history" && <History />}
           {activePage === "settings" && !isMobile && (
-            <SettingsPanel userId={profile.user?._id} />
+            <SettingsPanel userId={profile.user?._id} onSignOut={profile.forget} />
           )}
         </div>
       </div>

@@ -13,7 +13,7 @@ import TrafficCard from "../components/TrafficCard";
 import PollutionMap from "../components/PollutionMap";
 import { saveLocation } from "../utils/sharedLocation";
 import useAutoAlert from "../hooks/useAutoAlert";
-import { getCurrentAir } from "../utils/currentAir";  
+import { getCurrentAir } from "../utils/currentAir";
 
 // Testing aid: add ?previewAqi=30 to the address to see the banner for that AQI
 function readPreview() {
@@ -23,7 +23,7 @@ function readPreview() {
   return Number.isFinite(value) && value >= 0 && value <= 500 ? value : null;
 }
 
-function Dashboard({ user }) {
+function Dashboard({ user, onNavigate }) {
   const location = useLocation();
   const environment = useEnvironment(location.coords);
   const forecast = useForecast(location.coords, {});
@@ -100,6 +100,9 @@ function Dashboard({ user }) {
             threshold={threshold}
           />
         </div>
+        <button type="button" className="link-btn" onClick={() => onNavigate("history")}>
+          View History →
+        </button>
       </Section>
 
       <Section title="Pollution Map" icon={MapIcon}>
